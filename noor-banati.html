@@ -128,7 +128,7 @@ section{scroll-margin-top:10px}
 <div class="card"><h2>ختمة مرنة</h2><label for="khatmaGoal">هدف الختمات</label><select id="khatmaGoal"><option value="1">ختمة</option><option value="2">ختمتان</option></select>
 <label for="page">آخر صفحة وصلتِ إليها (604)</label><input type="number" id="page" min="0" max="1208">
 <label for="ramDay">يوم رمضان الحالي</label><input type="number" id="ramDay" min="1" max="30" value="1">
-<button onclick="khatma()">احسب ورد اليوم</button><p id="khatmaOut" aria-live="polite"></p><div class="bar"><i id="khatmaBar" style="width:0"></i></div>
+<button onclick="khatma()">احسبي ورد اليوم</button><p id="khatmaOut" aria-live="polite"></p><div class="bar"><i id="khatmaBar" style="width:0"></i></div>
 <p class="mut">إن تأخرتِ، يُعاد توزيع الباقي على الأيام المتبقية دون ضغط.</p></div>
 <div class="card"><h2>العشر الأواخر وليلة القدر</h2><div id="lastTen"></div>
 <p>«اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي» <span class="mut">رواه الترمذي (3513)</span></p></div>
@@ -517,7 +517,7 @@ function notifSchedule(){if(notifTimer){clearTimeout(notifTimer);notifTimer=null
   if(!nx)return;
   let delay=Math.min(nx.when-Date.now(),6*3600*1000);
   notifTimer=setTimeout(()=>{notifTimer=null;notifSchedule()},Math.max(250,delay))}
-function notifInit(){if(window.__PREVIEW__)return;if(notifInitDone)return;notifInitDone=true;notifCfg();notifSyncUI();notifSchedule();
+function notifInit(){if(window.__PREVIEW__){notifCfg();notifSyncUI();let st=$('notifStatus');if(st)st.textContent+=' (دي نسخة عرض: الإعدادات مش هتتحفظ بعد قفل الصفحة.)';return}if(notifInitDone)return;notifInitDone=true;notifCfg();notifSyncUI();notifSchedule();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){notifSyncUI();notifSchedule()}});
   window.addEventListener('pageshow',()=>{notifSyncUI();notifSchedule()});
   if(navigator.serviceWorker&&location.protocol==='https:')navigator.serviceWorker.register('sw-notif.js').catch(()=>{})}

@@ -166,16 +166,16 @@ section.card{scroll-margin-top:12px}
 const KEY='eid-complete-shababi-v1';
 const DEF={name:'',eidDate:'2027-03-20',onboarded:false,takbeer:0,
 prep:[['تنظيف وترتيب البيت',0],['شراء ملابس العيد',0],['الكحك والحلويات',0],['تجهيز العيديات',0],['هدايا العيد',0],['حجز / ترتيب الزيارات',0],['إخراج زكاة الفطر',0],['تجهيز طقم صلاة العيد',0]].map(x=>({t:x[0],d:!!x[1]})),
-morning:[['الاغتسال والتطيب',0],['لبس أجمل الثياب',0],['أكل تمرات قبل الخروج',0],['التكبير في الطريق',0],['صلاة العيد',0],['التهنئة بعد الصلاة',0],['الرجوع من طريق مختلف',0]].map(x=>({t:x[0],d:!!x[1]})),
-shopping:[],greetings:[],habits:[['صلاة الفجر في وقتها',0],['ورد قرآن يومي',0],['أذكار الصباح والمساء',0],['صيام الست من شوال',0],['صدقة أسبوعية',0]].map(x=>({t:x[0],d:!!x[1]})),
+morning:[],
+shopping:[],greetings:[],habits:[],
 eidiya:[],visits:[],charity:[],family:'',shopSimple:false,qadaDone:0,shawwal:[false,false,false,false,false,false],
 weekly:['الأسبوع الأول: حصر الاحتياجات ووضع الميزانية','الأسبوع الثاني: ملابس العيد والهدايا','الأسبوع الثالث: الحلويات والتسوق المجمع','الأسبوع الرابع: ترتيب البيت والتهاني والزيارات'].map(t=>({t,d:false})),
 lastTen:['قيام الليل ولو ركعات قليلة','دعاء مكتوب بكلماتي','صدقة في العشر الأواخر','ورد قرآن يومي','تحري ليلة القدر بالعبادة والدعاء','خلوة وذكر بعيد عن الموبايل'].map(t=>({t,d:false})),
-timeline:['أخرجت زكاة الفطر أو تأكدت من موعدها','جهزت طقم صلاة العيد','جهزت العيديات في أظرفها','ظبطت منبه الفجر والصلاة'].map(t=>({t,d:false})),
-dontForget:['عيديات الأطفال','المحفظة والمفاتيح','مناديل وعطر','حلوى صغيرة للأطفال في الطريق','شاحن الموبايل','كيس للهدايا'].map(t=>({t,d:false})),
-hosting:['ترتيب مكان الاستقبال','تجهيز المشروبات والأكواب','الحلويات والكحك في أطباق التقديم','ركن صغير لألعاب الأطفال','مناديل وسلة مهملات قريبة'].map(t=>({t,d:false})),
-challenges:['مسابقة أجمل تهنئة مكتوبة','تحدي الصورة العائلية','لعبة تخمين نوع الحلوى','سباق البالونات','مسابقة معلومات عامة عائلية','تحدي كرم: صدقة سرية','زيارة أو مكالمة لحد وحيد في العيد'].map(t=>({t,d:false})),
-budget:{cats:['ملابس','حلويات وكحك','هدايا','عيديات','ضيافة وطعام','زيارات ومواصلات','صدقة وزكاة','أخرى'].map(t=>({t,plan:0,actual:0}))},
+timeline:[],
+dontForget:[],
+hosting:[],
+challenges:[],
+budget:{cats:[]},
 gifts:[],wishes:[],notesPages:[]};
 function sanitizeState(data){
  const out=Object.assign(structuredClone(DEF),(data&&typeof data==='object'&&!Array.isArray(data))?data:{});
@@ -251,6 +251,7 @@ function finishOb(skip){if(!skip){S.name=$('obName').value.trim();S.family=$('ob
 if(!S.onboarded)$('onboard').hidden=false;
 function backup(){const a=document.createElement('a');const payload=Object.assign({},S,{_app:'eid-planner',_edition:'shababi',_version:2,exportedAt:new Date().toISOString()});a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));a.download='eid-planner-shababi-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('restore').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>2*1024*1024){alert('الملف كبير جدًا ومش نسخة صحيحة، وبياناتك زي ما هي.');return;}
  f.text().then(t=>{try{const data=JSON.parse(t);
    if(!data||typeof data!=='object'||Array.isArray(data))throw 0;
    if(data._app&&data._app!=='eid-planner')throw 0;

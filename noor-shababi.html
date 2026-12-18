@@ -511,7 +511,7 @@ function notifSchedule(){if(notifTimer){clearTimeout(notifTimer);notifTimer=null
   if(!nx)return;
   let delay=Math.min(nx.when-Date.now(),6*3600*1000);
   notifTimer=setTimeout(()=>{notifTimer=null;notifSchedule()},Math.max(250,delay))}
-function notifInit(){if(window.__PREVIEW__)return;if(notifInitDone)return;notifInitDone=true;notifCfg();notifSyncUI();notifSchedule();
+function notifInit(){if(window.__PREVIEW__){notifCfg();notifSyncUI();let st=$('notifStatus');if(st)st.textContent+=' (دي نسخة عرض: الإعدادات مش هتتحفظ بعد قفل الصفحة.)';return}if(notifInitDone)return;notifInitDone=true;notifCfg();notifSyncUI();notifSchedule();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){notifSyncUI();notifSchedule()}});
   window.addEventListener('pageshow',()=>{notifSyncUI();notifSchedule()});
   if(navigator.serviceWorker&&location.protocol==='https:')navigator.serviceWorker.register('sw-notif.js').catch(()=>{})}
