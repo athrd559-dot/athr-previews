@@ -93,6 +93,28 @@ section.card{scroll-margin-top:12px}
 <a class="phase" href="#after"><b>٥</b><span>بعد العيد — ست شوال وقضاء وعادات وكبسولة ذكريات</span><i id="ph5">0%</i></a>
 </section>
 
+<!-- ATHR-NOTIFY-CARD-START -->
+<style>#athrNCard .athrN-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#athrNCard .athrN-chk{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid rgba(128,128,128,.4);border-radius:14px;margin:8px 0;cursor:pointer}
+#athrNCard .athrN-chk input{width:26px;height:26px;margin:0;flex:none}
+#athrNCard input[type=time]{width:auto;min-width:140px}
+#athrNCard button{min-height:48px}
+#athrNCard button:disabled{opacity:.45;cursor:not-allowed}
+@media print{#athrNCard{display:none!important}}</style>
+<div class="card" id="athrNCard"><h2>🔔 تنبيهات العيد</h2>
+<p class="mut" id="athrNStatus" role="status" aria-live="polite">جارٍ فحص حالة التنبيهات…</p>
+<div class="athrN-row"><button type="button" class="btn" id="athrNPerm">تفعيل التنبيهات</button>
+<button type="button" class="btn ghost" id="athrNTest">إرسال تنبيه تجريبي</button></div>
+<label class="athrN-chk"><input type="checkbox" id="athrNOn"><span>تشغيل التنبيهات</span></label>
+<label for="athrNTime">وقت تنبيه التحضيرات اليومي</label>
+<div class="athrN-row"><input type="time" id="athrNTime" value="19:00"></div>
+<label class="athrN-chk"><input type="checkbox" id="athrNVib"><span>اهتزاز عند التنبيه</span></label>
+<p class="mut">التنبيهات: تحضيرات يومية في الوقت اللي تختاره، عدّ تنازلي للعيد (قبلها بـ14 و7 و3 ويوم، وصباح العيد)، وتنبيه بزياراتك المسجلة في يومها.</p>
+<p class="mut" id="athrNNext"></p>
+<p class="mut">ملاحظة مهمة بصراحة: التنبيه يوصلك وانت فاتح النسخة أو سايبها مفتوحة في الخلفية. لو قفلت الصفحة أو المتصفح تمامًا ممكن ما يوصلش، لأن دي نسخة بدون سيرفر إشعارات. على آيفون: التنبيهات تعمل بعد إضافة النسخة إلى الشاشة الرئيسية (iOS 16.4 أو أحدث) من زر المشاركة ← «إضافة إلى الشاشة الرئيسية»، وفتحها من الأيقونة.</p>
+</div>
+<!-- ATHR-NOTIFY-CARD-END -->
+
 <section class="card" id="prep"><h2>تحضيرات العيد</h2><p class="mut">علّم على اللي خلص، وضيف اللي ناقص.</p>
 <div id="prepList"></div><div class="row"><input id="prepNew" placeholder="تحضير جديد"><button onclick="addItem('prep','prepNew')">ضيف</button></div>
 <h3>مهام أسبوعية في رمضان</h3><p class="mut">خطط بدري عشان آخر أيام رمضان تبقى للعبادة والراحة.</p>
@@ -496,4 +518,162 @@ setTimeout(function(){
 })();
 </script>
 
+<script>
+/* ATHR-NOTIFY-JS-START */
+(function(){
+"use strict";
+var NC={"key": "athrNotify:eid:shababi:v1", "fem": false, "defTime": "19:00", "title": "مفكرة عيد الفطر", "noNext": "لا تنبيهات قادمة حاليًا — تأكد من تاريخ العيد."};
+function g(m,f){return NC.fem?f:m}
+var DEF={on:false,time:NC.defTime,vibrate:true,fired:{}};
+var cfg=load(),timer=null;
+function load(){try{var c=JSON.parse(localStorage.getItem(NC.key)||"{}");
+  if(!c||typeof c!=="object"||Array.isArray(c))c={};
+  var o={on:!!c.on,time:/^\d{2}:\d{2}$/.test(c.time||"")?c.time:DEF.time,
+         vibrate:c.vibrate!==false,fired:(c.fired&&typeof c.fired==="object"&&!Array.isArray(c.fired))?c.fired:{}};
+  return o}catch(e){return JSON.parse(JSON.stringify(DEF))}}
+function persistN(){try{localStorage.setItem(NC.key,JSON.stringify(cfg))}catch(e){}}
+function el(id){return document.getElementById(id)}
+function supported(){return typeof Notification!=="undefined"}
+function isIOS(){return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function standalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+function appS(){try{return (typeof S!=="undefined"&&S&&typeof S==="object")?S:null}catch(e){return null}}
+function dstr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseD(s){var p=String(s||"").split("-");if(p.length!==3)return null;
+  var d=new Date(+p[0],(+p[1]||1)-1,+p[2]||1);return isNaN(d)?null:d}
+function atTime(date,hm){var p=String(hm||"18:00").split(":");
+  return new Date(date.getFullYear(),date.getMonth(),date.getDate(),+p[0]||0,+p[1]||0,0,0)}
+function diffDays(a,b){return Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-
+  new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5)}
+function statusTxt(){var pv=window.__PREVIEW__?" (دي نسخة عرض: الإعدادات مش هتتحفظ بعد قفل الصفحة.)":"";
+  if(!supported())return isIOS()&&!standalone()
+    ?"التنبيهات غير متاحة في متصفح آيفون مباشرة. الحل: زر المشاركة ← «إضافة إلى الشاشة الرئيسية»، ثم فتح النسخة من الأيقونة وتفعيل التنبيهات (iOS 16.4 أو أحدث)."
+    :g("المتصفح ده لا يدعم التنبيهات. جرّب متصفحًا حديثًا مثل كروم، أو ثبّت النسخة على الشاشة الرئيسية.",
+       "المتصفح ده لا يدعم التنبيهات. جرّبي متصفحًا حديثًا مثل كروم، أو ثبّتي النسخة على الشاشة الرئيسية.");
+  if(Notification.permission==="denied")
+    return "التنبيهات محظورة من إعدادات المتصفح. لتفعيلها: إعدادات الموقع في المتصفح ← التنبيهات ← سماح، ثم إعادة فتح النسخة.";
+  if(Notification.permission==="granted")
+    return (cfg.on?"التنبيهات مفعّلة ومسموحة على هذا الجهاز ✓"
+                 :"الإذن ممنوح، لكن التنبيهات متوقفة من مفتاح التشغيل بالأسفل.")+pv;
+  return "التنبيهات غير مفعّلة بعد. الضغط على «تفعيل التنبيهات» يطلب إذن المتصفح مرة واحدة."+pv}
+function syncUI(){var on=el("athrNOn"),tm=el("athrNTime"),vb=el("athrNVib"),
+    st=el("athrNStatus"),btn=el("athrNPerm");
+  if(on)on.checked=!!cfg.on; if(tm)tm.value=cfg.time; if(vb)vb.checked=!!cfg.vibrate;
+  if(st)st.textContent=statusTxt();
+  if(btn){var un=!supported();
+    btn.disabled=un||Notification.permission==="granted"||Notification.permission==="denied";
+    btn.textContent=un?"التنبيهات غير مدعومة هنا"
+      :Notification.permission==="granted"?"التنبيهات مفعّلة ✓"
+      :Notification.permission==="denied"?"التنبيهات محظورة من المتصفح":"تفعيل التنبيهات"}}
+function fire(title,body,tag){
+  if(cfg.vibrate&&navigator.vibrate)try{navigator.vibrate([160,70,160])}catch(e){}
+  if(supported()&&Notification.permission==="granted"){
+    try{var n=new Notification(title,{body:body,tag:tag||title,lang:"ar",dir:"rtl"});
+      n.onclick=function(){try{window.focus()}catch(e){} n.close()};return true}catch(e){}}
+  return false}
+function ask(){if(!supported()){syncUI();return Promise.resolve("unsupported")}
+  var done=function(p){if(p==="granted"){cfg.on=true;persistN()} syncUI();schedule();return p};
+  try{var r=Notification.requestPermission();
+    if(r&&typeof r.then==="function")return r.then(done).catch(function(){syncUI();schedule();return "error"});
+    return Promise.resolve(done(Notification.permission))}catch(e){syncUI();return Promise.resolve("error")}}
+function test(){if(!supported()){syncUI();return}
+  if(Notification.permission==="default"){ask().then(function(){
+    if(Notification.permission==="granted")fire(NC.title,g("تنبيه تجريبي — التنبيهات شغالة ✓","تنبيه تجريبي — التنبيهات شغالة ✓"),"athr-notify-test")});return}
+  if(Notification.permission==="denied"){syncUI();return}
+  fire(NC.title,"تنبيه تجريبي — التنبيهات شغالة ✓","athr-notify-test")}
+function changed(){var on=el("athrNOn"),tm=el("athrNTime"),vb=el("athrNVib");
+  if(on)cfg.on=!!on.checked;
+  if(tm&&/^\d{2}:\d{2}$/.test(tm.value))cfg.time=tm.value;
+  if(vb)cfg.vibrate=!!vb.checked;
+  persistN();syncUI();schedule();
+  if(cfg.on&&!window.__PREVIEW__&&supported()&&Notification.permission==="default")ask()}
+
+function normDigits(t){return String(t||"").replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)})}
+function visitDate(s,v){var t=normDigits(v.day),eid=parseD(s&&s.eidDate)||parseD("2027-03-20");
+  var m=t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+  m=t.match(/(\d{1,2})[\/](\d{1,2})(?:[\/](\d{2,4}))?/);
+  if(m){var y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):eid.getFullYear();
+    return new Date(y,+m[2]-1,+m[1])}
+  var off=null;
+  if(/الأول|الاول|أول يوم|اول يوم/.test(t))off=0;
+  else if(/الثاني|التاني|ثاني يوم|تاني يوم/.test(t))off=1;
+  else if(/الثالث|التالت|ثالث يوم|تالت يوم/.test(t))off=2;
+  else if(/الرابع|رابع يوم/.test(t))off=3;
+  else{m=t.match(/يوم\s*([1-4])\b/);if(m)off=+m[1]-1;
+    else if(/^\s*[1-4]\s*$/.test(t))off=+t.trim()-1}
+  if(off===null||!eid)return null;
+  return new Date(eid.getFullYear(),eid.getMonth(),eid.getDate()+off)}
+function visitTime(v){var t=normDigits(v.day),m=t.match(/(\d{1,2}):(\d{2})/);
+  if(!m)return cfg.time;var h=+m[1];
+  if(/مساء|مغرب|عشاء|ليل/.test(t)&&h<12)h+=12;
+  if(/صباح|فجر/.test(t)&&h===12)h=0;
+  return String(h%24).padStart(2,"0")+":"+m[2]}
+function eventsFor(date,isToday){var s=appS(),dk=dstr(date),ev=[];
+  var eid=s?parseD(s.eidDate):parseD("2027-03-20");
+  var left=eid?diffDays(eid,date):null;
+  var prepLeft=s?(s.prep||[]).filter(function(x){return !x.d}).length:0;
+  if(left===null||left>=-2)ev.push({key:"eid-daily:"+dk,when:atTime(date,cfg.time),
+    title:"🎈 "+g("تجهيزات العيد","تجهيزات العيد"),
+    body:left!==null&&left<0?g("كل سنة وانت طيب — كمّل زياراتك وتهانيك النهاردة.",
+                                 "كل سنة وانتِ طيبة — كمّلي زياراتك وتهانيك النهاردة.")
+      :prepLeft?("لسه "+prepLeft+" من تحضيرات العيد ما خلصتش — "+g("خطوة صغيرة النهاردة تقرّبك.","خطوة صغيرة النهاردة تقرّبكِ."))
+               :g("تحضيراتك الأساسية خلصت — راجع الزيارات والتهاني.","تحضيراتك الأساسية خلصت — راجعي الزيارات والتهاني.")});
+  if(left!==null&&[14,7,3,1,0].indexOf(left)>=0){
+    var when=left===0?(atTime(date,cfg.time)<atTime(date,"07:30")?atTime(date,cfg.time):atTime(date,"07:30"))
+                     :atTime(date,cfg.time);
+    ev.push({key:"eid-countdown:"+left+":"+dk,when:when,
+      title:left===0?"🎈 النهاردة العيد!":"🌙 العد التنازلي للعيد",
+      body:left===0?g("كل سنة وانت طيب — تقبل الله منا ومنكم.","كل سنة وانتِ طيبة — تقبل الله منا ومنكم.")
+        :("باقي "+left+(left===1?" يوم واحد":" أيام")+" على العيد"+
+          (prepLeft?" ولسه "+prepLeft+" تحضيرة ما خلصتش.":"."))})}
+  if(s)(s.visits||[]).forEach(function(v,i){if(v.d)return;
+    var vd=visitDate(s,v);if(!vd||dstr(vd)!==dk)return;
+    ev.push({key:"eid-visit:"+i+":"+String(v.t||"")+":"+dk,when:atTime(date,visitTime(v)),
+      title:"🤝 زيارة النهاردة",
+      body:g("زيارة ","زيارة ")+(v.t||"")+(v.day?" — "+v.day:"")+" — "+g("جهّز هديتك وتهنئتك.","جهّزي هديتك وتهنئتك.")})});
+  return ev}
+
+function allEvents(){var now=new Date(),ev=[];
+  for(var off=0;off<=16;off++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
+    ev=ev.concat(eventsFor(d,off===0))}
+  return ev.filter(function(e){return e&&e.when&&!isNaN(e.when)})}
+function prune(){var cut=Date.now()-90*864e5,n=0;
+  for(var k in cfg.fired){if(+cfg.fired[k]<cut)delete cfg.fired[k];else n++}
+  if(n>300){var ks=Object.keys(cfg.fired).sort(function(a,b){return cfg.fired[a]-cfg.fired[b]});
+    ks.slice(0,n-300).forEach(function(k){delete cfg.fired[k]})}}
+function check(){if(!cfg.on||!supported()||Notification.permission!=="granted")return;
+  var now=Date.now();
+  allEvents().forEach(function(e){var t=e.when.getTime();
+    if(t<=now&&now<=t+3*3600*1000&&!cfg.fired[e.key]){
+      cfg.fired[e.key]=now;persistN();fire(e.title,e.body,e.key)}})}
+function schedule(){if(timer){clearTimeout(timer);timer=null}
+  prune();persistN();
+  var nxEl=el("athrNNext"),next=null;
+  if(cfg.on){check();
+    var now=new Date();
+    allEvents().filter(function(e){return e.when>now&&!cfg.fired[e.key]})
+      .sort(function(a,b){return a.when-b.when})
+      .forEach(function(e){if(!next)next=e});
+    if(nxEl)nxEl.textContent=next
+      ?("التنبيه القادم: "+next.title+" — "+
+        next.when.toLocaleString("ar-EG",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}))
+      :NC.noNext}
+  else if(nxEl)nxEl.textContent="";
+  var delay=next?Math.min(Math.max(next.when-Date.now(),250),60000):60000;
+  timer=setTimeout(function(){timer=null;schedule()},delay)}
+function init(){var btn=el("athrNPerm"),tst=el("athrNTest");
+  if(btn)btn.addEventListener("click",ask);
+  if(tst)tst.addEventListener("click",test);
+  ["athrNOn","athrNTime","athrNVib"].forEach(function(id){
+    var e=el(id);if(e)e.addEventListener("change",changed)});
+  syncUI();schedule();
+  if(window.__PREVIEW__)setTimeout(syncUI,900);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden){syncUI();schedule()}})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+else init();
+window.__athrNotify={schedule:schedule,check:check,events:allEvents,cfg:function(){return cfg}};
+})();
+/* ATHR-NOTIFY-JS-END */
+</script>
 </body></html>
