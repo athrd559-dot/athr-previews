@@ -104,7 +104,7 @@ section{scroll-margin-top:10px}
 <select id="notifEveningAt" onchange="notifChanged()"><option value="beforeMaghrib">قبل المغرب بـ30 دقيقة</option><option value="asr">عند أذان العصر</option><option value="maghrib">عند أذان المغرب</option></select>
 <label class="chk"><input type="checkbox" id="notifVibrate" onchange="notifChanged()"><span>اهتزاز عند التنبيه</span></label>
 <p class="mut" id="notifNext"></p>
-<p class="mut">ملاحظة مهمة: التنبيه يعمل أثناء فتح النسخة أو بقائها حيّة في الخلفية بعد تثبيتها على الشاشة الرئيسية. إذا أُغلق المتصفح تمامًا أو أُزيلت النسخة من التطبيقات الحديثة فلن يصل التنبيه، لأنها ليست تطبيقًا مثبّتًا من المتجر. عند العودة للنسخة خلال 15 دقيقة من الوقت يصل التنبيه المتأخر. على آيفون: التنبيهات تعمل بعد إضافة النسخة إلى الشاشة الرئيسية (iOS 16.4 أو أحدث) من زر المشاركة ← «إضافة إلى الشاشة الرئيسية». وعلى أندرويد: افتحي النسخة من رابطها أو ثبّتيها على الشاشة الرئيسية؛ فتح الملف المحلي وحده قد يمنع إشعار النظام فيظهر التنبيه داخل النسخة فقط.</p>
+<p class="mut">ملاحظة مهمة: التنبيه يعمل أثناء فتح النسخة أو بقائها حيّة في الخلفية بعد تثبيتها على الشاشة الرئيسية. إذا أُغلق المتصفح تمامًا أو أُزيلت النسخة من التطبيقات الحديثة فلن يصل التنبيه، لأنها ليست تطبيقًا مثبّتًا من المتجر. عند العودة للنسخة خلال 15 دقيقة من الوقت يصل التنبيه المتأخر، وتنبيه «قبل الصلاة» يصل عند العودة قبل دخول وقتها فقط. على آيفون: التنبيهات تعمل بعد إضافة النسخة إلى الشاشة الرئيسية (iOS 16.4 أو أحدث) من زر المشاركة ← «إضافة إلى الشاشة الرئيسية». وعلى أندرويد: افتحي النسخة من رابطها أو ثبّتيها على الشاشة الرئيسية؛ فتح الملف المحلي وحده قد يمنع إشعار النظام فيظهر التنبيه داخل النسخة فقط.</p>
 </div>
 <!-- NOTIF-CARD-END -->
 
@@ -147,7 +147,7 @@ const $=id=>document.getElementById(id);
 let storageOK=true,warnedStorage=false,storageWarnSticky=false;
 function storageGet(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;storageWarnSticky=true;return null}}
 function loadState(){for(let k of[KEY,OLDKEY]){let raw=storageGet(k);if(!raw)continue;try{let o=JSON.parse(raw);if(o&&typeof o==='object'&&!Array.isArray(o))return o;throw 0}catch(e){storageOK=false;storageWarnSticky=true;try{if(!localStorage.getItem(k+'-corrupt'))localStorage.setItem(k+'-corrupt',raw)}catch(_){}}}return{}}
-let S=loadState();
+let S=loadState();if(S.cityIdx==null)S.cityIdx=0;
 function todayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function isObj(o){return o&&typeof o==='object'&&!Array.isArray(o)}
 S.app='noor-ramadan-complete';S.edition=EDITION;S.dataVersion=3;
@@ -474,7 +474,7 @@ function notifSunrise(date){let t=notifTimesFor(date);if(t.sunrise)return t.sunr
   if(c&&c[1]!=null&&!S.timesManual&&typeof sunPos==='function'&&typeof hourAngle==='function'&&typeof egyptTz==='function'){
     let lat=c[1],lng=c[2],tz=egyptTz(date),jd=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000+2440587.5-tz/24;
     let h=6;for(let i=0;i<3;i++){let sp=sunPos(jd+h/24),noon=12+tz-lng/15-sp.eqt;h=noon-hourAngle(lat,sp.decl,-0.833)}
-    let m=Math.ceil(h*60-1e-6);m=((m%1440)+1440)%1440;
+    let m=Math.round(h*60);m=((m%1440)+1440)%1440;
     return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
   return null}
 function notifAddMins(hm,add){let m=mins(hm);if(m==null)return null;m=((m+add)%1440+1440)%1440;

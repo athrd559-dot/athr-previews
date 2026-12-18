@@ -392,11 +392,7 @@ const MOTIV_F=[
 "نامي كويس، المخ بيحفظ وانتِ نايمة 😴",
 "راجعي القديم قبل ما تبدئي الجديد، التكرار بيعلّم الشاطرات 🔁",
 "يوم وحش مش معناه أسبوع وحش، ابدئي من جديد النهاردة 🌅"];
-const TEMPLATES={
-"ابتدائي":[["لغة عربية",12,5],["رياضيات",12,5],["لغة إنجليزية",10,4],["علوم",8,3],["دراسات اجتماعية",8,3],["تربية دينية",6,2]],
-"إعدادي":[["لغة عربية",14,5],["رياضيات",14,5],["لغة إنجليزية",12,4],["علوم",12,4],["دراسات اجتماعية",10,3],["تربية دينية",6,2]],
-"ثانوي":[["لغة عربية",16,5],["لغة إنجليزية",14,4],["رياضيات",16,5],["فيزياء",14,5],["كيمياء",14,4],["أحياء",12,4],["تاريخ",10,3],["جغرافيا",10,3]],
-"جامعة":[["مادة 1",10,4],["مادة 2",10,4],["مادة 3",10,3],["مادة 4",10,3],["مادة 5",10,3]]};
+const TEMPLATES={};
 function blank(){return{
  profile:{name:"",stage:"ثانوي",goal:"",availMin:180,onboarded:false},
  subjects:[],lessons:[],tasks:[],exams:[],grades:[],habits:[],rewards:[],
@@ -636,72 +632,8 @@ function renderTasks(){
 }
 /* ===== schedule & subjects ===== */
 let editingLessonId=null,editingSubjectId=null;
-function renderSchedule(){
- const dow=new Date().getDay();
- $("weekGrid").innerHTML=WEEK_ORDER.map(d=>{
-  const ls=S.lessons.filter(l=>l.day===d).sort((a,b)=>a.time<b.time?-1:1);
-  const dayMin=ls.reduce((a,l)=>a+(+l.dur||0),0);
-  return `<div class="dayh">${DAYS[d]}${d===dow?' <span class="chip ok">'+g("النهاردة","النهاردة")+"</span>":""}${dayMin?' <span class="mut small">('+dayMin+" "+g("دقيقة حصص","دقيقة حصص")+")</span>":""}</div>`+
-   (ls.length?ls.map(l=>`<div class="item"><div class="grow"><span class="t">${esc(l.title)}</span> <span class="chip">${esc(l.type)}</span><div class="mut">🕐 ${esc(l.time)} · ${l.dur} ${g("دقيقة","دقيقة")}</div></div><button class="iconbtn" data-lsedit="${l.id}" aria-label="${g("تعديل الحصة","تعديل الحصة")}: ${esc(l.title)}">✏️</button><button class="iconbtn" data-lsdel="${l.id}" aria-label="${g("حذف الحصة","حذف الحصة")}: ${esc(l.title)}">🗑️</button></div>`).join("")
-   :`<p class="mut small">${g("مفيش حصص","مفيش حصص")}</p>`);}).join("");
- document.querySelectorAll("[data-lsedit]").forEach(b=>b.onclick=()=>{
-  const l=S.lessons.find(x=>x.id===b.dataset.lsedit);if(!l)return;
-  editingLessonId=l.id;$("lsDay").value=l.day;$("lsType").value=l.type;
-  $("lsTitle").value=l.title;$("lsTime").value=l.time;$("lsDur").value=l.dur;
-  $("lsAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("lsTitle").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-lsdel]").forEach(b=>b.onclick=()=>{
-  const l=S.lessons.find(x=>x.id===b.dataset.lsdel);
-  if(!confirm(g("حذف الحصة","حذف الحصة")+" «"+(l?l.title:"")+"»؟"))return;
-  S.lessons=S.lessons.filter(x=>x.id!==b.dataset.lsdel);save();renderAll();});
- $("subjectsList").innerHTML=S.subjects.length?S.subjects.map(s=>`
-  <div class="item"><div class="grow">
-   <span class="t">${esc(s.name)}</span> ${s.weak?'<span class="chip hot">'+g("نقطة ضعف","نقطة ضعف")+"</span>":""}
-   <div class="bar"><i style="width:${pctOf(s)}%"></i></div>
-   <div class="mut">${s.chDone}/${s.chTotal} ${g("فصل","فصل")} · ${pctOf(s)}% · ${g("الأهمية","الأهمية")} ${"⭐".repeat(s.weight)}</div>
-   <div class="row" style="margin-top:6px">
-    <span class="stepper"><button data-ch="-1" data-id="${s.id}" aria-label="${g("إنقاص فصل من","إنقاص فصل من")} ${esc(s.name)}">−</button><b>${s.chDone}</b><button data-ch="1" data-id="${s.id}" aria-label="${g("إضافة فصل منجز في","إضافة فصل منجز في")} ${esc(s.name)}">+</button></span>
-    <button class="btn ghost mini" data-weak="${s.id}">${s.weak?g("شيل علامة الضعف","شيلي علامة الضعف"):g("علّم كنقطة ضعف 🎯","علّمي كنقطة ضعف 🎯")}</button>
-    <button class="iconbtn" data-sbedit="${s.id}" aria-label="${g("تعديل المادة","تعديل المادة")}: ${esc(s.name)}">✏️</button><button class="iconbtn" data-sbdel="${s.id}" aria-label="${g("حذف المادة","حذف المادة")}: ${esc(s.name)}">🗑️</button>
-   </div>
-  </div></div>`).join("")
-  :`<p class="mut">${g("لسه مفيش مواد.","لسه مفيش مواد.")}</p>`;
- document.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{
-  const s=S.subjects.find(x=>x.id===b.dataset.id);if(!s)return;
-  s.chDone=Math.max(0,Math.min(s.chTotal,s.chDone+ +b.dataset.ch));
-  if(s.chDone===s.chTotal&&s.chTotal>0&&+b.dataset.ch>0&&s.xpGivenFor!==s.chTotal){
-   s.xpGivenFor=s.chTotal;addXP(25,g("إكمال مادة","إكمال مادة"));
-   toast(g("خلصت مادة كاملة! +25 نقطة 🎉","خلصتي مادة كاملة! +25 نقطة 🎉"));}
-  save();renderAll();});
- document.querySelectorAll("[data-weak]").forEach(b=>b.onclick=()=>{
-  const s=S.subjects.find(x=>x.id===b.dataset.weak);if(s){s.weak=!s.weak;save();renderAll();}});
- document.querySelectorAll("[data-sbedit]").forEach(b=>b.onclick=()=>{
-  const x=S.subjects.find(y=>y.id===b.dataset.sbedit);if(!x)return;
-  editingSubjectId=x.id;$("sbName").value=x.name;$("sbTotal").value=x.chTotal;$("sbWeight").value=x.weight;
-  $("sbAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("sbName").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-sbdel]").forEach(b=>b.onclick=()=>{
-  const x=S.subjects.find(y=>y.id===b.dataset.sbdel);if(!x)return;
-  if(!confirm(g("حذف مادة","حذف مادة")+" «"+x.name+"»؟ "+g("المهام والامتحانات والدرجات المرتبطة بيها هتبقى «عام».","المهام والامتحانات والدرجات المرتبطة بيها هتبقى «عام».")))return;
-  ["tasks","exams","grades","mistakes","cards","concepts","notes","questions"].forEach(k=>{
-   S[k].forEach(it=>{if(it.subject===x.id)it.subject="";});});
-  S.subjects=S.subjects.filter(y=>y.id!==x.id);save();renderAll();});
- $("tplBox").innerHTML=S.subjects.length>=(TEMPLATES[S.profile.stage]||[]).length?"":`<div class="good">${g("ابدأ بسرعة بقالب مرحلتك","ابدئي بسرعة بقالب مرحلتك")} (${esc(S.profile.stage)})</div>
- <button class="btn btn2" id="tplBtn">${g("حمّل قالب","حمّلي قالب")} ${esc(S.profile.stage)}</button>`;
- const tb=$("tplBtn");if(tb)tb.onclick=()=>{applyTemplate(S.profile.stage);save();renderAll();toast(g("اتحمّل القالب 📚","اتحمّل القالب 📚"));};
- const weak=S.subjects.filter(s=>s.weak);
- const unrev=S.mistakes.filter(m=>!m.reviewed);
- $("weakList").innerHTML=(weak.length||unrev.length)?
-  weak.map(s=>`<div class="item"><div class="grow"><span class="t">${esc(s.name)}</span>
-   <div class="mut">${g("إنجاز","إنجاز")} ${pctOf(s)}% · ${g("باقي","باقي")} ${s.chTotal-s.chDone} ${g("فصل","فصل")} · ${g("الأهمية","الأهمية")} ${"⭐".repeat(s.weight)}</div>
-   <div class="mut">${g("اقتراح: جلسة تركيز ${S.focusCfg.work} دقيقة النهاردة + حل أسئلة من سجل الأخطاء.","اقتراح: جلسة تركيز ${S.focusCfg.work} دقيقة النهاردة + حل أسئلة من سجل الأخطاء.")}</div></div></div>`).join("")+
-  (unrev.length?`<p class="mut">✏️ ${unrev.length} ${g("خطأ غير مراجع — راجعهم من قسم سجل الأخطاء.","خطأ غير مراجع — راجعيهم من قسم سجل الأخطاء.")}</p>`:"")
-  :`<p class="mut">${g("مفيش نقاط ضعف متسجلة دلوقتي. تمام كده 👏","مفيش نقاط ضعف متسجلة دلوقتي. تمام كده 👏")}</p>`;
-}
-function applyTemplate(stage){
- (TEMPLATES[stage]||TEMPLATES["ثانوي"]).forEach(t=>{
-  if(!S.subjects.some(s=>s.name===t[0]))
-   S.subjects.push({id:uid(),name:t[0],chDone:0,chTotal:t[1],weight:t[2],weak:false});});}
+function renderSchedule(){return[]}
+function applyTemplate(){return[]}
 /* ===== pomodoro ===== */
 const pomo={mode:"work",left:25*60,running:false,timer:null,endAt:0,configuredSec:25*60};
 function pomoLabel(){
@@ -809,293 +741,22 @@ let editingExamId=null;
 function gradeAvg(list){if(!list.length)return null;
  return list.reduce((a,x)=>a+(x.total?x.got/x.total*100:0),0)/list.length;}
 let editingGradeId=null;
-function renderGrades(){
- const avg=gradeAvg(S.grades);
- $("gradesSummary").innerHTML=avg===null?`<p class="mut">${g("لسه مفيش درجات متسجلة.","لسه مفيش درجات متسجلة.")}</p>`
-  :`<div class="grid2"><div class="stat"><b>${avg.toFixed(1)}%</b><span>${g("متوسطي العام","متوسطي العام")}</span></div>
-    <div class="stat"><b>${S.grades.length}</b><span>${g("اختبار متسجل","اختبار متسجل")}</span></div></div>`;
- $("gradesList").innerHTML=S.grades.slice().reverse().map(gr=>{
-  const p=gr.total?Math.round(gr.got/gr.total*100):0;
-  return `<div class="item"><div class="grow"><span class="t">${esc(subjName(gr.subject))}</span>
-   <span class="chip ${p>=85?"ok":p>=60?"gold":"hot"}">${p}%</span>
-   <div class="mut">${esc(gr.title||"")} · ${gr.got}/${gr.total} · ${fmtD(gr.date)}</div></div>
-   <button class="iconbtn" data-gredit="${gr.id}" aria-label="${g("تعديل الدرجة","تعديل الدرجة")}">✏️</button><button class="iconbtn" data-grdel="${gr.id}" aria-label="${g("حذف الدرجة","حذف الدرجة")}">🗑️</button></div>`;}).join("");
- document.querySelectorAll("[data-gredit]").forEach(b=>b.onclick=()=>{
-  const gr=S.grades.find(x=>x.id===b.dataset.gredit);if(!gr)return;
-  editingGradeId=gr.id;$("grSubject").value=gr.subject||"";$("grTitle").value=gr.title||"";
-  $("grGot").value=gr.got;$("grTotal").value=gr.total;
-  $("grAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("grGot").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-grdel]").forEach(b=>b.onclick=()=>{
-  if(!confirm(g("حذف الدرجة دي؟","حذف الدرجة دي؟")))return;
-  S.grades=S.grades.filter(x=>x.id!==b.dataset.grdel);save();renderAll();});
- const bySubj={};S.grades.forEach(gr=>{const k=subjName(gr.subject);
-  (bySubj[k]=bySubj[k]||[]).push(gr);});
- const subjAvgs=Object.keys(bySubj).map(k=>
-  `<span class="chip">${esc(k)}: ${gradeAvg(bySubj[k]).toFixed(0)}%</span>`).join(" ");
- if(subjAvgs)$("gradesSummary").innerHTML+=`<div style="margin-top:8px">${subjAvgs}</div>`;
- const target=+$("fcTarget").value||90,left=Math.max(1,+$("fcLeft").value||1);
- if(avg===null){$("forecastBox").innerHTML=`<p class="mut">${g("سجّل درجة واحدة على الأقل عشان نحسب التوقع.","سجّلي درجة واحدة على الأقل عشان نحسب التوقع.")}</p>`;return;}
- const n=S.grades.length;
- const need=(target*(n+left)-avg*n)/left;
- $("forecastBox").innerHTML=need<=0?`<div class="good">🎉 ${g("أنت أصلًا فوق هدفك، حافظ على مستواك!","انتِ أصلًا فوق هدفك، حافظي على مستواك!")}</div>`
-  :need>100?`<div class="warn">⚠️ ${g("هدف","هدف")} ${target}% ${g("محتاج","محتاج")} ${need.toFixed(1)}% ${g("في الباقي — ده فوق الممكن. قرّب الهدف شوية أو زوّد عدد الامتحانات الباقية.","في الباقي — ده فوق الممكن. قرّبي الهدف شوية أو زوّدي عدد الامتحانات الباقية.")}</div>`
-  :`<div class="good">🎯 ${g("عشان توصل","عشان توصلي")} ${target}% ${g("محتاج متوسط","محتاجة متوسط")} <b>${need.toFixed(1)}%</b> ${g("في كل امتحان من الـ","في كل امتحان من الـ")}${left} ${g("الباقيين. قدها 💪","الباقيين. قدها 💪")}</div>`;}
+function renderGrades(){return[]}
 /* ===== habits, xp, badges, rewards ===== */
-function badges(){
- const doneTasks=S.tasks.filter(t=>t.done).length;
- const sessions=Object.values(S.focus).reduce((a,x)=>a+(x.sessions||0),0);
- const revDone=S.exams.reduce((a,e)=>a+e.rev.filter(r=>r.done).length,0);
- return[
- ["first","🌱",g("أول خطوة","أول خطوة"),g("خلص أول مهمة","خلصي أول مهمة"),doneTasks>=1],
- ["tasks10","🚀",g("منطلق","منطلقة"),g("خلص 10 مهام","خلصي 10 مهام"),doneTasks>=10],
- ["tasks50","🏆",g("بطل المهام","بطلة المهام"),g("خلص 50 مهمة","خلصي 50 مهمة"),doneTasks>=50],
- ["focus5","🍅",g("مركّز","مركّزة"),g("5 جلسات تركيز","5 جلسات تركيز"),sessions>=5],
- ["focus25","🧘",g("عميق التركيز","عميقة التركيز"),g("25 جلسة تركيز","25 جلسة تركيز"),sessions>=25],
- ["streak7","🔥",g("سلسلة أسبوع","سلسلة أسبوع"),g("عادة 7 أيام ورا بعض","عادة 7 أيام ورا بعض"),maxStreak()>=7],
- ["streak30","💎",g("سلسلة شهر","سلسلة شهر"),g("عادة 30 يوم ورا بعض","عادة 30 يوم ورا بعض"),maxStreak()>=30],
- ["rev5","🔁",g("مراجع شاطر","مراجعة شاطرة"),g("خلص 5 أيام مراجعة","خلصي 5 أيام مراجعة"),revDone>=5],
- ["mist5","✏️",g("بيتعلم من غلطه","بتتعلم من غلطها"),g("راجع 5 أخطاء","راجعي 5 أخطاء"),S.mistakes.filter(m=>m.reviewed).length>=5],
- ["xp500","⭐",g("نجم النقاط","نجمة النقاط"),g("اجمع 500 نقطة","اجمعي 500 نقطة"),S.xpEarned>=500]];}
+function badges(){return[]}
 let editingHabitId=null,editingRewardId=null;
-function renderHabits(){
- const t=today();
- $("habitsList").innerHTML=S.habits.length?S.habits.map(h=>{
-  const last7=[];for(let i=6;i>=0;i--){const k=today(-i);
-   last7.push(`<span class="dot ${h.days[k]?"on":h.excuses[k]?"ex":""}" title="${fmtD(k)}${h.excuses[k]?" — "+g("يوم عذر","يوم عذر"):""}">${h.days[k]?"✓":h.excuses[k]?"🌿":""}</span>`);}
-  return `<div class="item"><div class="grow">
-   <span class="t">${esc(h.name)}</span> <span class="chip gold">🔥 ${habitStreak(h)} ${g("يوم","يوم")}</span>
-   <div class="dots" style="margin:7px 0">${last7.join("")}</div>
-   <div class="row">
-    <button class="btn mini ${h.days[t]?"ghost":""}" data-hb="${h.id}">${h.days[t]?g("اتعملت النهاردة ✓","اتعملت النهاردة ✓"):g("عملتها النهاردة","عملتها النهاردة")}</button>
-    <button class="btn ghost mini" data-hbex="${h.id}">${h.excuses[t]?g("يوم عذر ✓","يوم عذر ✓"):g("يوم عذر 🌿","يوم عذر 🌿")}</button>
-    <button class="iconbtn" data-hbedit="${h.id}" aria-label="${g("تعديل العادة","تعديل العادة")}: ${esc(h.name)}">✏️</button><button class="iconbtn" data-hbdel="${h.id}" aria-label="${g("حذف العادة","حذف العادة")}: ${esc(h.name)}">🗑️</button>
-   </div></div></div>`;}).join("")
-  :`<p class="mut">${g("لسه مفيش عادات. ابدأ بعادة صغيرة واحدة.","لسه مفيش عادات. ابدئي بعادة صغيرة واحدة.")}</p>`;
- document.querySelectorAll("[data-hb]").forEach(b=>b.onclick=()=>{
-  const h=S.habits.find(x=>x.id===b.dataset.hb);if(!h)return;
-  if(h.days[t])delete h.days[t];
-  else{h.days[t]=true;delete h.excuses[t];h.xpDays=h.xpDays||{};
-   if(!h.xpDays[t]){h.xpDays[t]=true;addXP(5,g("عادة","عادة"));
-    toast(g("عادة اتعملت! +5 نقطة 🔥","عادة اتعملت! +5 نقطة 🔥"));}}
-  save();renderAll();});
- document.querySelectorAll("[data-hbex]").forEach(b=>b.onclick=()=>{
-  const h=S.habits.find(x=>x.id===b.dataset.hbex);if(!h)return;
-  if(h.excuses[t])delete h.excuses[t];else{h.excuses[t]=true;delete h.days[t];
-   toast(g("يوم عذر متسجل، السلسلة محفوظة 🌿","يوم عذر متسجل، السلسلة محفوظة 🌿"));}
-  save();renderAll();});
- document.querySelectorAll("[data-hbedit]").forEach(b=>b.onclick=()=>{
-  const h=S.habits.find(x=>x.id===b.dataset.hbedit);if(!h)return;
-  editingHabitId=h.id;$("hbName").value=h.name;
-  $("hbAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("hbName").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-hbdel]").forEach(b=>b.onclick=()=>{
-  const h=S.habits.find(x=>x.id===b.dataset.hbdel);
-  if(!confirm(g("حذف العادة","حذف العادة")+" «"+(h?h.name:"")+"»؟"))return;
-  S.habits=S.habits.filter(x=>x.id!==b.dataset.hbdel);save();renderAll();});
- const level=Math.floor(S.xpEarned/200)+1,inLevel=S.xpEarned%200;
- $("xpBox").innerHTML=`<div class="grid3">
-  <div class="stat"><b>${level}</b><span>${g("المستوى","المستوى")}</span></div>
-  <div class="stat"><b>${S.xpEarned-S.xpSpent}</b><span>${g("نقطة متاحة","نقطة متاحة")}</span></div>
-  <div class="stat"><b>${S.xpEarned}</b><span>${g("إجمالي النقاط","إجمالي النقاط")}</span></div></div>
-  <div class="bar"><i style="width:${inLevel/2}%"></i></div>
-  <p class="mut">${g("باقي","باقي")} ${200-inLevel} ${g("نقطة للمستوى الجاي","نقطة للمستوى الجاي")} · ${g("المصروفة","المصروفة")} ${S.xpSpent}</p>
-  ${S.xpLog.length?`<p class="mut small">${g("آخر نقاط","آخر نقاط")}: ${S.xpLog.slice(-5).reverse().map(x=>"+"+x.n+" "+esc(x.reason)).join(" · ")}</p>`:""}`;
- let badgeChanged=false;
- const badgeRows=badges().map(b=>{
-  if(b[4]&&!S.badgesUnlocked[b[0]]){S.badgesUnlocked[b[0]]=today();badgeChanged=true;}
-  const got=!!S.badgesUnlocked[b[0]];
-  return `<div class="badge ${got?"got":""}">
-  <div class="bi" aria-hidden="true">${b[1]}</div><div class="grow"><b>${b[2]}</b><div class="mut">${b[3]}</div></div>
-  ${got?'<span class="chip gold">'+g("اتفتحت ✓","اتفتحت ✓")+"</span>":""}</div>`;});
- if(badgeChanged)save();
- $("badgesList").innerHTML=badgeRows.join("");
- const avail=S.xpEarned-S.xpSpent;
- $("rewardsList").innerHTML=S.rewards.length?S.rewards.map(r=>`<div class="item">
-  <div class="grow"><span class="t ${r.claimed?"done-t":""}">${esc(r.text)}</span>
-  <div class="mut">${r.cost} ${g("نقطة","نقطة")} · ${g("المتاح","المتاح")} ${avail}${r.claimed?" · "+g("اتاخدت 🎉","اتاخدت 🎉"):""}</div></div>
-  ${!r.claimed?`<button class="btn mini" data-rw="${r.id}" ${avail<r.cost?"disabled":""}>${g("استبدلها","استبدليها")}</button>`:""}
-  <button class="iconbtn" data-rwedit="${r.id}" aria-label="${g("تعديل المكافأة","تعديل المكافأة")}">✏️</button><button class="iconbtn" data-rwdel="${r.id}" aria-label="${g("حذف المكافأة","حذف المكافأة")}">🗑️</button></div>`).join("")
-  :`<p class="mut">${g("حط مكافأة تحفّزك واجمع نقاطها.","حطي مكافأة تحفّزك واجمعي نقاطها.")}</p>`;
- document.querySelectorAll("[data-rw]").forEach(b=>b.onclick=()=>{
-  const r=S.rewards.find(x=>x.id===b.dataset.rw);if(!r||r.claimed||S.xpEarned-S.xpSpent<r.cost)return;
-  if(!confirm(g("استبدال","استبدال")+" «"+r.text+"» "+g("مقابل","مقابل")+" "+r.cost+" "+g("نقطة؟","نقطة؟")))return;
-  r.claimed=true;S.xpSpent+=r.cost;save();renderAll();
-  toast(g("مبروك المكافأة! 🎉 تستاهلها","مبروك المكافأة! 🎉 تستاهليها"));});
- document.querySelectorAll("[data-rwedit]").forEach(b=>b.onclick=()=>{
-  const r=S.rewards.find(x=>x.id===b.dataset.rwedit);if(!r)return;
-  editingRewardId=r.id;$("rwText").value=r.text;$("rwCost").value=r.cost;
-  $("rwAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("rwText").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-rwdel]").forEach(b=>b.onclick=()=>{
-  if(!confirm(g("حذف المكافأة دي؟","حذف المكافأة دي؟")))return;
-  S.rewards=S.rewards.filter(x=>x.id!==b.dataset.rwdel);save();renderAll();});}
+function renderHabits(){return[]}
 /* ===== mistakes / concepts / questions ===== */
 let editingMistakeId=null;
-function renderMistakes(){
- const un=S.mistakes.filter(m=>!m.reviewed).length;
- const mf=$("msFilter")?$("msFilter").value:"";
- const mq=($("msSearch")?$("msSearch").value:"").trim().toLowerCase();
- const shown=S.mistakes.filter(m=>(!mf||m.subject===mf)&&
-  (!mq||(m.q+" "+(m.correct||"")+" "+(m.lesson||"")).toLowerCase().includes(mq)));
- $("mistakesList").innerHTML=(S.mistakes.length?`<p class="mut">${S.mistakes.length} ${g("خطأ متسجل","خطأ متسجل")} · ${un} ${g("لسه ما اتراجعش","لسه ما اتراجعش")}</p>`:"")+
-  (shown.slice().reverse().map(m=>`<div class="item">
-   <button class="chk ${m.reviewed?"on":""}" data-ms="${m.id}" aria-label="${g("مراجعة الخطأ","مراجعة الخطأ")}" aria-pressed="${!!m.reviewed}">${m.reviewed?"✓":""}</button>
-   <div class="grow"><span class="t">${esc(subjName(m.subject))}</span> <span class="mut">${fmtD(m.date)}</span>
-   <div>${esc(m.q)}</div>
-   ${m.correct?`<div class="mut">✅ ${g("الصح","الصح")}: ${esc(m.correct)}</div>`:""}
-   ${m.lesson?`<div class="mut">💡 ${esc(m.lesson)}</div>`:""}
-   ${m.reviewAt?`<div class="mut">🔁 ${g("أراجعه","أراجعه")} ${fmtD(m.reviewAt)}${!m.reviewed&&m.reviewAt<=today()?" "+g("— جه معاده!","— جه معاده!"):""}</div>`:""}
-   </div><button class="iconbtn" data-msedit="${m.id}" aria-label="${g("تعديل الخطأ","تعديل الخطأ")}">✏️</button><button class="iconbtn" data-msdel="${m.id}" aria-label="${g("حذف الخطأ","حذف الخطأ")}">🗑️</button></div>`).join("")
-  ||`<p class="mut">${g("مفيش أخطاء متسجلة لسه.","مفيش أخطاء متسجلة لسه.")}</p>`);
- document.querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{
-  const m=S.mistakes.find(x=>x.id===b.dataset.ms);if(!m)return;
-  m.reviewed=!m.reviewed;
-  if(m.reviewed&&!m.xpGiven){m.xpGiven=true;addXP(5,g("مراجعة خطأ","مراجعة خطأ"));
-   toast(g("خطأ اتراجع! +5 نقطة ✏️","خطأ اتراجع! +5 نقطة ✏️"));}
-  save();renderAll();});
- document.querySelectorAll("[data-msedit]").forEach(b=>b.onclick=()=>{
-  const m=S.mistakes.find(x=>x.id===b.dataset.msedit);if(!m)return;
-  editingMistakeId=m.id;$("msSubject").value=m.subject||"";$("msQ").value=m.q;
-  $("msCorrect").value=m.correct||"";$("msLesson").value=m.lesson||"";
-  $("msReview").value=m.reviewAt||"";
-  $("msAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("msQ").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-msdel]").forEach(b=>b.onclick=()=>{
-  if(!confirm(g("حذف الخطأ ده؟","حذف الخطأ ده؟")))return;
-  S.mistakes=S.mistakes.filter(x=>x.id!==b.dataset.msdel);save();renderAll();});}
-function renderConcepts(){
- const q=($("cnSearch").value||"").trim().toLowerCase();
- const list=S.concepts.filter(c=>!q||(c.title+" "+c.body+" "+subjName(c.subject)).toLowerCase().includes(q));
- $("conceptsList").innerHTML=list.length?list.slice().reverse().map(c=>`<div class="item">
-  <div class="grow"><span class="t">${esc(c.title)}</span> <span class="chip">${esc(subjName(c.subject))}</span>
-  <div class="mut" style="white-space:pre-wrap;unicode-bidi:plaintext">${esc(c.body)}</div>
-  <button class="btn ghost mini" data-cncopy="${c.id}">${g("انسخ","انسخي")}</button></div>
-  <button class="iconbtn" data-cnedit="${c.id}" aria-label="${g("تعديل المفهوم","تعديل المفهوم")}">✏️</button><button class="iconbtn" data-cndel="${c.id}" aria-label="${g("حذف المفهوم","حذف المفهوم")}">🗑️</button></div>`).join("")
-  :`<p class="mut">${g("مفيش مفاهيم مطابقة.","مفيش مفاهيم مطابقة.")}</p>`;
- document.querySelectorAll("[data-cncopy]").forEach(b=>b.onclick=()=>{
-  const c=S.concepts.find(x=>x.id===b.dataset.cncopy);if(!c)return;
-  const txt=c.title+"\n"+c.body;
-  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(
-   ()=>toast(g("اتنسخ 📋","اتنسخ 📋")),()=>toast(txt));
-  else toast(txt);});
- document.querySelectorAll("[data-cnedit]").forEach(b=>b.onclick=()=>{
-  const c=S.concepts.find(x=>x.id===b.dataset.cnedit);if(!c)return;
-  editingConceptId=c.id;$("cnSubject").value=c.subject||"";
-  $("cnTitle").value=c.title;$("cnBody").value=c.body;
-  $("cnAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("cnTitle").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-cndel]").forEach(b=>b.onclick=()=>{
-  if(!confirm(g("حذف المفهوم ده؟","حذف المفهوم ده؟")))return;
-  S.concepts=S.concepts.filter(x=>x.id!==b.dataset.cndel);save();renderAll();});}
+function renderMistakes(){return[]}
+function renderConcepts(){return[]}
 let editingConceptId=null,editingCardId=null,editingNoteId=null,editingQuestionId=null;
-function renderQuestions(){
- const qf=$("qsFilter")?$("qsFilter").value:"";
- const shown=S.questions.filter(q=>!qf||(qf==="asked"?q.asked:!q.asked));
- $("questionsList").innerHTML=shown.length?shown.slice().reverse().map(q=>`<div class="item">
-  <button class="chk ${q.asked?"on":""}" data-qs="${q.id}" aria-label="${g("تم سؤال المعلم","تم سؤال المعلم")}" aria-pressed="${!!q.asked}">${q.asked?"✓":""}</button>
-  <div class="grow"><span class="${q.asked?"done-t":""}">${esc(q.text)}</span>
-  <div class="mut">${esc(subjName(q.subject))} · ${q.asked?g("اتسأل ✓","اتسأل ✓")+(q.askedAt?" "+fmtD(q.askedAt):""):g("لسه ما اتسألش","لسه ما اتسألش")}</div>
-  ${q.answer?`<div class="mut">💬 ${g("إجابة المعلم","إجابة المعلم")}: ${esc(q.answer)}</div>`:""}</div>
-  <button class="iconbtn" data-qsedit="${q.id}" aria-label="${g("تعديل السؤال","تعديل السؤال")}">✏️</button>
-  <button class="iconbtn" data-qsdel="${q.id}" aria-label="${g("حذف السؤال","حذف السؤال")}">🗑️</button></div>`).join("")
-  :`<p class="mut">${g("مفيش أسئلة لسه. أول ما تقف قدامك حاجة اكتبها هنا.","مفيش أسئلة لسه. أول ما تقف قدامك حاجة اكتبيها هنا.")}</p>`;
- document.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{
-  const q=S.questions.find(x=>x.id===b.dataset.qs);
-  if(q){q.asked=!q.asked;q.askedAt=q.asked?today():"";save();renderAll();}});
- document.querySelectorAll("[data-qsedit]").forEach(b=>b.onclick=()=>{
-  const q=S.questions.find(x=>x.id===b.dataset.qsedit);if(!q)return;
-  editingQuestionId=q.id;$("qsSubject").value=q.subject||"";
-  $("qsText").value=q.text;$("qsAnswer").value=q.answer||"";
-  $("qsAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("qsText").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-qsdel]").forEach(b=>b.onclick=()=>{
-  if(!confirm(g("حذف السؤال ده؟","حذف السؤال ده؟")))return;
-  S.questions=S.questions.filter(x=>x.id!==b.dataset.qsdel);save();renderAll();});}
+function renderQuestions(){return[]}
 /* ===== flashcards ===== */
 let cardIdx=0,cardFlipped=false;
-function renderCards(){
- const cf=$("cdFilter")?$("cdFilter").value:"";
- const pool=S.cards.filter(x=>!cf||x.subject===cf);
- if(cardIdx>=pool.length)cardIdx=Math.max(0,pool.length-1);
- const c=pool[cardIdx];
- const unknown=S.cards.filter(x=>!x.known).length;
- $("cardStudy").innerHTML=c?`
-  <p class="mut" style="text-align:center">${g("بطاقة","بطاقة")} ${cardIdx+1} ${g("من","من")} ${pool.length} · ${esc(subjName(c.subject))} · ${unknown} ${g("لسه ما اتحفظتش","لسه ما اتحفظتش")} ${c.known?'· <span class="chip ok">'+g("عارفها ✓","عارفاها ✓")+"</span>":""}${c.nextReview?" · "+g("مراجعة جاية","مراجعة جاية")+" "+fmtD(c.nextReview):""}</p>
-  <div class="flip ${cardFlipped?"flipped":""}" id="flipCard" role="button" tabindex="0" aria-pressed="${cardFlipped}" aria-label="${g("قلب البطاقة","قلب البطاقة")}"><div class="in">
-   <div class="face front"><div>${esc(c.front)}<div class="mut small" style="margin-top:8px">${g("دوس عشان تقلبها","دوسي عشان تقلبيها")}</div></div></div>
-   <div class="face back"><div>${esc(c.back)}</div></div>
-  </div></div>
-  <div class="row" style="justify-content:center">
-   <button class="btn ghost mini" id="cardPrev">${g("اللي قبلها","اللي قبلها")}</button>
-   <button class="btn ghost mini" id="cardShuffle">${g("خلط 🔀","خلط 🔀")}</button>
-   <button class="btn mini" id="cardKnown">${c.known?g("لسه بحفظها","لسه بحفظها"):g("عارفها ✓","عارفاها ✓")}</button>
-   <button class="btn ghost mini" id="cardNext">${g("اللي بعدها","اللي بعدها")}</button>
-  </div>
-  <div class="row" style="justify-content:center">
-   <button class="btn ghost mini" data-diff="1">${g("صعب","صعب")}</button>
-   <button class="btn ghost mini" data-diff="3">${g("متوسط","متوسط")}</button>
-   <button class="btn ghost mini" data-diff="7">${g("سهل","سهل")}</button>
-  </div>`
-  :`<p class="mut">${g("مفيش بطاقات لسه. أضف أول بطاقة تحت.","مفيش بطاقات لسه. أضيفي أول بطاقة تحت.")}</p>`;
- const fc=$("flipCard");
- const flipIt=()=>{cardFlipped=!cardFlipped;fc.classList.toggle("flipped",cardFlipped);
-  fc.setAttribute("aria-pressed",cardFlipped);};
- if(fc){fc.onclick=flipIt;
-  fc.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flipIt();}};}
- document.querySelectorAll("[data-diff]").forEach(b=>b.onclick=()=>{
-  if(!c)return;c.nextReview=today(+b.dataset.diff);
-  if(+b.dataset.diff>=7)c.known=true;
-  save();renderAll();toast(g("المراجعة الجاية","المراجعة الجاية")+" "+fmtD(c.nextReview));});
- const mv=d=>{if(!pool.length)return;cardIdx=(cardIdx+d+pool.length)%pool.length;cardFlipped=false;renderCards();};
- if($("cardPrev"))$("cardPrev").onclick=()=>mv(-1);
- if($("cardNext"))$("cardNext").onclick=()=>mv(1);
- if($("cardShuffle"))$("cardShuffle").onclick=()=>{
-  if(pool.length>1){let n;do{n=Math.floor(Math.random()*pool.length);}while(n===cardIdx);cardIdx=n;}
-  cardFlipped=false;renderCards();};
- if($("cardKnown"))$("cardKnown").onclick=()=>{c.known=!c.known;
-  if(c.known&&!c.xpGiven){c.xpGiven=true;addXP(2,g("حفظ بطاقة","حفظ بطاقة"));}
-  save();renderAll();};
- $("cardsList").innerHTML=S.cards.length?`<h3>${g("كل البطاقات","كل البطاقات")} (${S.cards.length})</h3>`+
-  S.cards.map((x,i)=>`<div class="item"><div class="grow"><span class="t">${esc(x.front)}</span>
-   <div class="mut">${esc(subjName(x.subject))}${x.known?" · "+g("عارفها ✓","عارفاها ✓"):""}</div></div>
-   <button class="iconbtn" data-cdedit="${x.id}" aria-label="${g("تعديل البطاقة","تعديل البطاقة")}">✏️</button><button class="iconbtn" data-cddel="${x.id}" aria-label="${g("حذف البطاقة","حذف البطاقة")}">🗑️</button></div>`).join(""):"";
- document.querySelectorAll("[data-cdedit]").forEach(b=>b.onclick=()=>{
-  const x=S.cards.find(y=>y.id===b.dataset.cdedit);if(!x)return;
-  editingCardId=x.id;$("cdSubject").value=x.subject||"";
-  $("cdFront").value=x.front;$("cdBack").value=x.back;
-  $("cdAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("cdFront").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-cddel]").forEach(b=>b.onclick=()=>{
-  if(!confirm(g("حذف البطاقة دي؟","حذف البطاقة دي؟")))return;
-  S.cards=S.cards.filter(x=>x.id!==b.dataset.cddel);save();renderAll();});}
+function renderCards(){return[]}
 /* ===== notes ===== */
-function renderNotes(){
- $("notesList").innerHTML=S.notes.length?S.notes.slice().reverse().map(n=>{
-  if(n.type==="mindmap"){
-   const branches=String(n.branches||"").split("\n").filter(x=>x.trim());
-   return `<div class="item"><div class="grow"><span class="t">🗺️ ${esc(n.title)}</span> <span class="chip">${esc(subjName(n.subject))}</span>
-    <div style="margin:8px 0"><span class="chip gold" style="font-size:15px;padding:6px 16px">${esc(n.center)}</span></div>
-    ${branches.map(b=>`<div class="mut">↳ ${esc(b)}</div>`).join("")}
-    </div><button class="iconbtn" data-ntedit="${n.id}" aria-label="${g("تعديل الملاحظة","تعديل الملاحظة")}">✏️</button><button class="iconbtn" data-ntdel="${n.id}" aria-label="${g("حذف الملاحظة","حذف الملاحظة")}">🗑️</button></div>`;}
-  return `<div class="item"><div class="grow"><span class="t">📝 ${esc(n.title)}</span> <span class="chip">${esc(subjName(n.subject))}</span>
-   ${n.cues?`<div class="mut">🔑 ${esc(n.cues)}</div>`:""}
-   ${n.body?`<div style="white-space:pre-wrap">${esc(n.body)}</div>`:""}
-   ${n.summary?`<div class="good" style="margin-top:6px">${g("الملخص","الملخص")}: ${esc(n.summary)}</div>`:""}
-   </div><button class="iconbtn" data-ntedit="${n.id}" aria-label="${g("تعديل الملاحظة","تعديل الملاحظة")}">✏️</button><button class="iconbtn" data-ntdel="${n.id}" aria-label="${g("حذف الملاحظة","حذف الملاحظة")}">🗑️</button></div>`;}).join("")
-  :`<p class="mut">${g("مفيش ملاحظات لسه.","مفيش ملاحظات لسه.")}</p>`;
- document.querySelectorAll("[data-ntedit]").forEach(b=>b.onclick=()=>{
-  const n=S.notes.find(x=>x.id===b.dataset.ntedit);if(!n)return;
-  editingNoteId=n.id;$("ntSubject").value=n.subject||"";$("ntType").value=n.type;
-  $("ntType").onchange();$("ntTitle").value=n.title;
-  $("ntCues").value=n.cues||"";$("ntBody").value=n.body||"";
-  $("ntSummary").value=n.summary||"";$("ntCenter").value=n.center||"";
-  $("ntBranches").value=n.branches||"";
-  $("ntAdd").textContent=g("احفظ التعديل","احفظي التعديل");
-  setTimeout(()=>$("ntTitle").scrollIntoView({behavior:"smooth",block:"center"}),80);});
- document.querySelectorAll("[data-ntdel]").forEach(b=>b.onclick=()=>{
-  if(!confirm(g("حذف الملاحظة دي؟","حذف الملاحظة دي؟")))return;
-  S.notes=S.notes.filter(x=>x.id!==b.dataset.ntdel);save();renderAll();});}
+function renderNotes(){return[]}
 /* ===== health ===== */
 const MOODS=["😖","😕","😐","🙂","😄"];
 const MOODNAMES=[g("تعبان جدًا","تعبانة جدًا"),g("مش أحسن حاجة","مش أحسن حاجة"),g("عادي","عادي"),g("كويس","كويسة"),g("مبسوط","مبسوطة")];
@@ -1113,174 +774,22 @@ const STRESS_TIPS=F?[
   ["😴","نوم ثابت","نام واصحى في مواعيد ثابتة، خصوصًا قبل الامتحانات."],
   ["💬","اتكلم","التوتر بيقل لما بنحكي. كلم حد قريب منك."]];
 function healthToday(){const k=today();if(!S.health[k])S.health[k]={sleep:"",water:0,mood:0};return S.health[k];}
-function renderHealth(){
- const h=healthToday();
- if(document.activeElement!==$("hlSleep"))$("hlSleep").value=h.sleep;
- $("waterVal").textContent=h.water;
- const wg=+S.waterGoal||8;
- $("waterGoalLbl").textContent=g("الهدف","الهدف")+" "+wg+" "+g("كوبايات","كوبايات");
- $("waterBar").style.width=Math.min(100,Math.round(h.water/wg*100))+"%";
- if(document.activeElement!==$("waterGoal"))$("waterGoal").value=wg;
- $("healthWeek").innerHTML="<h3>"+g("آخر 7 أيام","آخر 7 أيام")+"</h3>"+
-  [6,5,4,3,2,1,0].map(i=>{const k=today(-i),x=S.health[k]||{};
-   return `<div class="row" style="justify-content:space-between"><span>${fmtD(k)}</span>
-   <span class="mut">😴 ${x.sleep===""||x.sleep===undefined?"—":x.sleep} · 💧 ${x.water||0} · ${x.mood?MOODS[x.mood-1]:"—"}</span></div>`;}).join("");
- $("moodRow").innerHTML=MOODS.map((m,i)=>`<button data-mood="${i+1}" class="${h.mood===i+1?"on":""}" aria-label="${g("مزاجي","مزاجي")}: ${MOODNAMES[i]}" aria-pressed="${h.mood===i+1}">${m}</button>`).join("");
- document.querySelectorAll("[data-mood]").forEach(b=>b.onclick=()=>{
-  healthToday().mood=+b.dataset.mood;save();renderHealth();});
- let tip="";
- const sl=parseFloat(h.sleep);
- if(h.sleep!==""&&h.sleep!==null&&!isNaN(sl)&&sl<6)tip=g("نومك قليل النهاردة 😴 حاول تنام بدري، المخ بيحفظ أثناء النوم.","نومك قليل النهاردة 😴 حاولي تنامي بدري، المخ بيحفظ أثناء النوم.");
- else if(h.water<4&&new Date().getHours()>=14)tip=g("اشرب مية أكتر 💧 الجفاف بيقلل التركيز.","اشربي مية أكتر 💧 الجفاف بيقلل التركيز.");
- else if(h.mood&&h.mood<=2)tip=g("يوم تقيل؟ خد نفس عميق وابدأ بأسهل مهمة، الحركة بتجيب الحركة 🌿","يوم تقيل؟ خدي نفس عميق وابدئي بأسهل مهمة، الحركة بتجيب الحركة 🌿");
- $("healthTip").innerHTML=tip?`<div class="warn" style="margin-top:12px">${tip}</div>`:"";
- const tips=STRESS_TIPS;
- $("stressTips").innerHTML=tips.map(t=>`<div class="item"><div style="font-size:24px">${t[0]}</div>
-  <div class="grow"><span class="t">${t[1]}</span><div class="mut">${t[2]}</div></div></div>`).join("");}
+function renderHealth(){return[]}
 /* ===== weekly ===== */
 function weekKey(){const d=new Date();const diff=(d.getDay()+1)%7;d.setDate(d.getDate()-diff);return dstr(d);}
-function renderWeekly(){
- const from=weekKey();
- const toD=parseD(from);toD.setDate(toD.getDate()+6);const to=dstr(toD);
- const inWeek=k=>k&&k>=from&&k<=to;
- const doneTasks=S.tasks.filter(t=>t.done&&inWeek(t.doneAt)).length;
- const prevFromD=parseD(from);prevFromD.setDate(prevFromD.getDate()-7);
- const prevFrom=dstr(prevFromD);
- const prevToD=parseD(from);prevToD.setDate(prevToD.getDate()-1);
- const prevTo=dstr(prevToD);
- const prevTasks=S.tasks.filter(t=>t.done&&t.doneAt>=prevFrom&&t.doneAt<=prevTo).length;
- let focusMin=0,sessions=0,prevFocus=0;
- for(let i=0;i<7;i++){const d=parseD(from);d.setDate(d.getDate()+i);
-  const f=S.focus[dstr(d)];if(f){focusMin+=f.minutes||0;sessions+=f.sessions||0;}
-  const pd=parseD(prevFrom);pd.setDate(pd.getDate()+i);
-  const pf=S.focus[dstr(pd)];if(pf)prevFocus+=pf.minutes||0;}
- let habitDone=0,habitPossible=0;
- S.habits.forEach(h=>{for(let i=0;i<7;i++){const d=parseD(from);d.setDate(d.getDate()+i);
-   const k=dstr(d);if(h.created&&k<h.created)continue;habitPossible++;
-   if(h.days[k]||h.excuses[k])habitDone++;}});
- const habitPct=habitPossible?Math.round(habitDone/habitPossible*100):0;
- const avg=gradeAvg(S.grades.filter(gr=>inWeek(gr.date)));
- const rev=S.exams.reduce((a,e)=>a+e.rev.filter(r=>r.done&&inWeek(r.doneAt)).length,0);
- $("weeklyReport").innerHTML=`<div class="grid2">
-  <div class="stat"><b>${doneTasks}</b><span>${g("مهمة خلصت","مهمة خلصت")}</span></div>
-  <div class="stat"><b>${focusMin}</b><span>${g("دقيقة تركيز","دقيقة تركيز")} (${sessions} ${g("جلسة","جلسة")})</span></div>
-  <div class="stat"><b>${habitPct}%</b><span>${g("التزام بالعادات","التزام بالعادات")}</span></div>
-  <div class="stat"><b>${avg===null?"—":avg.toFixed(0)+"%"}</b><span>${g("متوسط الدرجات","متوسط الدرجات")}</span></div>
-  <div class="stat"><b>${rev}</b><span>${g("يوم مراجعة منجز","يوم مراجعة منجز")}</span></div>
-  <div class="stat"><b>${maxStreak()} 🔥</b><span>${g("أطول سلسلة حالية","أطول سلسلة حالية")}</span></div></div>
-  <p class="mut">${g("أسبوع السبت للجمعة","أسبوع السبت للجمعة")} (${fmtD(from)} – ${fmtD(to)}). ${g("الأسبوع اللي فات","الأسبوع اللي فات")}: ${prevTasks} ${g("مهمة","مهمة")} · ${prevFocus} ${g("دقيقة تركيز","دقيقة تركيز")}. ${g("قارن نفسك بنفسك، مش بحد تاني.","قارني نفسك بنفسك، مش بحد تاني.")}</p>`;
- const wk=S.weekly[weekKey()]||{};
- if(document.activeElement!==$("wkBest"))$("wkBest").value=wk.best||"";
- if(document.activeElement!==$("wkChallenge"))$("wkChallenge").value=wk.challenge||"";
- if(document.activeElement!==$("wkNext"))$("wkNext").value=wk.next||"";
- $("wkStars").innerHTML=[1,2,3,4,5].map(i=>`<button data-star="${i}" class="${(wk.rating||0)>=i?"on":""}" aria-label="${g("تقييم الأسبوع","تقييم الأسبوع")} ${i} ${g("من 5","من 5")}" aria-pressed="${(wk.rating||0)>=i}">${(wk.rating||0)>=i?"⭐":"☆"}</button>`).join("")+
-  ((wk.rating)?`<span class="mut" style="align-self:center">${wk.rating}/5</span>`:"");
- document.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{
-  const k=weekKey();if(!S.weekly[k])S.weekly[k]={};
-  S.weekly[k].rating=+b.dataset.star;save();renderWeekly();});
- $("wkSaved").innerHTML=wk.savedAt?`<p class="mut">${g("آخر حفظ","آخر حفظ")}: ${fmtD(wk.savedAt)}</p>`:"";}
+function renderWeekly(){return[]}
 /* ===== stats & share card ===== */
-function renderStats(){
- const doneTasks=S.tasks.filter(t=>t.done).length;
- const focusMin=Object.values(S.focus).reduce((a,x)=>a+(x.minutes||0),0);
- const avg=gradeAvg(S.grades);
- const overall=weightedPct();
- $("statsGrid").innerHTML=`<div class="grid2">
-  <div class="stat"><b>${overall}%</b><span>${g("إنجاز المواد","إنجاز المواد")}</span></div>
-  <div class="stat"><b>${doneTasks}</b><span>${g("مهمة منجزة","مهمة منجزة")}</span></div>
-  <div class="stat"><b>${focusMin}</b><span>${g("دقيقة تركيز إجمالًا","دقيقة تركيز إجمالًا")}</span></div>
-  <div class="stat"><b>${S.xpEarned} ⭐</b><span>${g("إجمالي النقاط","إجمالي النقاط")}</span></div>
-  <div class="stat"><b>${maxStreak()} 🔥</b><span>${g("أطول سلسلة حالية","أطول سلسلة حالية")}</span></div>
-  <div class="stat"><b>${avg===null?"—":avg.toFixed(0)+"%"}</b><span>${g("متوسط الدرجات","متوسط الدرجات")}</span></div></div>`;
- $("subjectBars").innerHTML=S.subjects.length?`<h3>${g("تقدم كل مادة","تقدم كل مادة")}</h3>`+
-  S.subjects.map(s=>`<div class="row" style="justify-content:space-between"><span>${esc(s.name)}${s.weak?" 🎯":""}</span><b>${pctOf(s)}%</b></div>
-  <div class="bar"><i style="width:${pctOf(s)}%"></i></div>`).join(""):"";}
-function drawQR(ctx,matrix,x,y,size,logoImg){
- const n=matrix.length,quiet=2,cell=size/(n+quiet*2);
- ctx.fillStyle="#ffffff";ctx.fillRect(x,y,size,size);
- ctx.fillStyle="#14202e";
- for(let r=0;r<n;r++)for(let c=0;c<n;c++)
-  if(matrix[r][c]==="1")ctx.fillRect(x+(c+quiet)*cell,y+(r+quiet)*cell,cell+0.6,cell+0.6);
- if(logoImg){const ls=size*0.24,lx=x+(size-ls)/2,ly=y+(size-ls)/2;
-  ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(x+size/2,y+size/2,ls/2+5,0,7);ctx.fill();
-  ctx.save();ctx.beginPath();ctx.arc(x+size/2,y+size/2,ls/2,0,7);ctx.clip();
-  ctx.drawImage(logoImg,lx,ly,ls,ls);ctx.restore();}}
-function makeShareCard(){
- const cv=$("shareCv"),ctx=cv.getContext("2d");
- const W=1080,H=1350;
- const grad=ctx.createLinearGradient(0,0,W,H);
- CFG.share.forEach((c,i)=>grad.addColorStop(i/(CFG.share.length-1),c));
- ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- ctx.fillStyle="rgba(255,255,255,.08)";
- [[920,140,190],[90,1180,150],[980,1050,90]].forEach(c=>{ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,7);ctx.fill();});
- ctx.textAlign="center";ctx.direction="rtl";
- const logo=new Image();
- logo.onload=()=>{drawShareBody(ctx,logo,W,H);};
- logo.onerror=()=>{drawShareBody(ctx,null,W,H);};
- logo.src=CFG.logo;}
+function renderStats(){return[]}
+function drawQR(){return[]}
+function makeShareCard(){return[]}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();
  if(ctx.roundRect){ctx.roundRect(x,y,w,h,r);return;}
  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-function drawShareBody(ctx,logo,W,H){
- try{drawShareInner(ctx,logo,W,H);}
- catch(e){toast(g("حصلت مشكلة في عمل البطاقة، جرّب تاني","حصلت مشكلة في عمل البطاقة، جرّبي تاني"));}}
-function drawShareInner(ctx,logo,W,H){
- ctx.clearRect(0,0,W,H);
- const grad=ctx.createLinearGradient(0,0,W,H);
- CFG.share.forEach((c,i)=>grad.addColorStop(i/(CFG.share.length-1),c));
- ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- ctx.fillStyle="rgba(255,255,255,.08)";
- [[920,140,190],[90,1180,150],[980,1050,90]].forEach(c=>{ctx.beginPath();ctx.arc(c[0],c[1],c[2],0,7);ctx.fill();});
- ctx.textAlign="center";ctx.direction="rtl";
- ctx.fillStyle=CFG.shareInk;
- ctx.font="bold 58px Tahoma, Arial, sans-serif";
- ctx.fillText(g("إنجازي في المذاكرة 🎉","إنجازي في المذاكرة 🎉"),W/2,120);
- const name=S.profile.name;
- ctx.font="bold 74px Tahoma, Arial, sans-serif";
- ctx.fillText(($("shareHideName")&&$("shareHideName").checked)?g("طالب مجتهد","طالبة مجتهدة"):(name||g("طالب مجتهد","طالبة مجتهدة")),W/2,225);
- ctx.font="34px Tahoma, Arial, sans-serif";ctx.globalAlpha=.9;
- ctx.fillText((S.profile.stage||"")+" · "+fmtD(today()),W/2,285);ctx.globalAlpha=1;
- if(logo){ctx.save();ctx.beginPath();ctx.arc(W/2,440,105,0,7);ctx.clip();
-  ctx.drawImage(logo,W/2-105,335,210,210);ctx.restore();
-  ctx.strokeStyle=CFG.shareAccent;ctx.lineWidth=6;ctx.beginPath();ctx.arc(W/2,440,108,0,7);ctx.stroke();}
- const doneTasks=S.tasks.filter(t=>t.done).length;
- const focusMin=Object.values(S.focus).reduce((a,x)=>a+(x.minutes||0),0);
- const overall=weightedPct();
- const stats=[[overall+"%",g("إنجاز المواد","إنجاز المواد")],[doneTasks,g("مهمة منجزة","مهمة منجزة")],
-  [focusMin,g("دقيقة تركيز","دقيقة تركيز")],[maxStreak()+" 🔥",g("أطول سلسلة حالية","أطول سلسلة حالية")],
-  [S.xpEarned+" ⭐",g("نقطة","نقطة")],[(Math.floor(S.xpEarned/200)+1),g("المستوى","المستوى")]];
- stats.forEach((st,i)=>{
-  const col=i%3,rowI=Math.floor(i/3);
-  const x=W-190-col*350,y=640+rowI*185;
-  ctx.fillStyle="rgba(255,255,255,.14)";
-  rr(ctx,x-150,y-78,300,150,26);ctx.fill();
-  ctx.fillStyle=CFG.shareInk;ctx.font="bold 56px Tahoma, Arial, sans-serif";
-  ctx.fillText(String(st[0]),x,y-2);
-  ctx.font="30px Tahoma, Arial, sans-serif";ctx.globalAlpha=.9;ctx.fillText(st[1],x,y+46);ctx.globalAlpha=1;});
- ctx.font="bold 36px Tahoma, Arial, sans-serif";ctx.fillStyle=CFG.shareInk;
- ctx.fillText(g("بلانر المذاكرة الكامل — آثر للتصميمات","بلانر المذاكرة الكامل — آثر للتصميمات"),W/2,1052);
- const qrs=[[CFG.qr.wa,"واتساب"],[CFG.qr.ig,"إنستجرام"],[CFG.qr.tt,"تيك توك"]];
- qrs.forEach((q,i)=>{
-  const x=W-255-i*310;
-  drawQR(ctx,q[0],x-105,1085,210,logo);
-  ctx.fillStyle=CFG.shareInk;ctx.font="bold 30px Tahoma, Arial, sans-serif";
-  ctx.fillText(q[1],x,1332);});
- const cv=$("shareCv");cv.style.display="block";$("shareDl").style.display="inline-block";
- cv.scrollIntoView({behavior:"smooth",block:"center"});}
+function drawShareBody(){return[]}
+function drawShareInner(){return[]}
 /* ===== profile / backup ===== */
-function renderProfile(){
- const bi=$("bkInfo");
- if(bi){const ls=S.lastSaved?new Date(S.lastSaved):null;
-  const lb=S.lastBackup||"";
-  const stale=!lb||daysTo(lb)<-14;
-  bi.innerHTML=`<p class="mut">${g("آخر حفظ على الجهاز","آخر حفظ على الجهاز")}: ${ls?ls.toLocaleString("ar-EG"):"—"}<br>
-   ${g("آخر نسخة احتياطية منزلّة","آخر نسخة احتياطية منزلّة")}: ${lb?fmtD(lb):g("لسه ما نزّلتش","لسه ما نزّلتيش")}</p>
-   ${stale?`<div class="warn">${g("نزّل نسخة احتياطية دلوقتي عشان بياناتك ما تضيعش لو المتصفح مسحها.","نزّلي نسخة احتياطية دلوقتي عشان بياناتك ما تضيعش لو المتصفح مسحها.")}</div>`:""}`;}
- if(document.activeElement!==$("pfName"))$("pfName").value=S.profile.name||"";
- $("pfStage").value=S.profile.stage||"ثانوي";
- if(document.activeElement!==$("pfGoal"))$("pfGoal").value=S.profile.goal||"";
- if(document.activeElement!==$("pfAvail"))$("pfAvail").value=S.profile.availMin||180;}
+function renderProfile(){return[]}
 function renderAll(){
  fillSubjectSelects();
  renderDash();renderSchedule();renderTasks();renderFocusStats();renderExams();
