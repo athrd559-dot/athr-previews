@@ -81,7 +81,32 @@ section{scroll-margin-top:10px}
 <p class="mut" id="timesDisplay" aria-live="polite"></p>
 <button onclick="saveTimes()">حفظ المواقيت يدويًا</button> <button class="alt" onclick="refreshTimesBtn()">تحديث مواقيت اليوم تلقائيًا</button>
 <p>دعاء الإفطار: «ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ» <span class="mut">رواه أبو داود (2357)</span></p></div>
-
+<!-- NOTIF-CARD-START -->
+<style>#notifCard .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#notifCard .chk{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin:8px 0;cursor:pointer}
+#notifCard .chk input{width:26px;height:26px;margin:0;flex:none}
+#notifCard button{min-height:48px;padding:12px 16px;border-radius:14px;font-weight:700;cursor:pointer}
+#notifCard button:disabled{opacity:.45;cursor:not-allowed}
+@media print{#notifCard{display:none!important}}</style>
+<div class="card" id="notifCard"><h2>🔔 تنبيهات الصلاة والأذكار</h2>
+<p class="mut" id="notifStatus" role="status" aria-live="polite">جارٍ فحص حالة التنبيهات…</p>
+<div class="row"><button type="button" id="notifPermBtn" onclick="notifAsk()">تفعيل التنبيهات</button>
+<button type="button" class="alt" onclick="notifTest()">إرسال تنبيه تجريبي</button></div>
+<label class="chk"><input type="checkbox" id="notifOn" onchange="notifChanged()"><span>تشغيل التنبيهات</span></label>
+<label for="notifBefore">تنبيه قبل الصلاة بـ</label>
+<select id="notifBefore" onchange="notifChanged()"><option value="0">بدون تنبيه مسبق</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select>
+<label class="chk"><input type="checkbox" id="notifAt" onchange="notifChanged()"><span>تنبيه عند دخول وقت الصلاة</span></label>
+<label class="chk"><input type="checkbox" id="notifMorning" onchange="notifChanged()"><span>تنبيه أذكار الصباح</span></label>
+<label for="notifMorningAt">وقت أذكار الصباح</label>
+<select id="notifMorningAt" onchange="notifChanged()"><option value="fajr">عند أذان الفجر</option><option value="sunrise">عند الشروق</option></select>
+<label class="chk"><input type="checkbox" id="notifEvening" onchange="notifChanged()"><span>تنبيه أذكار المساء</span></label>
+<label for="notifEveningAt">وقت أذكار المساء</label>
+<select id="notifEveningAt" onchange="notifChanged()"><option value="beforeMaghrib">قبل المغرب بـ30 دقيقة</option><option value="asr">عند أذان العصر</option><option value="maghrib">عند أذان المغرب</option></select>
+<label class="chk"><input type="checkbox" id="notifVibrate" onchange="notifChanged()"><span>اهتزاز عند التنبيه</span></label>
+<p class="mut" id="notifNext"></p>
+<p class="mut">ملاحظة مهمة: التنبيه يعمل أثناء فتح النسخة أو بقائها حيّة في الخلفية بعد تثبيتها على الشاشة الرئيسية. إذا أُغلق المتصفح تمامًا أو أُزيلت النسخة من التطبيقات الحديثة فلن يصل التنبيه، لأنها ليست تطبيقًا مثبّتًا من المتجر. عند العودة للنسخة خلال 15 دقيقة من الوقت يصل التنبيه المتأخر. على آيفون: التنبيهات تعمل بعد إضافة النسخة إلى الشاشة الرئيسية (iOS 16.4 أو أحدث) من زر المشاركة ← «إضافة إلى الشاشة الرئيسية». وعلى أندرويد: افتحي النسخة من رابطها أو ثبّتيها على الشاشة الرئيسية؛ فتح الملف المحلي وحده قد يمنع إشعار النظام فيظهر التنبيه داخل النسخة فقط.</p>
+</div>
+<!-- NOTIF-CARD-END -->
 
 <div class="card"><h2>تسجيل بنقرة واحدة</h2><div id="todayChecks"></div>
 <label for="topTask">أهم مهمة اليوم</label><input id="topTask" placeholder="مهمة واحدة تركزي عليها">
@@ -245,6 +270,7 @@ r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){alert('تعذّرت قر
 let err=validateImport(o);if(err){alert(err+' لم تتغير بياناتكِ.');return}
 if(!o.edition&&!confirm('هذه نسخة قديمة دون علامة نسخة. استيرادها فوق بياناتكِ الحالية؟'))return;
 if(o.edition&&!confirm('استرجاع النسخة الاحتياطية فوق بياناتكِ الحالية؟'))return;
+try{localStorage.setItem(KEY+'_preimport',JSON.stringify(S))}catch(_){}
 S=o;S.app='noor-ramadan-complete';S.edition=EDITION;
 S.days=isObj(S.days)?S.days:{};S.nights=isObj(S.nights)?S.nights:{};S.ch=isObj(S.ch)?S.ch:{};
 S.ramadanDays=S.ramadanDays==29?29:30;S.checksByDate=isObj(S.checksByDate)?S.checksByDate:{};S.adhByDate=isObj(S.adhByDate)?S.adhByDate:{};
@@ -571,6 +597,8 @@ document.addEventListener('click',function(e){
 if(SCROLL){LOCKED.forEach(function(id){
   var sec=document.getElementById(id);if(!sec)return;
   sec.classList.add('pv-locked-sec');sec.setAttribute('aria-hidden','true');
+  try{sec.inert=true}catch(e){}
+  sec.querySelectorAll('input,textarea,select,button,a[href],[tabindex]').forEach(function(el){el.setAttribute('tabindex','-1');el.setAttribute('aria-hidden','true')});
   var card=document.createElement('div');card.className='pv-lock-card';
   card.innerHTML='<div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>'+
     'افتح كل الأقسام والمميزات في النسخة الكاملة.<br>'+

@@ -123,52 +123,15 @@ section.card{scroll-margin-top:12px}
 <div id="lastTenList"></div><div class="row"><input id="lastTenNew" placeholder="عمل تحبي تزوديه"><button onclick="addItem('lastTen','lastTenNew')">ضيفي</button></div>
 <h3>أمنيتي هذا العيد</h3><textarea data-k="wish" placeholder="اكتبي أمنيتك..."></textarea></section>
 
-<section class="card" id="budget"><h2>ميزانية العيد</h2>
-<p class="mut">سجّلي المخطط والفعلي لكل بند، والصدقة والزكاة بند مستقل. الشريط الفاتح هو المخطط، والملون هو الفعلي، ولو عدّى المخطط بيبقى أحمر.</p>
-<div id="budgetList"></div>
-<div class="row"><input id="budNew" placeholder="بند جديد"><button onclick="addBudget()">ضيفي بند</button></div>
-<div class="grid"><div class="stat"><b id="budPlan">0</b>إجمالي المخطط</div>
-<div class="stat"><b id="budActual">0</b>إجمالي الفعلي</div></div>
-<p id="budRemain" style="text-align:center"></p></section>
+<section class="card" id="budget"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="budgetList"><input type="hidden" id="budNew"><input type="hidden" id="budPlan"><input type="hidden" id="budActual"><input type="hidden" id="budRemain"></div></section>
 
-<section class="card" id="gifts"><h2>هدايا العيد</h2>
-<p class="mut">كل هدية بتمشي في مراحل: فكرة، اشتريت، غلّفت، سلّمت. دوس على «المرحلة اللي بعدها» كل ما تتقدم.</p>
-<div id="giftList"></div>
-<div class="row"><input id="giftName" placeholder="الهدية لمين؟"><input id="giftItem" placeholder="الهدية إيه؟"><button onclick="addGift()">ضيفي</button></div>
-<p>هدايا اتسلمت: <b id="giftDone">0/0</b></p></section>
+<section class="card" id="gifts"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="giftList"><input type="hidden" id="giftName"><input type="hidden" id="giftItem"><input type="hidden" id="giftDone"></div></section>
 
-<section class="card" id="morning"><h2>صباح العيد وصلاة العيد</h2>
-<div id="morningList"></div>
-<h3>الخط الزمني — ليلة العيد وصباحه</h3>
-<div class="tline">
-<div><b>ليلة العيد بعد المغرب:</b> التكبير، والتأكد من إخراج زكاة الفطر قبل صلاة العيد.</div>
-<div><b>قبل النوم:</b> تجهيز طقم الصلاة والعيديات ومفاتيح البيت.</div>
-<div><b>الفجر:</b> صلاة الفجر، ثم الاغتسال والتطيب ولبس أجمل الثياب.</div>
-<div><b>قبل الخروج:</b> أكل تمرات، والتكبير في الطريق لصلاة العيد.</div>
-<div><b>بعد الصلاة:</b> التهنئة، ثم الزيارات والضيافة حسب خطتك.</div>
-</div>
-<div id="timelineList"></div>
-<h3>قائمة لا تنسى</h3><p class="mut">حاجات صغيرة بتتنسي دايمًا، علّمي عليها قبل ما تخرجي.</p>
-<div id="dontForgetList"></div><div class="row"><input id="dontNew" placeholder="حاجة ما تتنسيش"><button onclick="addItem('dontForget','dontNew')">ضيفي</button></div>
-<h3>تكبيرات العيد</h3><p style="font-size:20px;text-align:center">الله أكبر، الله أكبر، لا إله إلا الله، والله أكبر، الله أكبر، ولله الحمد</p>
-<p class="mut small">صيغة التكبير المشهورة المأثورة عن الصحابة رضي الله عنهم.</p>
-<div class="row"><button onclick="takbeer()">كبّر</button><div class="stat"><b id="takCount">0</b>تكبيرة</div><button class="ghost" onclick="resetTak()">تصفير</button></div>
-<h3>تهنئة العيد</h3><p style="text-align:center;font-size:19px">تقبّل الله منا ومنكم</p>
-<p class="mut small">تهنئة مأثورة عن الصحابة رضي الله عنهم يوم العيد.</p>
-<label>مكان صلاة العيد</label><input data-k="prayerPlace" placeholder="المسجد / الساحة">
-<label>وقت الصلاة</label><input data-k="prayerTime" placeholder="مثال: 6:30 صباحًا"></section>
+<section class="card" id="morning"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="morningList"><input type="hidden" id="timelineList"><input type="hidden" id="dontForgetList"><input type="hidden" id="dontNew"><input type="hidden" id="takCount"></div></section>
 
-<section class="card"><h2>زكاة الفطر والصدقة</h2>
-<p class="mut">تذكير: تُخرج زكاة الفطر قبل صلاة العيد. القيمة حسب ما تعلنه دار الإفتاء في بلدك.</p>
-<div class="grid"><div><label>عدد الأفراد</label><input type="number" data-k="zMembers" min="0"></div>
-<div><label>قيمة الفرد</label><input type="number" data-k="zValue" min="0"></div></div>
-<div class="stat"><b id="zTotal">0</b>الإجمالي</div>
-<div class="check"><input type="checkbox" data-k="zDone"><label>أخرجت زكاة الفطر</label></div>
-<h3>صدقات العيد</h3><div id="charityList"></div>
-<div class="row"><input id="chName" placeholder="لمن / الجهة"><input id="chAmt" type="number" placeholder="المبلغ"><button onclick="addMoney('charity','chName','chAmt')">ضيفي</button></div>
-<p>إجمالي الصدقات: <b id="charityTotal">0</b></p></section>
+<section class="card"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="zTotal"><input type="hidden" id="charityList"><input type="hidden" id="chName"><input type="hidden" id="chAmt"><input type="hidden" id="charityTotal"></div></section>
 
-<section class="card" id="eidiya"><h2>العيدية</h2><p class="mut">سجّل اللي اديته واللي جالك، والإجمالي بيتحسب لوحده.</p>
+<section class="card" id="eidiya"><h2>العيدية</h2><p class="mut">سجّلي اللي ادّيتيه واللي جالكِ، والإجمالي بيتحسب لوحده.</p>
 <div id="eidiyaList"></div>
 <div class="row"><input id="eiName" placeholder="الاسم"><input id="eiAmt" type="number" placeholder="المبلغ">
 <select id="eiDir"><option value="given">اديته</option><option value="received">جالي</option></select>
@@ -176,94 +139,27 @@ section.card{scroll-margin-top:12px}
 <div class="grid"><div class="stat"><b id="eiGiven">0</b>اديته</div><div class="stat"><b id="eiRecv">0</b>جالي</div></div>
 <textarea data-k="eidiyaNotes" placeholder="ملاحظات العيدية..."></textarea></section>
 
-<section class="card" id="visits"><h2>الزيارات والتهاني</h2><h3>خطة الزيارات</h3><div id="visitList"></div>
-<div class="row"><input id="viName" placeholder="هنزور مين؟"><input id="viDay" placeholder="اليوم / الوقت"><button onclick="addVisit()">ضيفي</button></div>
-<h3>تهاني العيد</h3><div id="greetList"></div>
-<div class="row"><input id="grName" placeholder="مين هتهنّي؟"><button onclick="addItem('greetings','grName')">ضيفي</button></div><h3>خطة أيام العيد ١–٣</h3>
-<label>اليوم الأول</label><textarea data-k="day1plan" placeholder="صلاة، زيارات، ضيافة..."></textarea>
-<label>اليوم الثاني</label><textarea data-k="day2plan" placeholder="زيارات وأنشطة..."></textarea>
-<label>اليوم الثالث</label><textarea data-k="day3plan" placeholder="راحة وخروجة عائلية..."></textarea>
-<h3>قوالب تهاني جاهزة للنسخ</h3>
-<p class="mut">انسخي القالب وابعتيه زي ما هو، واسمك واسم عائلتك بيتحطوا تلقائيًا لو كتبتيهم في الرئيسية.</p>
-<div id="tmplList"></div><p class="mut small" id="copyMsg"></p>
-<p class="mut small">«تقبّل الله منا ومنكم» تهنئة مأثورة عن الصحابة رضي الله عنهم يوم العيد.</p>
-</section>
+<section class="card" id="visits"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="visitList"><input type="hidden" id="viName"><input type="hidden" id="viDay"><input type="hidden" id="greetList"><input type="hidden" id="grName"><input type="hidden" id="tmplList"><input type="hidden" id="copyMsg"></div></section>
 
-<section class="card" id="hosting"><h2>الضيافة والبيت المفتوح</h2>
-<p class="mut">لو هتستقبلي ضيوف في العيد، جهّزي كل حاجة من بدري عشان تستمتعي معاهم.</p>
-<label>مواعيد الاستقبال</label><input data-k="hostingWhen" placeholder="مثال: أول يوم من بعد الصلاة للمغرب">
-<label>الضيوف المتوقعين</label><textarea data-k="hostingGuests" placeholder="مين جاي وإمتى..."></textarea>
-<label>منيو الضيافة</label><textarea data-k="hostingMenu" placeholder="كحك، مشروبات، فاكهة، مكسرات..."></textarea>
-<div id="hostingList"></div>
-<div class="row"><input id="hostingNew" placeholder="تجهيز ضيافة جديد"><button onclick="addItem('hosting','hostingNew')">ضيفي</button></div>
-</section>
+<section class="card" id="hosting"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="hostingList"><input type="hidden" id="hostingNew"></div></section>
 
-<section class="card"><h2>ملابس العيد</h2>
-<label>طقم أول يوم</label><input data-k="outfit1"><label>طقم تاني يوم</label><input data-k="outfit2">
-<label>طقم تالت يوم</label><input data-k="outfit3"><label>إكسسوارات / عطر</label><input data-k="outfitAcc">
-<h3>ملابس العائلة</h3><textarea data-k="outfitFamily" placeholder="كل واحد هيلبس إيه..."></textarea></section>
+<section class="card"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"></div></section>
 
-<section class="card"><h2>الكحك والحلويات</h2><div id="recipes"></div>
-<h3>قائمة التسوق</h3><p class="mut">الوضع المبسط بيكبّر مربعات التعليم عشان تعلّم بسرعة وانت في السوق.</p><button class="ghost" id="shopModeBtn" onclick="toggleShopSimple()">الوضع المبسط: مقفول</button><div id="shopList"></div>
-<div class="row"><input id="shopNew" placeholder="حاجة ناقصة"><button onclick="addItem('shopping','shopNew')">ضيفي</button></div></section>
+<section class="card"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="recipes"><input type="hidden" id="shopModeBtn"><input type="hidden" id="shopList"><input type="hidden" id="shopNew"></div></section>
 
-<section class="card" id="wishes"><h2>أمنيات العيد</h2>
-<p class="mut">حاجات نفسك فيها أو نفسك تعمليها في العيد، بسعرها التقريبي، وعلّمي على اللي اتحقق.</p>
-<div id="wishList"></div>
-<div class="row"><input id="wishName" placeholder="الأمنية"><input id="wishAmt" type="number" placeholder="السعر التقريبي"><button onclick="addWish()">ضيفي</button></div>
-<p>إجمالي الأمنيات: <b id="wishTotal">0</b></p></section>
+<section class="card" id="wishes"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="wishList"><input type="hidden" id="wishName"><input type="hidden" id="wishAmt"><input type="hidden" id="wishTotal"></div></section>
 
-<section class="card" id="challenges"><h2>تحديات وألعاب عائلية</h2>
-<p class="mut">كل تحدي تخلصوه بنقطة، وشوفوا هتجمعوا كام نقطة على آخر العيد.</p>
-<div id="challengeList"></div>
-<div class="row"><input id="challengeNew" placeholder="تحدي أو لعبة جديدة"><button onclick="addItem('challenges','challengeNew')">ضيفي</button></div>
-<p>نقاط العائلة: <b id="challengePts">0</b></p></section>
+<section class="card" id="challenges"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="challengeList"><input type="hidden" id="challengeNew"><input type="hidden" id="challengePts"></div></section>
 
-<section class="card" id="more"><h2>امتنان وأدعية</h2>
-<label>أنا ممتن لـ...</label><textarea data-k="gratitude"></textarea>
-<label>أدعية العيد</label><textarea data-k="duas" placeholder="اكتبي دعاءك بكلماتك..."></textarea>
-<h2>ذكريات أيام العيد</h2>
-<label>أول يوم</label><textarea data-k="mem1"></textarea>
-<label>تاني يوم</label><textarea data-k="mem2"></textarea>
-<label>تالت يوم</label><textarea data-k="mem3"></textarea>
-<label>ملاحظات الصور</label><textarea data-k="photoNotes" placeholder="صور عاوز تحتفظ بيها / تطبعها..."></textarea></section>
+<section class="card" id="more"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"></div></section>
 
-<section class="card" id="after"><h2>بعد العيد</h2><p class="mut">عادات تكمل معاك بعد رمضان والعيد.</p>
-<div id="habitList"></div><div class="row"><input id="habitNew" placeholder="عادة جديدة"><button onclick="addItem('habits','habitNew')">ضيفي</button></div>
-<h3>صيام الست من شوال والقضاء</h3>
-<p style="font-size:18px;text-align:center">«مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ»</p>
-<p class="mut small">رواه مسلم (1164).</p>
-<p class="mut">علّمي على كل يوم تصوميه من الست:</p>
-<div class="chips" id="shawwalChips"></div>
-<div class="grid"><div><label>أيام قضاء مطلوبة</label><input type="number" min="0" data-k="qadaTotal"></div>
-<div class="stat"><b id="qadaDoneNum">0</b>قضيت منها</div></div>
-<div class="row"><button onclick="qada(1)">قضيت يوم +</button><button class="ghost" onclick="qada(-1)">تراجع −</button></div>
-<p class="mut small">ترتيب القضاء والست حسب ما تتبعيه، واسألي أهل العلم لو محتاجة تتأكدي.</p>
-</section>
+<section class="card" id="after"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="habitList"><input type="hidden" id="habitNew"><input type="hidden" id="shawwalChips"><input type="hidden" id="qadaDoneNum"></div></section>
 
-<section class="card" id="capsule"><h2>كبسولة الذكريات</h2>
-<p class="mut">في آخر العيد املئي الكبسولة واقفليها، وافتحيها العيد الجاي وتفتكري أحلى لحظات السنة دي.</p>
-<label>أحلى صورة (وصفها أو مكانها)</label><textarea data-k="capPhoto" placeholder="الصورة اللي هتطبعها وتحتفظ بيها..."></textarea>
-<label>أحلى لحظة في العيد</label><textarea data-k="capMoment" placeholder="اللحظة اللي مش عاوزة تنسيها..."></textarea>
-<div class="grid"><div class="stat"><b id="capRecv">0</b>عيدية جاتلك</div>
-<div class="stat"><b id="capGiven">0</b>عيدية اديتها</div></div>
-<label>رسالة لنفسك للعيد الجاي</label><textarea data-k="capMsg" placeholder="اكتبي لنفسك كلمتين من قلبك..."></textarea>
-</section>
+<section class="card" id="capsule"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="capRecv"><input type="hidden" id="capGiven"></div></section>
 
-<section class="card" id="notes"><h2>صفحات ملاحظات إضافية</h2>
-<p class="mut">ضيفي صفحة جديدة لأي حاجة: وصفات، عناوين، أفكار للعيد الجاي.</p>
-<p class="mut small">ملحوظة الملصقات: لو طبعتي المفكرة، زيّني الصفحات بملصقات عيد (هلال، فانوس، بالونات) بعيد عن الكلام.</p>
-<div id="notesList"></div>
-<button onclick="addNote()" style="width:100%">+ صفحة ملاحظات جديدة</button></section>
+<section class="card" id="notes"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="notesList"></div></section>
 
-<section class="card"><h2>المشاركة والبيانات</h2>
-<h3>بطاقة مشاركة</h3><p class="mut">شارك فرحتك وتقدمك.</p>
-<button onclick="shareCard()">نزّل بطاقة العيد</button>
-<h3>بياناتي</h3><div class="row"><button class="ghost" onclick="backup()">نسخة احتياطية</button>
-<button class="ghost" onclick="document.getElementById('restore').click()">استعادة</button>
-<button class="ghost" onclick="resetAll()">تصفير</button></div>
-<input type="file" id="restore" accept=".json" hidden>
-<p class="mut small">بياناتك محفوظة على جهازك انتي بس.</p></section>
+<section class="card"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «عيد»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="restore"></div></section>
 </div>
 <nav><a href="#home">الرئيسية</a><a href="#prep">التحضيرات</a><a href="#eidiya">العيدية</a><a href="#visits">الزيارات</a><a href="#more">المزيد</a></nav>
 <script>
@@ -315,7 +211,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;',
 function toggle(el,i){S[MAP[el]][i].d=!S[MAP[el]][i].d;save();renderLists()}
 function del(el,i){S[MAP[el]].splice(i,1);save();renderLists()}
 function addItem(key,input){const v=$(input).value.trim();if(!v)return;S[key].push({t:v,d:false});$(input).value='';save();renderLists()}
-const RECIPES=[['كحك العيد','دقيق، سمن، خميرة، سكر بودرة، ملبن / عجوة'],['بسكويت النشادر','دقيق، زبدة، سكر، بيض، نشادر'],['بيتي فور','دقيق، زبدة، سكر بودرة، شوكولاتة، مربى'],['غريبة','دقيق، سمن، سكر بودرة، فستق'],['بسبوسة','سميد، سمن، زبادي، شربات'],['كنافة','كنافة، سمن، مكسرات، شربات']];
+const RECIPES=[];
 $('recipes').innerHTML=RECIPES.map((r,i)=>`<div class="recipe"><b>${r[0]}</b><p class="mut">${r[1]}</p><button class="ghost" onclick="recipeShop(${i})">ضيفي مكوناتها للتسوق</button></div>`).join('');
 function recipeShop(i){RECIPES[i][1].split('،').forEach(x=>S.shopping.push({t:x.trim()+' ('+RECIPES[i][0]+')',d:false}));save();renderLists();alert('اتضافت لقائمة التسوق')}
 function moneyList(el,arr,fmt){$(el).innerHTML=arr.map((x,i)=>`<div class="check"><label>${esc(x.t)} — <b>${esc(x.amt)}</b>${fmt?fmt(x):''}</label><button class="del" onclick="delMoney('${el}',${i})">✕</button></div>`).join('')||'<p class="mut">لسه مفيش حاجة.</p>'}
@@ -380,14 +276,7 @@ async function shareCard(){const c=document.createElement('canvas');c.width=1080
 
 const STAGES=['فكرة','اشتريت','غلّفت','سلّمت'];
 const READY_LABELS=['لسه بدري، ابدئي خطوة خطوة','في الطريق، كمّلي كده','قربتي جدًا من الجاهزية الكاملة','جاهزة تمامًا للعيد 🎈'];
-const TEMPLATES=[
- ['تهنئة عائلية','كل سنة وانتو طيبين يا {العائلة} 🎈 عيد فطر مبارك عليكم، ربنا يجمعنا دايمًا على خير وفرحة. — {الاسم}'],
- ['تهنئة رسمية','أتقدم إليكم بأصدق التهاني بمناسبة عيد الفطر المبارك، تقبّل الله منا ومنكم، وكل عام وأنتم بخير. — {الاسم}'],
- ['تهنئة صديق','عيدك مبارك يا صاحبتي 🎈 كل سنة وانتِ طيبة وبخير، وربنا يجعل أيامك كلها أعياد. — {الاسم}'],
- ['تهنئة طفل','عيد سعيد يا بطلة 🎈 كل سنة وانتِ طيبة، والعبي وافرحي وخدي عيديتك من {الاسم}'],
- ['شكر على عيدية','شكرًا جدًا على العيدية الحلوة، فرحتني أوي 🎈 كل سنة وانت طيب وبخير. — {الاسم}'],
- ['تهنئة من بعيد','رغم المسافة، قلبي معاكم في العيد 🎈 كل سنة وانتو طيبين يا {العائلة}، وعقبال ما نتجمع قريب. — {الاسم}'],
- ['تهنئة جيران وزملاء','كل عام وأنتم بخير بمناسبة عيد الفطر المبارك، أعاده الله عليكم باليمن والبركات. — {الاسم}']];
+const TEMPLATES=[['تهنئة عائلية','كل سنة وانتو طيبين يا {العائلة} 🎈 عيد فطر مبارك عليكم. — {الاسم}']];
 function tmplText(i){return TEMPLATES[i][1].replaceAll('{الاسم}',S.name||'').replaceAll('{العائلة}',S.family||'عائلتي الغالية').replace(/ — $/,'').trim()}
 function renderTemplates(){$('tmplList').innerHTML=TEMPLATES.map((t,i)=>`<div class="tmpl"><b>${t[0]}</b><p>${esc(tmplText(i))}</p><button class="ghost" onclick="copyTmpl(${i})">انسخي التهنئة</button></div>`).join('')}
 async function copyTmpl(i){const txt=tmplText(i);let ok=false;
@@ -667,7 +556,7 @@ background:rgba(255,255,255,.82);border-radius:20px;padding:18px 14px;color:#333
 </div>
 <script>
 (function(){
-var OPEN=['home', 'prep', 'eidiya'], LOCKED=['budget', 'gifts', 'morning', 'visits', 'hosting', 'wishes', 'challenges', 'more', 'after', 'capsule', 'notes'], SCROLL=true;
+var OPEN=['home', 'prep', 'eidiya'], LOCKED=['budget', 'gifts', 'morning', 'visits', 'hosting', 'wishes', 'challenges', 'more', 'after', 'capsule', 'notes'], SCROLL=false;
 function modal(){document.getElementById('pv-modal').style.display='flex'}
 window.__pvModal=modal;
 document.getElementById('pv-modal').addEventListener('click',function(e){if(e.target===this)this.style.display='none'});

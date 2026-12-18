@@ -229,41 +229,7 @@ body.compact .hero .mot{display:none}
 </section>
 
 <!-- ===== SCHEDULE ===== -->
-<section class="page" id="pg-schedule">
-<div class="card">
-<h2 data-g="الجدول الأسبوعي 🗓️|الجدول الأسبوعي 🗓️"></h2>
-<p class="mut" data-g="حصص المدرسة والدروس والسنتر والأونلاين في مكان واحد، بمواعيد ثابتة (تنظيم الوقت).|حصص المدرسة والدروس والسنتر والأونلاين في مكان واحد، بمواعيد ثابتة (تنظيم الوقت)."></p>
-<div id="weekGrid"></div>
-<h3 data-g="إضافة حصة|إضافة حصة"></h3>
-<div class="grid2">
-<div><label data-g="اليوم|اليوم"></label><select id="lsDay"></select></div>
-<div><label data-g="النوع|النوع"></label><select id="lsType"><option>مدرسة</option><option>درس</option><option>سنتر</option><option>أونلاين</option></select></div>
-</div>
-<label data-g="المادة / العنوان|المادة / العنوان"></label><input id="lsTitle" data-ph="مثال: فيزياء — الباب الثاني|مثال: فيزياء — الباب الثاني">
-<div class="grid2">
-<div><label data-g="الوقت|الوقت"></label><input id="lsTime" type="time" value="16:00"></div>
-<div><label data-g="المدة (دقيقة)|المدة (دقيقة)"></label><input id="lsDur" type="number" value="60" min="10" step="5"></div>
-</div>
-<button class="btn" id="lsAdd" data-g="أضف الحصة|أضيفي الحصة"></button>
-</div>
-<div class="card">
-<h2 data-g="موادي ونسب الإنجاز 📚|موادي ونسب الإنجاز 📚"></h2>
-<p class="mut" data-g="فصول خلصتها من إجمالي الفصول، وأهمية كل مادة (وزنها)، وعلّم على المادة الضعيفة عشان تراجعها أول بأول.|فصول خلصتيها من إجمالي الفصول، وأهمية كل مادة (وزنها)، وعلّمي على المادة الضعيفة عشان تراجعيها أول بأول."></p>
-<div id="subjectsList"></div>
-<h3 data-g="إضافة مادة|إضافة مادة"></h3>
-<label data-g="اسم المادة|اسم المادة"></label><input id="sbName" data-ph="مثال: كيمياء|مثال: كيمياء">
-<div class="grid2">
-<div><label data-g="إجمالي الفصول|إجمالي الفصول"></label><input id="sbTotal" type="number" value="10" min="1"></div>
-<div><label data-g="الأهمية (الوزن)|الأهمية (الوزن)"></label><select id="sbWeight"><option value="1">⭐ خفيفة</option><option value="2">⭐⭐</option><option value="3" selected>⭐⭐⭐ متوسطة</option><option value="4">⭐⭐⭐⭐</option><option value="5">⭐⭐⭐⭐⭐ مهمة جدًا</option></select></div>
-</div>
-<button class="btn" id="sbAdd" data-g="أضف المادة|أضيفي المادة"></button>
-<div id="tplBox"></div>
-</div>
-<div class="card">
-<h2 data-g="مراجعة نقاط الضعف 🔍|مراجعة نقاط الضعف 🔍"></h2>
-<div id="weakList"></div>
-</div>
-</section>
+<section class="page" id="pg-schedule"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="weekGrid"><input type="hidden" id="lsDay"><input type="hidden" id="lsType"><input type="hidden" id="lsTitle"><input type="hidden" id="lsTime"><input type="hidden" id="lsDur"><input type="hidden" id="lsAdd"><input type="hidden" id="subjectsList"><input type="hidden" id="sbName"><input type="hidden" id="sbTotal"><input type="hidden" id="sbWeight"><input type="hidden" id="sbAdd"><input type="hidden" id="tplBox"><input type="hidden" id="weakList"></div></section>
 
 <!-- ===== TASKS ===== -->
 <section class="page" id="pg-tasks">
@@ -330,245 +296,40 @@ body.compact .hero .mot{display:none}
 </section>
 
 <!-- ===== MORE INDEX ===== -->
-<section class="page" id="pg-more">
-<div class="card">
-<h2 data-g="كل الأقسام 🧭|كل الأقسام 🧭"></h2>
-<div class="idx" id="idxGrid"></div>
-</div>
-</section>
+<section class="page" id="pg-more"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="idxGrid"></div></section>
 
 <!-- ===== GRADES ===== -->
-<section class="page" id="pg-grades">
-<div class="card">
-<h2 data-g="درجاتي 📊|درجاتي 📊"></h2>
-<div id="gradesSummary"></div>
-<div id="gradesList"></div>
-<h3 data-g="تسجيل درجة|تسجيل درجة"></h3>
-<div class="grid2">
-<div><label data-g="المادة|المادة"></label><select id="grSubject"></select></div>
-<div><label data-g="الاختبار|الاختبار"></label><input id="grTitle" data-ph="مثال: اختبار شهري|مثال: اختبار شهري"></div>
-</div>
-<div class="grid2">
-<div><label data-g="الدرجة|الدرجة"></label><input id="grGot" type="number" min="0" step="0.5"></div>
-<div><label data-g="من|من"></label><input id="grTotal" type="number" value="100" min="1"></div>
-</div>
-<div class="err" id="grErr" role="alert"></div>
-<button class="btn" id="grAdd" data-g="سجّل الدرجة|سجّلي الدرجة"></button>
-</div>
-<div class="card">
-<h2 data-g="توقّع الدرجة المطلوبة 🎯|توقّع الدرجة المطلوبة 🎯"></h2>
-<div class="grid2">
-<div><label data-g="هدفك (%)|هدفكِ (%)"></label><input id="fcTarget" type="number" value="90" min="1" max="100"></div>
-<div><label data-g="عدد الامتحانات المتبقية في المادة|عدد الامتحانات المتبقية في المادة"></label><input id="fcLeft" type="number" value="1" min="1"></div>
-</div>
-<div id="forecastBox"></div>
-<p class="mut small" data-g="ملحوظة: التوقع بيفترض إن كل الاختبارات وزنها متساوي في المجموع. لو الأوزان مختلفة اعتبره تقدير تقريبي.|ملحوظة: التوقع بيفترض إن كل الاختبارات وزنها متساوي في المجموع. لو الأوزان مختلفة اعتبريه تقدير تقريبي."></p>
-</div>
-</section>
+<section class="page" id="pg-grades"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="gradesSummary"><input type="hidden" id="gradesList"><input type="hidden" id="grSubject"><input type="hidden" id="grTitle"><input type="hidden" id="grGot"><input type="hidden" id="grTotal"><input type="hidden" id="grErr"><input type="hidden" id="grAdd"><input type="hidden" id="fcTarget"><input type="hidden" id="fcLeft"><input type="hidden" id="forecastBox"></div></section>
 
 <!-- ===== HABITS / XP / REWARDS ===== -->
-<section class="page" id="pg-habits">
-<div class="card">
-<h2 data-g="عاداتي وسلاسلي 🔥|عاداتي وسلاسلي 🔥"></h2>
-<p class="mut" data-g="السلسلة لطيفة: يوم العذر ما بيكسّرهاش. المهم الاستمرارية مش الكمال.|السلسلة لطيفة: يوم العذر ما بيكسّرهاش. المهم الاستمرارية مش الكمال."></p>
-<div id="habitsList"></div>
-<label data-g="عادة جديدة|عادة جديدة"></label><input id="hbName" data-ph="مثال: مراجعة 20 دقيقة|مثال: مراجعة 20 دقيقة">
-<button class="btn" id="hbAdd" data-g="أضف العادة|أضيفي العادة"></button>
-</div>
-<div class="card">
-<h2 data-g="نقاطي ومستواي ⭐|نقاطي ومستواي ⭐"></h2>
-<div id="xpBox"></div>
-<h3 data-g="شاراتي 🏅|شاراتي 🏅"></h3>
-<div id="badgesList"></div>
-</div>
-<div class="card">
-<h2 data-g="مكافآتي 🎁|مكافآتي 🎁"></h2>
-<div id="rewardsList"></div>
-<label data-g="مكافأة جديدة|مكافأة جديدة"></label><input id="rwText" data-ph="مثال: خروجة مع صحابي|مثال: خروجة مع صحباتي">
-<label data-g="تكلفتها (نقطة)|تكلفتها (نقطة)"></label><input id="rwCost" type="number" value="200" min="10" step="10">
-<button class="btn" id="rwAdd" data-g="أضف المكافأة|أضيفي المكافأة"></button>
-</div>
-</section>
+<section class="page" id="pg-habits"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="habitsList"><input type="hidden" id="hbName"><input type="hidden" id="hbAdd"><input type="hidden" id="xpBox"><input type="hidden" id="badgesList"><input type="hidden" id="rewardsList"><input type="hidden" id="rwText"><input type="hidden" id="rwCost"><input type="hidden" id="rwAdd"></div></section>
 
 <!-- ===== MISTAKES ===== -->
-<section class="page" id="pg-mistakes">
-<div class="card">
-<h2 data-g="سجل أخطائي ✏️|سجل أخطائي ✏️"></h2>
-<p class="mut" data-g="كل غلطة درس. سجّلها وارجع لها قبل الامتحان.|كل غلطة درس. سجّليها وارجعي لها قبل الامتحان."></p>
-<div class="grid2">
-<div><label data-g="تصفية بالمادة|تصفية بالمادة"></label><select id="msFilter"></select></div>
-<div><label data-g="بحث|بحث"></label><input id="msSearch" type="search" data-ph="ابحث في الأخطاء...|ابحثي في الأخطاء..."></div>
-</div>
-<div id="mistakesList"></div>
-<h3 data-g="تسجيل خطأ|تسجيل خطأ"></h3>
-<label data-g="المادة|المادة"></label><select id="msSubject"></select>
-<label data-g="السؤال / الغلطة|السؤال / الغلطة"></label><textarea id="msQ" data-ph="غلطت في إيه؟|غلطتي في إيه؟"></textarea>
-<label data-g="الإجابة الصح|الإجابة الصح"></label><textarea id="msCorrect"></textarea>
-<label data-g="الدرس المستفاد|الدرس المستفاد"></label><input id="msLesson" data-ph="مثال: أراجع الإشارات قبل التسليم|مثال: أراجع الإشارات قبل التسليم">
-<label data-g="أراجعه تاني يوم|أراجعه تاني يوم"></label><input id="msReview" type="date">
-<button class="btn" id="msAdd" data-g="سجّل الخطأ|سجّلي الخطأ"></button>
-</div>
-</section>
+<section class="page" id="pg-mistakes"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="msFilter"><input type="hidden" id="msSearch"><input type="hidden" id="mistakesList"><input type="hidden" id="msSubject"><input type="hidden" id="msQ"><input type="hidden" id="msCorrect"><input type="hidden" id="msLesson"><input type="hidden" id="msReview"><input type="hidden" id="msAdd"></div></section>
 
 <!-- ===== FLASHCARDS ===== -->
-<section class="page" id="pg-cards">
-<div class="card">
-<h2 data-g="بطاقات الحفظ 🃏|بطاقات الحفظ 🃏"></h2>
-<label data-g="تصفية بالمادة|تصفية بالمادة"></label><select id="cdFilter"></select>
-<div id="cardStudy"></div>
-<h3 data-g="بطاقة جديدة|بطاقة جديدة"></h3>
-<label data-g="المادة|المادة"></label><select id="cdSubject"></select>
-<label data-g="الوجه (السؤال)|الوجه (السؤال)"></label><textarea id="cdFront"></textarea>
-<label data-g="الظهر (الإجابة)|الظهر (الإجابة)"></label><textarea id="cdBack"></textarea>
-<button class="btn" id="cdAdd" data-g="أضف البطاقة|أضيفي البطاقة"></button>
-<div id="cardsList"></div>
-</div>
-</section>
+<section class="page" id="pg-cards"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="cdFilter"><input type="hidden" id="cardStudy"><input type="hidden" id="cdSubject"><input type="hidden" id="cdFront"><input type="hidden" id="cdBack"><input type="hidden" id="cdAdd"><input type="hidden" id="cardsList"></div></section>
 
 <!-- ===== CONCEPTS ===== -->
-<section class="page" id="pg-concepts">
-<div class="card">
-<h2 data-g="بنك المفاهيم والقوانين 🧠|بنك المفاهيم والقوانين 🧠"></h2>
-<label data-g="بحث|بحث"></label><input id="cnSearch" type="search" data-ph="ابحث في المفاهيم...|ابحثي في المفاهيم...">
-<div id="conceptsList"></div>
-<h3 data-g="مفهوم / قانون جديد|مفهوم / قانون جديد"></h3>
-<label data-g="المادة|المادة"></label><select id="cnSubject"></select>
-<label data-g="العنوان|العنوان"></label><input id="cnTitle" data-ph="مثال: قانون نيوتن الثاني|مثال: قانون نيوتن الثاني">
-<label data-g="الشرح / القانون|الشرح / القانون"></label><textarea id="cnBody"></textarea>
-<button class="btn" id="cnAdd" data-g="أضف|أضيفي"></button>
-</div>
-</section>
+<section class="page" id="pg-concepts"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="cnSearch"><input type="hidden" id="conceptsList"><input type="hidden" id="cnSubject"><input type="hidden" id="cnTitle"><input type="hidden" id="cnBody"><input type="hidden" id="cnAdd"></div></section>
 
 <!-- ===== NOTES ===== -->
-<section class="page" id="pg-notes">
-<div class="card">
-<h2 data-g="ملاحظاتي 📝|ملاحظاتي 📝"></h2>
-<p class="mut" data-g="ملاحظات كورنيل (أسئلة + شرح + ملخص) أو خريطة ذهنية (فكرة مركزية وفروع).|ملاحظات كورنيل (أسئلة + شرح + ملخص) أو خريطة ذهنية (فكرة مركزية وفروع)."></p>
-<div id="notesList"></div>
-<h3 data-g="ملاحظة جديدة|ملاحظة جديدة"></h3>
-<label data-g="المادة|المادة"></label><select id="ntSubject"></select>
-<label data-g="النوع|النوع"></label>
-<select id="ntType"><option value="cornell">كورنيل Cornell</option><option value="mindmap">خريطة ذهنية</option></select>
-<label data-g="العنوان|العنوان"></label><input id="ntTitle">
-<div id="ntCornell">
-<label data-g="الكلمات المفتاحية / الأسئلة|الكلمات المفتاحية / الأسئلة"></label><textarea id="ntCues"></textarea>
-<label data-g="الشرح|الشرح"></label><textarea id="ntBody"></textarea>
-<label data-g="الملخص بكلامك|الملخص بكلامكِ"></label><textarea id="ntSummary"></textarea>
-</div>
-<div id="ntMind" style="display:none">
-<label data-g="الفكرة المركزية|الفكرة المركزية"></label><input id="ntCenter">
-<label data-g="الفروع (كل فرع في سطر)|الفروع (كل فرع في سطر)"></label><textarea id="ntBranches"></textarea>
-</div>
-<button class="btn" id="ntAdd" data-g="احفظ الملاحظة|احفظي الملاحظة"></button>
-</div>
-</section>
+<section class="page" id="pg-notes"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="notesList"><input type="hidden" id="ntSubject"><input type="hidden" id="ntType"><input type="hidden" id="ntTitle"><input type="hidden" id="ntCornell"><input type="hidden" id="ntCues"><input type="hidden" id="ntBody"><input type="hidden" id="ntSummary"><input type="hidden" id="ntMind"><input type="hidden" id="ntCenter"><input type="hidden" id="ntBranches"><input type="hidden" id="ntAdd"></div></section>
 
 <!-- ===== QUESTIONS ===== -->
-<section class="page" id="pg-questions">
-<div class="card">
-<h2 data-g="أسئلة للمعلم 🙋|أسئلة للمعلم 🙋"></h2>
-<p class="mut" data-g="سجّل سؤالك فور ما يخطر ببالك واسأله في الحصة الجاية. البلانر بيجمعهولك بس، مش بيبعته للمعلم.|سجّلي سؤالك فور ما يخطر ببالك واسأليه في الحصة الجاية. البلانر بيجمعهولك بس، مش بيبعته للمعلم."></p>
-<label data-g="عرض|عرض"></label><select id="qsFilter"><option value="">كل الأسئلة</option><option value="open">لسه ما اتسألش</option><option value="asked">اتسأل</option></select>
-<div id="questionsList"></div>
-<button class="btn ghost mini" id="qsCopy" data-g="انسخ الأسئلة اللي لسه ما اتسألتش|انسخي الأسئلة اللي لسه ما اتسألتش"></button>
-<label data-g="المادة|المادة"></label><select id="qsSubject"></select>
-<label data-g="السؤال|السؤال"></label><textarea id="qsText"></textarea>
-<label data-g="إجابة المعلم (اختياري)|إجابة المعلم (اختياري)"></label><textarea id="qsAnswer"></textarea>
-<button class="btn" id="qsAdd" data-g="أضف السؤال|أضيفي السؤال"></button>
-</div>
-</section>
+<section class="page" id="pg-questions"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="qsFilter"><input type="hidden" id="questionsList"><input type="hidden" id="qsCopy"><input type="hidden" id="qsSubject"><input type="hidden" id="qsText"><input type="hidden" id="qsAnswer"><input type="hidden" id="qsAdd"></div></section>
 
 <!-- ===== HEALTH ===== -->
-<section class="page" id="pg-health">
-<div class="card">
-<h2 data-g="صحتي النهاردة 🌿|صحتي النهاردة 🌿"></h2>
-<label data-g="نمت كام ساعة؟|نمتي كام ساعة؟"></label><input id="hlSleep" type="number" step="0.5" min="0" max="16">
-<label data-g="كوبايات المية 💧|كوبايات المية 💧"></label>
-<div class="row"><button class="iconbtn" id="waterMinus" aria-label="تقليل كوبايات المية">−</button><b id="waterVal" style="font-size:20px">0</b><button class="iconbtn" id="waterPlus" aria-label="زيادة كوبايات المية">+</button><span class="mut" id="waterGoalLbl"></span></div>
-<div class="bar"><i id="waterBar" style="width:0%"></i></div>
-<label data-g="هدف المية اليومي (كوباية)|هدف المية اليومي (كوباية)"></label><input id="waterGoal" type="number" min="1" max="20" value="8">
-<p class="mut small" data-g="حجم الكوباية مش محدد، فالرقم ده متابعة شخصية ليك بس.|حجم الكوباية مش محدد، فالرقم ده متابعة شخصية ليكي بس."></p>
-<div id="healthWeek"></div>
-<label data-g="مزاجك النهاردة؟|مزاجك النهاردة؟"></label>
-<div class="mood" id="moodRow"></div>
-<div id="healthTip"></div>
-</div>
-<div class="card">
-<h2 data-g="إدارة التوتر 🕊️|إدارة التوتر 🕊️"></h2>
-<div id="stressTips"></div>
-<p class="mut small" data-g="دي نصايح عامة مش تشخيص. لو التوتر مستمر ومأثر على يومك، اتكلم مع مختص أو حد تثق فيه.|دي نصايح عامة مش تشخيص. لو التوتر مستمر ومأثر على يومك، اتكلمي مع مختص أو حد تثقي فيه."></p>
-</div>
-</section>
+<section class="page" id="pg-health"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="hlSleep"><input type="hidden" id="waterMinus"><input type="hidden" id="waterVal"><input type="hidden" id="waterPlus"><input type="hidden" id="waterGoalLbl"><input type="hidden" id="waterBar"><input type="hidden" id="waterGoal"><input type="hidden" id="healthWeek"><input type="hidden" id="moodRow"><input type="hidden" id="healthTip"><input type="hidden" id="stressTips"></div></section>
 
 <!-- ===== WEEKLY ===== -->
-<section class="page" id="pg-weekly">
-<div class="card">
-<h2 data-g="تقرير الأسبوع 📈|تقرير الأسبوع 📈"></h2>
-<div id="weeklyReport"></div>
-</div>
-<div class="card">
-<h2 data-g="مراجعة الأسبوع 🪞|مراجعة الأسبوع 🪞"></h2>
-<label data-g="أحسن حاجة عملتها الأسبوع ده|أحسن حاجة عملتيها الأسبوع ده"></label><textarea id="wkBest" data-ph="مثال: خلصت باب الفيزياء وحليت عليه|مثال: خلصت باب الفيزياء وحليت عليه"></textarea>
-<label data-g="أصعب حاجة واجهتك|أصعب حاجة واجهتكِ"></label><textarea id="wkChallenge" data-ph="مثال: الوقت ضاع في الموبايل|مثال: الوقت ضاع في الموبايل"></textarea>
-<label data-g="تركيزك الأسبوع الجاي|تركيزك الأسبوع الجاي"></label><textarea id="wkNext" data-ph="مثال: أراجع الكيمياء كل يوم 20 دقيقة|مثال: أراجع الكيمياء كل يوم 20 دقيقة"></textarea>
-<label data-g="تقييم الأسبوع|تقييم الأسبوع"></label>
-<div class="mood" id="wkStars"></div>
-<button class="btn" id="wkSave" data-g="احفظ المراجعة|احفظي المراجعة"></button>
-<div id="wkSaved"></div>
-</div>
-</section>
+<section class="page" id="pg-weekly"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="weeklyReport"><input type="hidden" id="wkBest"><input type="hidden" id="wkChallenge"><input type="hidden" id="wkNext"><input type="hidden" id="wkStars"><input type="hidden" id="wkSave"><input type="hidden" id="wkSaved"></div></section>
 
 <!-- ===== STATS / SHARE ===== -->
-<section class="page" id="pg-stats">
-<div class="card">
-<h2 data-g="إحصائياتي 📊|إحصائياتي 📊"></h2>
-<div id="statsGrid"></div>
-<div id="subjectBars"></div>
-</div>
-<div class="card">
-<h2 data-g="بطاقة مشاركة الإنجاز 🎉|بطاقة مشاركة الإنجاز 🎉"></h2>
-<p class="mut" data-g="اعمل بطاقة بإنجازك وشاركها مع صحابك.|اعملي بطاقة بإنجازك وشاركيها مع صحباتك."></p>
-<label class="row" style="font-size:15px;color:var(--ink)"><input type="checkbox" id="shareHideName" style="width:auto;min-height:0;margin:0"> <span data-g="إخفاء الاسم من البطاقة|إخفاء الاسم من البطاقة"></span></label>
-<button class="btn" id="shareBtn" data-g="اعمل البطاقة|اعملي البطاقة"></button>
-<button class="btn btn2" id="shareDl" style="display:none" data-g="نزّل البطاقة PNG|نزّلي البطاقة PNG"></button>
-<canvas id="shareCv" width="1080" height="1350"></canvas>
-</div>
-</section>
+<section class="page" id="pg-stats"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="statsGrid"><input type="hidden" id="subjectBars"><input type="hidden" id="shareHideName"><input type="hidden" id="shareBtn"><input type="hidden" id="shareDl"><input type="hidden" id="shareCv"></div></section>
 
 <!-- ===== BACKUP / PROFILE ===== -->
-<section class="page" id="pg-backup">
-<div class="card">
-<h2 data-g="ملفي وهدفي 👤|ملفي وهدفي 👤"></h2>
-<label data-g="الاسم|الاسم"></label><input id="pfName">
-<label data-g="المرحلة|المرحلة"></label>
-<select id="pfStage"><option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option><option>جامعة</option></select>
-<label data-g="هدفي الدراسي (SMART)|هدفي الدراسي (SMART)"></label><textarea id="pfGoal" data-ph="هدف محدد وقابل للقياس وله موعد|هدف محدد وقابل للقياس وله موعد"></textarea>
-<label data-g="دقائق المذاكرة المتاحة يوميًا|دقائق المذاكرة المتاحة يوميًا"></label><input id="pfAvail" type="number" min="15" step="15">
-<button class="btn" id="pfSave" data-g="احفظ|احفظي"></button>
-</div>
-<div class="card">
-<h2 data-g="النسخة الاحتياطية 💾|النسخة الاحتياطية 💾"></h2>
-<p class="mut" data-g="بياناتك محفوظة في متصفح الجهاز ده بس، وبتتمسح لو مسحت بيانات الموقع، ومش بتتنقل لوحدها لجهاز تاني. نزّل نسخة احتياطية كل فترة.|بياناتك محفوظة في متصفح الجهاز ده بس، وبتتمسح لو مسحتِ بيانات الموقع، ومش بتتنقل لوحدها لجهاز تاني. نزّلي نسخة احتياطية كل فترة."></p>
-<button class="btn" id="bkExport" data-g="تنزيل نسخة احتياطية JSON|تنزيل نسخة احتياطية JSON"></button><br>
-<label data-g="استرجاع نسخة|استرجاع نسخة"></label><input id="bkImport" type="file" accept=".json,application/json">
-<div id="bkInfo"></div>
-</div>
-<div class="card danger-zone">
-<h2 data-g="منطقة خطرة ⚠️|منطقة خطرة ⚠️"></h2>
-<p class="mut" data-g="تصفير البيانات بيمسح كل حاجة ومش بيرجع. اكتب كلمة «تصفير» للتأكيد.|تصفير البيانات بيمسح كل حاجة ومش بيرجع. اكتبي كلمة «تصفير» للتأكيد."></p>
-<label data-g="اكتب: تصفير|اكتبي: تصفير"></label><input id="resetConfirm" autocomplete="off">
-<button class="btn danger" id="bkReset" data-g="تصفير كل البيانات|تصفير كل البيانات"></button>
-</div>
-<div class="card">
-<h2 data-g="آثر للتصميمات ✨|آثر للتصميمات ✨"></h2>
-<p class="mut">تصميم يترك أثرًا — بلانرات وشهادات وتصميمات تعليمية.</p>
-<div class="row">
-<a class="btn ghost mini" href="https://wa.me/201031028345" target="_blank" rel="noopener noreferrer" aria-label="واتساب آثر للتصميمات">واتساب</a>
-<a class="btn ghost mini" href="https://www.instagram.com/athr.design12" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام آثر للتصميمات">إنستجرام</a>
-<a class="btn ghost mini" href="https://www.tiktok.com/@athr1608" target="_blank" rel="noopener noreferrer" aria-label="تيك توك آثر للتصميمات">تيك توك</a>
-</div>
-</div>
-</section>
+<section class="page" id="pg-backup"><div class="pv-lock-card"><div class="lk">🔒</div><b>القسم ده في النسخة الكاملة</b>افتح كل الأقسام والمميزات في النسخة الكاملة.<br><span class="pv-cta">سعر مفاجأة 🎁 اكتب «مذاكرة»</span></div><div style="display:none" aria-hidden="true"><input type="hidden" id="pfName"><input type="hidden" id="pfStage"><input type="hidden" id="pfGoal"><input type="hidden" id="pfAvail"><input type="hidden" id="pfSave"><input type="hidden" id="bkExport"><input type="hidden" id="bkImport"><input type="hidden" id="bkInfo"><input type="hidden" id="resetConfirm"><input type="hidden" id="bkReset"></div></section>
 
 <p class="footer" id="footTxt"></p>
 </div>
@@ -667,12 +428,12 @@ function sanitize(data){
  out.tasks.forEach(t=>{if(t.done&&t.xpGiven===undefined)t.xpGiven=true;});
  out.mistakes.forEach(m=>{if(m.reviewed&&m.xpGiven===undefined)m.xpGiven=true;});
  out.cards.forEach(c=>{if(c.known&&c.xpGiven===undefined)c.xpGiven=true;});
- out.subjects.forEach(x=>{x.chDone=Math.max(0,Math.min(+x.chTotal||0,+x.chDone||0));
+ out.subjects.forEach(x=>{x.chTotal=Math.max(0,+x.chTotal||0);x.chDone=Math.max(0,Math.min(x.chTotal,+x.chDone||0));
   x.weight=Math.min(5,Math.max(1,+x.weight||3));
   if(x.chTotal&&x.chDone>=x.chTotal&&x.xpGivenFor===undefined)x.xpGivenFor=x.chTotal;});
  out.exams.forEach(e=>{(e.rev||[]).forEach(r=>{if(r.done&&r.xpGiven===undefined)r.xpGiven=true;});});
  Object.values(out.weekly).forEach(w=>{if(w&&w.savedAt&&w.xpGiven===undefined)w.xpGiven=true;});
- out.habits.forEach(h=>{h.days=h.days||{};h.excuses=h.excuses||{};
+ Object.values(out.health).forEach(v=>{if(v&&typeof v==='object'){v.sleep=(v.sleep===''||v.sleep==null)?'':Math.max(0,+v.sleep||0);v.water=Math.max(0,+v.water||0);v.mood=Math.min(5,Math.max(0,+v.mood||0));}});Object.values(out.weekly).forEach(v=>{if(v&&typeof v==='object'&&v.rating!==undefined)v.rating=Math.min(5,Math.max(0,+v.rating||0));});out.habits.forEach(h=>{h.days=h.days||{};h.excuses=h.excuses||{};
   if(!h.xpDays){h.xpDays={};Object.keys(h.days).forEach(k=>h.xpDays[k]=true);}
   if(!h.created){const ks=Object.keys(h.days).sort();h.created=ks[0]||today();}});
  return out;}
