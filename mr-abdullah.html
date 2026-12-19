@@ -444,6 +444,25 @@ button,a,input,select,textarea,summary{min-height:44px}
 .forgot-box{margin-top:12px;border:1.5px dashed rgba(255,224,170,.65);border-radius:16px;padding:12px 14px;background:rgba(38,54,84,.62);line-height:1.85}
 .code-state{font-weight:800}
 </style>
+<style>
+.stage-grid{display:grid;gap:16px}
+.stage-card{border:1.5px solid rgba(255,208,138,.55);border-radius:22px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));backdrop-filter:blur(8px)}
+.stage-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.stage-head .sym{font-size:1.5rem;font-weight:800;color:#ffd08a;background:rgba(224,123,42,.25);border:1.5px solid rgba(255,208,138,.7);border-radius:16px;padding:10px 14px}
+.stage-head h3{margin:0;font-size:1.35rem;color:#fff6e6}
+.stage-head p{margin:2px 0 0;color:#e6d5b8}
+.stage-nums{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stage-nums .numbox{background:rgba(9,15,29,.45);border:1px solid rgba(255,208,138,.4);border-radius:14px;padding:8px 16px;text-align:center}
+.stage-nums .numbox b{display:block;font-size:1.3rem;color:#ffd08a}
+.stage-nums .numbox span{font-size:.85rem;color:#e6d5b8}
+.group-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:14px;margin-top:10px;background:rgba(9,15,29,.35)}
+.group-row b{color:#fff6e6}.group-row span{color:#e6d5b8}
+.capbar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:8px;flex-basis:100%}
+.capbar i{display:block;height:100%;background:linear-gradient(90deg,#ffc078,#ef8f3c)}
+.builder-q{border:1.5px solid rgba(255,208,138,.5);border-radius:16px;padding:14px;margin-top:12px;background:rgba(9,15,29,.35)}
+.builder-q b{color:#fff6e6}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
 </head>
 <body>
 
@@ -508,8 +527,8 @@ button,a,input,select,textarea,summary{min-height:44px}
 </section>
 
 <section>
-<div class="sec-head"><h2>المواد والمراحل</h2><p>ثلاث مراحل، وكل مرحلة ليها مجموعاتها وملفاتها.</p></div>
-<div class="tiles" id="stageTiles"></div>
+<div class="sec-head"><h2>المراحل التعليمية</h2><p>كل مرحلة تحتها عدد مجموعاتها وعدد طلابها ومواعيد كل مجموعة. الأعداد فقط من غير أسماء حفاظًا على خصوصية الطلاب، وبتتحدث مع كل تسجيل جديد.</p></div>
+<div class="stage-grid" id="stageTiles"></div>
 </section>
 
 <section>
@@ -530,10 +549,6 @@ button,a,input,select,textarea,summary{min-height:44px}
 <div class="grid" id="library"></div>
 </section>
 
-<section>
-<div class="sec-head"><h2>مواعيد الحصص</h2><p>كل مرحلة ومجموعاتها ومواعيدها.</p></div>
-<div class="grid" id="schedule"></div>
-</section>
 
 
 <section>
@@ -689,9 +704,49 @@ button,a,input,select,textarea,summary{min-height:44px}
 <label>اسم الملف</label><input required maxlength="120" name="t" placeholder="مثال: ملخص الوحدة التانية">
 <label>الملف ده لمين؟</label><select name="k"><option>مجاني</option><option>بريميوم</option></select>
 <button class="btn small" style="margin-top:14px">انشر الملف</button></form>
-<form class="card" id="pubExam"><h3>انشر امتحان</h3>
-<label>عنوان الامتحان</label><input required maxlength="120" name="t" placeholder="مثال: امتحان قصير — الأحماض">
-<button class="btn small" style="margin-top:14px">انشر الامتحان</button></form>
+<div class="card" id="examBuilder" style="grid-column:1/-1">
+<h3>اعمل امتحان جديد وحط إجاباته — التصحيح تلقائي</h3>
+<p class="muted">اكتب الامتحان سؤال سؤال وحدّد الإجابة الصحيحة ودرجة كل سؤال، عاين، وبعدين انشر. الطالب هيجيله تنبيه، يدخل بكوده ويمتحن، وأول ما يسلّم يتصحح تلقائيًا وتظهر نتيجته له وليك هنا وفي الإكسيل. الإجابات مش ظاهرة للطالب قبل التسليم في الواجهة، والإخفاء الحقيقي يكون على السيرفر عند التشغيل الفعلي.</p>
+<div class="grid" style="margin-top:12px">
+<div><label for="bxTitle">عنوان الامتحان</label><input id="bxTitle" maxlength="120" placeholder="مثال: امتحان قصير — الأحماض والقواعد"></div>
+<div><label for="bxStage">المرحلة</label><select id="bxStage"></select></div>
+<div><label for="bxGroup">المجموعة</label><select id="bxGroup"></select></div>
+<div><label for="bxDuration">مدة الامتحان (دقائق)</label><input id="bxDuration" type="number" min="1" max="180" value="10" inputmode="numeric"></div>
+</div>
+<hr style="border-color:rgba(255,255,255,.15);margin:18px 0">
+<div class="grid">
+<div><label for="bxType">نوع السؤال</label><select id="bxType">
+<option value="mcq">اختيار من متعدد (٤ اختيارات)</option>
+<option value="tf">صح / غلط</option>
+<option value="num">رقمي</option></select></div>
+<div><label for="bxMarks">درجة السؤال</label><input id="bxMarks" type="number" min="1" max="100" value="1" inputmode="numeric"></div>
+</div>
+<label for="bxQ">نص السؤال</label><input id="bxQ" maxlength="300" placeholder="اكتب السؤال هنا">
+<div id="bxMcq">
+<div class="grid">
+<div><label>اختيار ١</label><input class="bxOpt" maxlength="120"></div>
+<div><label>اختيار ٢</label><input class="bxOpt" maxlength="120"></div>
+<div><label>اختيار ٣</label><input class="bxOpt" maxlength="120"></div>
+<div><label>اختيار ٤</label><input class="bxOpt" maxlength="120"></div>
+</div>
+<label for="bxCorrectMcq">الإجابة الصحيحة</label><select id="bxCorrectMcq">
+<option value="0">اختيار ١</option><option value="1">اختيار ٢</option><option value="2">اختيار ٣</option><option value="3">اختيار ٤</option></select>
+</div>
+<div id="bxTf" hidden><label for="bxCorrectTf">الإجابة الصحيحة</label><select id="bxCorrectTf"><option>صح</option><option>غلط</option></select></div>
+<div id="bxNum" hidden><label for="bxCorrectNum">الإجابة الرقمية الصحيحة</label><input id="bxCorrectNum" inputmode="decimal" placeholder="مثال: 2 أو ٣٫٥"></div>
+<label for="bxModel">شرح الإجابة النموذجية (يظهر للطالب بعد التسليم — اختياري)</label><input id="bxModel" maxlength="300" placeholder="مثال: لأن…">
+<p id="bxMsg" class="note" role="status"></p>
+<div class="q-actions">
+<button class="btn sky" type="button" id="bxAddBtn" onclick="addBuilderQuestion()">ضيف السؤال للامتحان</button>
+<button class="btn ghost" type="button" id="bxCancelEdit" onclick="cancelBuilderEdit()" hidden>إلغاء التعديل</button>
+</div>
+<div id="bxList"></div>
+<div class="q-actions" style="margin-top:16px">
+<button class="btn ghost" type="button" onclick="previewBuilderExam()">معاينة الامتحان</button>
+<button class="btn primary" type="button" onclick="publishBuilderExam()">انشر الامتحان وابعت تنبيه للطلاب</button>
+</div>
+<div id="bxPreview"></div>
+</div>
 </div>
 </section>
 
@@ -745,10 +800,33 @@ const ICON={
 /* ===== البيانات التجريبية ===== */
 let premium=false;
 const stages=[
- {sym:'ع٣',name:'علوم — ثالثة إعدادي',desc:'تفاعلات وطاقة ووراثة',groups:['الثلاثاء ٥ مساءً','الجمعة ١٠ صباحًا']},
- {sym:'م١',name:'علوم متكاملة — أولى ثانوي',desc:'مدخل العلوم الطبيعية',groups:['الأحد ٦ مساءً','الأربعاء ٦ مساءً']},
- {sym:'ك٣',name:'كيمياء — تالتة ثانوي علمي',desc:'عضوية وكهربية واتزان',groups:['السبت ٤ عصرًا','الخميس ٧ مساءً']}
+ {sym:'ع٣',name:'علوم — ثالثة إعدادي',desc:'تفاعلات وطاقة ووراثة',groups:['الثلاثاء ٥ مساءً','الجمعة ١٠ صباحًا'],
+  details:[{label:'الثلاثاء ٥ مساءً',place:'سنتر القائد — قاعة ١ (تجريبي)',cap:30,base:24,init:1},{label:'الجمعة ١٠ صباحًا',place:'سنتر القائد — قاعة ١ (تجريبي)',cap:30,base:19,init:0}]},
+ {sym:'م١',name:'علوم متكاملة — أولى ثانوي',desc:'مدخل العلوم الطبيعية',groups:['الأحد ٦ مساءً','الأربعاء ٦ مساءً'],
+  details:[{label:'الأحد ٦ مساءً',place:'سنتر القائد — قاعة ٢ (تجريبي)',cap:35,base:27,init:1},{label:'الأربعاء ٦ مساءً',place:'سنتر القائد — قاعة ٢ (تجريبي)',cap:35,base:22,init:0}]},
+ {sym:'ك٣',name:'كيمياء — تالتة ثانوي علمي',desc:'عضوية وكهربية واتزان',groups:['السبت ٤ عصرًا','الخميس ٧ مساءً'],
+  details:[{label:'السبت ٤ عصرًا',place:'سنتر القائد — قاعة الكيمياء (تجريبي)',cap:40,base:33,init:1},{label:'الخميس ٧ مساءً',place:'سنتر القائد — قاعة الكيمياء (تجريبي)',cap:40,base:29,init:0}]}
 ];
+function groupCount(stage,detail){
+  const now=regs.filter(r=>r.stage===stage.name&&r.group===detail.label).length;
+  return detail.base+Math.max(0,now-detail.init);
+}
+function renderStages(){
+  $('#stageTiles').innerHTML=stages.map(s=>{
+    const counts=s.details.map(d=>groupCount(s,d));
+    const total=counts.reduce((a,b)=>a+b,0);
+    return `<article class="stage-card">
+      <div class="stage-head"><span class="sym">${s.sym}</span><div><h3>${s.name}</h3><p>${s.desc}</p></div></div>
+      <div class="stage-nums">
+        <div class="numbox"><b>${ar(s.details.length)}</b><span>عدد المجموعات</span></div>
+        <div class="numbox"><b>${ar(total)}</b><span>إجمالي الطلاب</span></div>
+      </div>
+      ${s.details.map((d,i)=>`<div class="group-row"><div><b>مجموعة ${ar(i+1)} — ${d.label}</b><br><span>${d.place}</span></div>
+        <div><b>${ar(counts[i])} طالب</b><br><span>السعة ${ar(d.cap)} — فاضل ${ar(Math.max(0,d.cap-counts[i]))} مكان</span></div>
+        <div class="capbar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(counts[i]/d.cap*100))}%"></i></div></div>`).join('')}
+    </article>`;
+  }).join('');
+}
 let files=[
  {t:'ملخص الوحدة الأولى — التفاعلات',k:'مجاني',s:'علوم ٣ع · ٦ صفحات'},
  {t:'بنك أسئلة الوحدة الأولى بالإجابات',k:'بريميوم',s:'علوم ٣ع · ١٢ صفحة'},
@@ -789,6 +867,7 @@ let activityLog=[];
 function logActivity(who,what){activityLog.unshift({who,what,when:new Date().toLocaleString('ar-EG')});renderActivity();}
 function renderActivity(){const el=document.getElementById('activityLog');if(!el||!teacherAuthed)return;el.innerHTML=activityLog.length?activityLog.map(a=>`<div class="log-item"><b>${esc(a.who)}</b> — ${esc(a.what)}<br><span class="note">${esc(a.when)}</span></div>`).join(''):'<div class="empty-state"><b>لسه مفيش نشاط مسجل</b>أول إجراء داخل اللوحة هيظهر هنا.</div>';}
 let currentExamTitle='امتحان الوحدة الأولى — التفاعلات الكيميائية';
+let currentExamMeta={stage:'علوم — ثالثة إعدادي',group:'الثلاثاء ٥ مساءً',duration:5};
 let examResults=[
  {name:'يوسف أحمد',phone:'01000000001',stage:'علوم — ثالثة إعدادي',group:'الثلاثاء ٥ مساءً',exam:'امتحان الدرس الأول',score:'—',pct:85,when:'بيانات تجريبية'},
  {name:'يوسف أحمد',phone:'01000000001',stage:'علوم — ثالثة إعدادي',group:'الثلاثاء ٥ مساءً',exam:'امتحان الدرس التاني',score:'—',pct:78,when:'بيانات تجريبية'},
@@ -860,12 +939,12 @@ $('#teacherLoginForm').onsubmit=e=>{
   $('#teacherPublishBtn').hidden=false;$('#teacherLogout').hidden=false;
   $('#teacherRoleText').textContent=code===TEACHER_CODE?'بكود المستر الخاص':'بكود إدارة عبدالله';
   $('#teacherLoginMsg').textContent='';$('#teacherCode').value='';
-  logActivity(teacherRole,'دخل لوحة المدرس');renderStats();renderStudents();renderRegs();renderExamResults();renderActivity();
+  logActivity(teacherRole,'دخل لوحة المدرس');renderStats();renderStudents();renderRegs();renderExamResults();renderActivity();initBuilder();renderBuilderList();
   toast(code===TEACHER_CODE?'أهلًا يا مستر — اللوحة اتفتحت بكودك الخاص':'اتفتحت اللوحة بكود إدارة عبدالله');
 };
 function teacherLogout(){
   if(teacherRole)logActivity(teacherRole,'خرج من لوحة المدرس واتمسحت بيانات الجلسة');teacherAuthed=false;teacherRole=null;$('#teacherContent').hidden=true;$('#teacherLock').hidden=false;
-  ['stats','todayStrip','attention','students','studentDetail','regTable','regCounts','examResultsTable','examResultCounts','activityLog'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});$('#teacherCode').value='';
+  ['stats','todayStrip','attention','students','studentDetail','regTable','regCounts','examResultsTable','examResultCounts','activityLog','bxList','bxPreview'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});$('#teacherCode').value='';
   $('#teacherPublishBtn').hidden=true;$('#teacherLogout').hidden=true;
   $('#teacherRoleText').textContent='مقفولة — دخول المستر أو إدارة عبدالله بس';
   document.querySelectorAll('#publish input,#publish select').forEach(el=>{if(el.tagName==='INPUT')el.value='';});hideToast();
@@ -973,15 +1052,13 @@ const SOCIAL_LINKS=[
 const socialHTML=SOCIAL_LINKS.map(([k,href,label])=>`<a class="social-link ${k}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${SOCIAL_ICONS[k]}</a>`).join('');
 $('#heroSocial').innerHTML=socialHTML;
 $('#social').innerHTML=socialHTML;
-$('#stageTiles').innerHTML=stages.map((s,i)=>
- `<div class="tile"><span class="num">${ar(i+1)}</span><div class="sym">${s.sym}</div><b>${s.name}</b><span>${s.desc}</span></div>`).join('');
+renderStages();
 $('#videos').innerHTML=[
  ['تفاعلات الكحولات','كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧'],
  ['حل أسئلة كتاب الوافي — الدرس الثامن','كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧'],
  ['الخواص الفيزيائية للكحولات','كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧']
 ].map(v=>`<div class="card"><span class="tag sky">أحدث شرح من القناة</span><h3>${v[0]}</h3><p class="muted">${v[1]}</p><a class="btn small ghost" href="https://youtube.com/@alqaed-1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">شوفه على القناة</a></div>`).join('');
-$('#schedule').innerHTML=stages.map(s=>
- `<div class="card"><h3>${s.name}</h3><p style="margin:10px 0 0">${s.groups.map(g=>`<span class="tag">${g}</span>`).join('')}</p></div>`).join('');
+
 
 function renderLibrary(){
   $('#library').innerHTML=files.map(f=>{
@@ -1031,7 +1108,7 @@ $('#regForm').onsubmit=e=>{
    '<button class="btn primary" type="button" onclick="goStudentLogin(\''+phone+'\')">ادخل نسختك الخاصة بكودك</button></div>'+
    '<p class="note">صيغة الكود STU-XXXX-XXXX. احفظه في مكان آمن، وممنوع تبعته لأي حد.</p>';
   toast('اتسجلت وخدت كودك الخاص — احفظه وما تشاركهوش');
-  renderRegs();renderStats();renderStudents();renderExamResults();
+  renderRegs();renderStats();renderStudents();renderExamResults();renderStages();
   const keepBox=box.innerHTML;e.target.reset();$('#regGroupBox').style.display='none';
   box.innerHTML=keepBox;box.hidden=false;
 };
@@ -1115,19 +1192,24 @@ function renderStudent(){
   $('#oralList').innerHTML=(currentStudent.orals.length?currentStudent.orals:[{t:'لسه ما فيش تقييم شفوي',v:'—',n:'هيظهر هنا بعد ما المستر يسجله'}]).map(o=>`<p style="margin:8px 0"><span class="tag">${esc(o.v)}</span> <b>${esc(o.t)}</b> — ${esc(o.n)}</p>`).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toast-kind]');if(!b)return;const item=(b.dataset.toastKind==='notif'?notifs:lessons)[Number(b.dataset.toastIndex)];if(item)toast(item.t+' — '+item.d);});
-const questions=[
- {q:'إيه رمز عنصر الصوديوم؟',opts:['Na','N','S','So'],a:'Na',m:'رمز الصوديوم Na جاي من اسمه اللاتيني.'},
- {q:'الماء مركّب كيميائي مش عنصر.',opts:['صح','غلط'],a:'صح',m:'الماء مركّب من الهيدروجين والأكسجين.'},
- {q:'كام ذرة هيدروجين في جزيء الماء؟ اكتب الرقم.',num:true,a:'2',m:'ذرتين هيدروجين وذرة أكسجين واحدة.'},
- {q:'القوة بتتقاس بإيه؟',opts:['نيوتن','جول','واط','أمبير'],a:'نيوتن',m:'القوة بتتقاس بالنيوتن.'},
- {q:'الإلكترون شحنته موجبة.',opts:['صح','غلط'],a:'غلط',m:'الإلكترون سالب، والبروتون هو الموجب.'},
- {q:'المحلول الحمضي قيمة الـ pH بتاعته…',opts:['أقل من ٧','أكبر من ٧','تساوي ٧ دايمًا'],a:'أقل من ٧',m:'الأحماض أقل من ٧، والقواعد أكبر من ٧.'}
+let questions=[
+ {q:'إيه رمز عنصر الصوديوم؟',opts:['Na','N','S','So'],a:'Na',marks:1,m:'رمز الصوديوم Na جاي من اسمه اللاتيني.'},
+ {q:'الماء مركّب كيميائي مش عنصر.',opts:['صح','غلط'],a:'صح',marks:1,m:'الماء مركّب من الهيدروجين والأكسجين.'},
+ {q:'كام ذرة هيدروجين في جزيء الماء؟ اكتب الرقم.',num:true,a:'2',marks:1,m:'ذرتين هيدروجين وذرة أكسجين واحدة.'},
+ {q:'القوة بتتقاس بإيه؟',opts:['نيوتن','جول','واط','أمبير'],a:'نيوتن',marks:1,m:'القوة بتتقاس بالنيوتن.'},
+ {q:'الإلكترون شحنته موجبة.',opts:['صح','غلط'],a:'غلط',marks:1,m:'الإلكترون سالب، والبروتون هو الموجب.'},
+ {q:'المحلول الحمضي قيمة الـ pH بتاعته…',opts:['أقل من ٧','أكبر من ٧','تساوي ٧ دايمًا'],a:'أقل من ٧',marks:1,m:'الأحماض أقل من ٧، والقواعد أكبر من ٧.'}
 ];
-$('#examForm').innerHTML=questions.map((q,i)=>`
- <div class="q" id="q${i}"><b>سؤال ${ar(i+1)}:</b> ${q.q}
- ${q.num?`<label>إجابتك<input name="q${i}" inputmode="numeric" placeholder="اكتب الرقم"></label>`
- :`<div class="opts">${q.opts.map(o=>`<label><input type="radio" name="q${i}" value="${o}"> ${o}</label>`).join('')}</div>`}
- <div class="model" id="m${i}"><b>الإجابة الصح:</b> ${ar(q.a)} — ${q.m}</div></div>`).join('');
+function renderExamForm(){
+  $('#examForm').innerHTML=questions.map((q,i)=>`
+   <div class="q" id="q${i}"><b>سؤال ${ar(i+1)} (${ar(q.marks||1)} درجة):</b> ${esc(q.q)}
+   ${q.num?`<label>إجابتك<input name="q${i}" inputmode="decimal" placeholder="اكتب الرقم"></label>`
+   :`<div class="opts">${q.opts.map(o=>`<label><input type="radio" name="q${i}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div>`}
+   <div class="model" id="m${i}" style="display:none"><b>الإجابة الصح:</b> ${esc(ar(q.a))}${q.m?' — '+esc(q.m):''}</div></div>`).join('');
+  $('#answeredCount').textContent='جاوبت عن ٠ من '+ar(questions.length);
+  $('#examProg').style.width='0';
+}
+renderExamForm();
 function answered(){
   return questions.filter((q,i)=>{
     const el=document.querySelector(`[name="q${i}"]:checked`)||document.querySelector(`input[name="q${i}"]`);
@@ -1136,8 +1218,8 @@ function answered(){
 }
 $('#examForm').addEventListener('input',()=>{
   const n=answered();
-  $('#answeredCount').textContent=`جاوبت عن ${ar(n)} من ٦`;
-  $('#examProg').style.width=(n/6*100)+'%';
+  $('#answeredCount').textContent=`جاوبت عن ${ar(n)} من ${ar(questions.length)}`;
+  $('#examProg').style.width=(questions.length?n/questions.length*100:0)+'%';
 });
 let secs=300,timerH=setInterval(()=>{
   if(!currentStudent||graded)return;
@@ -1149,28 +1231,29 @@ let graded=false;
 function gradeExam(){
   if(graded){toast('الامتحان اتسلّم خلاص — النتيجة المسجلة ثابتة');return;}
   if(!currentStudent){toast('ادخل بموبايلك وكودك الخاص الأول عشان تمتحن');studentLogout();return;}
-  let score=0;
+  let score=0;const total=questions.reduce((a,q)=>a+(q.marks||1),0);
+  const normNum=v=>String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(/\s+/g,'');
   questions.forEach((q,i)=>{
     const el=document.querySelector(`[name="q${i}"]:checked`)||document.querySelector(`input[name="q${i}"]`);
     const val=el?el.value.trim():'';
-    const ok=val===q.a||val==='٢'&&q.a==='2';
-    if(ok)score++;
+    const ok=q.num?normNum(val)!==''&&Number(normNum(val))===Number(normNum(q.a)):val===q.a;
+    if(ok)score+=(q.marks||1);
     $('#q'+i).className='q '+(ok?'right':'wrong');
     $('#m'+i).style.display='block';
   });
   $('#essayModel').style.display='block';
-  const pct=Math.round(score/6*100);
-  $('#examResult').innerHTML=`<div class="card"><h3>نتيجتك فورًا يا ${esc(currentStudent.name.split(' ')[0])}: ${ar(score)} من ٦ — ${ar(pct)}٪</h3>
+  const pct=total?Math.round(score/total*100):0;
+  $('#examResult').innerHTML=`<div class="card"><h3>نتيجتك فورًا يا ${esc(currentStudent.name.split(' ')[0])}: ${ar(score)} من ${ar(total)} — ${ar(pct)}٪</h3>
    <p class="muted">السؤال المقالي مش داخل في الدرجة دي؛ قارن إجابتك بفكرة الإجابة النموذجية، والمستر يراجعه بنفسه. نتيجتك ظهرت لك دلوقتي، وظهرت في لوحة التجربة وشيت النتائج داخل نفس الصفحة؛ النموذج لا يرسلها ولا يحفظها فعليًا، والمقالي لا يُحفظ في التجربة.</p></div>`;
   if(!graded){
     currentStudent.results.unshift({t:currentExamTitle+' (دلوقتي)',v:ar(pct)+'٪'});
     currentStudent.grades.push(pct);
     examResults.unshift({name:currentStudent.name,phone:currentStudent.phone,stage:currentStudent.stageFull||currentStudent.stage,
       group:currentStudent.groupFull||currentStudent.groups.join(' + '),exam:currentExamTitle,
-      score:ar(score)+' من ٦',pct,when:new Date().toLocaleString('ar-EG')});
+      score:ar(score)+' من '+ar(total),pct,when:new Date().toLocaleString('ar-EG')});
     graded=true;document.querySelectorAll('#examForm input,#essay').forEach(el=>el.disabled=true);renderStudent();renderExamResults();renderStats();renderStudents();
   }
-  toast('اتسلّم في التجربة — نتيجتك '+ar(score)+' من ٦ وظهرت في اللوحة والشيت داخل نفس الصفحة');
+  toast('اتصحح تلقائيًا — نتيجتك '+ar(score)+' من '+ar(total)+' وظهرت في اللوحة والشيت داخل نفس الصفحة');
 }
 </script>
 <script>
@@ -1266,19 +1349,21 @@ function setCodeActive(id,on){if(!teacherAuthed)return;const s=students.find(x=>
   logActivity(teacherRole||'المستر',(on?'شغّل':'أوقف')+' كود الطالب '+s.name);
   openStudent(id);toast(on?'اتشغّل كود '+s.name:'اتوقف كود '+s.name+' ومش هيقدر يدخل بيه');}
 function resetExam(){
-  graded=false;secs=300;$('#examForm').reset();$('#essay').value='';document.querySelectorAll('#examForm input,#essay').forEach(el=>el.disabled=false);
-  questions.forEach((q,i)=>{$('#q'+i).className='q';$('#m'+i).style.display='none';});
+  graded=false;secs=(currentExamMeta.duration||5)*60;renderExamForm();
+  $('#essay').value='';$('#essay').disabled=false;
   $('#essayModel').style.display='none';$('#examResult').innerHTML='';
-  $('#answeredCount').textContent='جاوبت عن ٠ من ٦';$('#examProg').style.width='0';
-  $('#timer').textContent='٠٥:٠٠';
+  const mm=String(Math.floor(secs/60)).padStart(2,'0'),ss=String(secs%60).padStart(2,'0');
+  $('#timer').textContent=ar(mm+':'+ss);
 }
 function publish(kind,title,extra){
   if(!teacherAuthed){toast('النشر مقفول — ادخل بكود المستر أو إدارة عبدالله الأول');return;}
   if(kind==='lesson'){lessons.unshift({t:title,d:'لسه منشورة دلوقتي من لوحة المدرس'});}
   if(kind==='file'){files.unshift({t:title,k:extra,s:'لسه منشور دلوقتي من لوحة المدرس'});renderLibrary();}
   if(kind==='exam'){
+    if(extra&&extra.questions){questions=extra.questions;currentExamMeta={stage:extra.stage,group:extra.group,duration:extra.duration};}
     currentExamTitle=title;resetExam();
-    $('#examCardTitle').textContent=title;$('#examSectionTitle').textContent=title;$('#examTag').textContent='امتحان جديد — تنبيه';$('#examMeta').textContent='امتحان جديد متاح الآن · ٦ أسئلة · مدته ٥ دقائق في التجربة · سلّم قبل انتهاء العدّاد ونتيجتك تظهر فورًا';
+    $('#examCardTitle').textContent=title;$('#examSectionTitle').textContent=title;$('#examTag').textContent='امتحان جديد — تنبيه';
+    $('#examMeta').textContent='امتحان جديد متاح الآن · '+ar(questions.length)+' أسئلة · '+currentExamMeta.stage+' · مجموعة '+currentExamMeta.group+' · مدته '+ar(currentExamMeta.duration)+' دقائق · التصحيح تلقائي ونتيجتك تظهر فور التسليم';
     const alert=$('#examAlert');alert.hidden=false;
     alert.innerHTML='<b>تنبيه: المستر نشر امتحان جديد</b><p style="margin:6px 0">«'+esc(title)+'» متاح دلوقتي. ادخل بكودك الخاص، امتحن، واضغط حفظ وتسليم عشان تشوف نتيجتك فورًا.</p><button class="btn primary small" type="button" onclick="document.getElementById(\'exam\').scrollIntoView({behavior:\'smooth\'})">روح للامتحان</button>';
     lessons.unshift({t:'امتحان جديد: '+title,d:'متاح دلوقتي في نسختك الخاصة'});
@@ -1293,7 +1378,106 @@ function publish(kind,title,extra){
 }
 $('#pubLesson').onsubmit=e=>{e.preventDefault();publish('lesson',cleanText(new FormData(e.target).get('t'),120));e.target.reset();};
 $('#pubFile').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);publish('file',cleanText(f.get('t'),120),f.get('k'));e.target.reset();};
-$('#pubExam').onsubmit=e=>{e.preventDefault();publish('exam',cleanText(new FormData(e.target).get('t'),120));e.target.reset();};
+
+// ===== منشئ الامتحان =====
+let builderQuestions=[],builderEditIndex=-1;
+function initBuilder(){
+  const st=$('#bxStage');if(!st||st.options.length)return;
+  st.innerHTML=stages.map(s=>`<option>${s.name}</option>`).join('');
+  const fillGroups=()=>{const o=stages.find(s=>s.name===st.value);$('#bxGroup').innerHTML=o?o.groups.map(g=>`<option>${g}</option>`).join(''):'';};
+  st.onchange=fillGroups;fillGroups();
+  $('#bxType').onchange=e=>{
+    $('#bxMcq').hidden=e.target.value!=='mcq';
+    $('#bxTf').hidden=e.target.value!=='tf';
+    $('#bxNum').hidden=e.target.value!=='num';
+  };
+}
+function builderMsg(m){$('#bxMsg').textContent=m;}
+function readBuilderQuestion(){
+  const type=$('#bxType').value,q=cleanText($('#bxQ').value,300);
+  const marks=Math.max(1,Math.min(100,parseInt($('#bxMarks').value,10)||0));
+  const m=cleanText($('#bxModel').value,300);
+  if(q.length<3)return{error:'اكتب نص السؤال الأول.'};
+  if(!marks)return{error:'درجة السؤال لازم تكون رقم من ١ لـ١٠٠.'};
+  if(type==='mcq'){
+    const opts=[...document.querySelectorAll('.bxOpt')].map(el=>cleanText(el.value,120));
+    if(opts.some(o=>!o))return{error:'املا الاختيارات الأربعة كلها.'};
+    if(new Set(opts).size!==4)return{error:'الاختيارات الأربعة لازم يكونوا مختلفين.'};
+    return{question:{q,opts,a:opts[Number($('#bxCorrectMcq').value)],marks,m}};
+  }
+  if(type==='tf')return{question:{q,opts:['صح','غلط'],a:$('#bxCorrectTf').value,marks,m}};
+  const a=cleanText($('#bxCorrectNum').value,30).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');
+  if(a===''||Number.isNaN(Number(a)))return{error:'اكتب الإجابة الرقمية الصحيحة برقم واضح.'};
+  return{question:{q,num:true,a,marks,m}};
+}
+function clearBuilderForm(){
+  $('#bxQ').value='';document.querySelectorAll('.bxOpt').forEach(el=>el.value='');
+  $('#bxCorrectNum').value='';$('#bxModel').value='';$('#bxMarks').value='1';
+  builderEditIndex=-1;$('#bxAddBtn').textContent='ضيف السؤال للامتحان';$('#bxCancelEdit').hidden=true;
+}
+function addBuilderQuestion(){
+  if(!teacherAuthed){toast('منشئ الامتحان مقفول — ادخل بكود المستر أو إدارة عبدالله الأول');return;}
+  const r=readBuilderQuestion();
+  if(r.error){builderMsg(r.error);return;}
+  if(builderEditIndex>=0){builderQuestions[builderEditIndex]=r.question;builderMsg('اتعدّل السؤال رقم '+ar(builderEditIndex+1)+'.');}
+  else{builderQuestions.push(r.question);builderMsg('اتضاف السؤال رقم '+ar(builderQuestions.length)+' للامتحان.');}
+  clearBuilderForm();renderBuilderList();
+}
+function renderBuilderList(){
+  const el=$('#bxList');if(!el)return;
+  if(!teacherAuthed){el.innerHTML='';$('#bxPreview').innerHTML='';return;}
+  el.innerHTML=builderQuestions.length?builderQuestions.map((q,i)=>
+   `<div class="builder-q"><b>سؤال ${ar(i+1)} (${ar(q.marks)} درجة):</b> ${esc(q.q)}<br>
+    <span class="tag good">الإجابة الصح: ${esc(ar(q.a))}</span>
+    ${q.opts?`<span class="muted">${q.opts.map(o=>esc(o)).join(' · ')}</span>`:''}
+    <div class="q-actions"><button class="btn small ghost" type="button" onclick="editBuilderQuestion(${i})">عدّل</button>
+    <button class="btn small ghost" type="button" onclick="deleteBuilderQuestion(${i})">احذف</button></div></div>`).join('')
+   :'<div class="empty-state" style="margin-top:12px"><b>لسه ما ضفتش أسئلة</b>اكتب أول سؤال وحدّد إجابته الصحيحة ودرجته واضغط «ضيف السؤال».</div>';
+}
+function editBuilderQuestion(i){
+  const q=builderQuestions[i];if(!q)return;
+  builderEditIndex=i;$('#bxQ').value=q.q;$('#bxMarks').value=q.marks;$('#bxModel').value=q.m||'';
+  const type=q.num?'num':(q.opts&&q.opts.length===2&&q.opts[0]==='صح')?'tf':'mcq';
+  $('#bxType').value=type;$('#bxType').dispatchEvent(new Event('change'));
+  if(type==='mcq'){document.querySelectorAll('.bxOpt').forEach((el,j)=>el.value=q.opts[j]||'');$('#bxCorrectMcq').value=String(Math.max(0,q.opts.indexOf(q.a)));}
+  if(type==='tf')$('#bxCorrectTf').value=q.a;
+  if(type==='num')$('#bxCorrectNum').value=q.a;
+  $('#bxAddBtn').textContent='احفظ تعديل السؤال';$('#bxCancelEdit').hidden=false;
+  $('#bxQ').focus();builderMsg('بتعدّل السؤال رقم '+ar(i+1)+' — غيّر واضغط «احفظ تعديل السؤال».');
+}
+function deleteBuilderQuestion(i){
+  builderQuestions.splice(i,1);clearBuilderForm();renderBuilderList();
+  builderMsg('اتحذف السؤال. فاضل '+ar(builderQuestions.length)+' سؤال في الامتحان.');
+}
+function cancelBuilderEdit(){clearBuilderForm();builderMsg('اتلغى التعديل.');}
+function builderExamData(){
+  const title=cleanText($('#bxTitle').value,120);
+  const duration=Math.max(1,Math.min(180,parseInt($('#bxDuration').value,10)||0));
+  if(title.length<3)return{error:'اكتب عنوان الامتحان الأول.'};
+  if(!duration)return{error:'مدة الامتحان لازم تكون من ١ لـ١٨٠ دقيقة.'};
+  if(!builderQuestions.length)return{error:'ضيف سؤال واحد على الأقل قبل المعاينة أو النشر.'};
+  return{title,stage:$('#bxStage').value,group:$('#bxGroup').value,duration,
+    questions:builderQuestions.map(q=>({...q,opts:q.opts?[...q.opts]:undefined}))};
+}
+function previewBuilderExam(){
+  if(!teacherAuthed)return;
+  const d=builderExamData();
+  if(d.error){builderMsg(d.error);return;}
+  const total=d.questions.reduce((a,q)=>a+q.marks,0);
+  $('#bxPreview').innerHTML=`<div class="card" style="margin-top:14px"><span class="tag warn">معاينة للمستر فقط — الإجابات ظاهرة هنا ومش هتظهر للطالب قبل التسليم</span>
+   <h3>${esc(d.title)}</h3><p class="muted">${esc(d.stage)} · مجموعة ${esc(d.group)} · ${ar(d.questions.length)} أسئلة · المجموع ${ar(total)} درجة · المدة ${ar(d.duration)} دقائق</p>
+   ${d.questions.map((q,i)=>`<p style="margin:10px 0"><b>سؤال ${ar(i+1)} (${ar(q.marks)} درجة):</b> ${esc(q.q)}<br><span class="tag good">الإجابة الصح: ${esc(ar(q.a))}</span>${q.m?' '+esc(q.m):''}</p>`).join('')}</div>`;
+  builderMsg('دي معاينة الامتحان كاملة بإجاباته. لو تمام اضغط «انشر الامتحان».');
+}
+function publishBuilderExam(){
+  if(!teacherAuthed){toast('النشر مقفول — ادخل بكود المستر أو إدارة عبدالله الأول');return;}
+  const d=builderExamData();
+  if(d.error){builderMsg(d.error);return;}
+  publish('exam',d.title,d);
+  builderMsg('اتنشر «'+d.title+'» ووصل تنبيه لنسخة الطالب. التصحيح تلقائي أول ما الطالب يسلّم.');
+}
+initBuilder();
+
 
 // ===== البداية =====
 renderLibrary();
