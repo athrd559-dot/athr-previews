@@ -428,6 +428,21 @@ button,a,input,select,textarea,summary{min-height:44px}
   .hero{padding:24px 20px}
   section{margin-top:var(--s6)}
 }
+
+/* صف أيقونات السوشيال الاحترافي */
+.social-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.social-row.center{justify-content:center}
+.social-link{width:52px;height:52px;min-height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,224,170,.55);background:rgba(255,255,255,.08);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.social-link:hover{transform:translateY(-3px);border-color:#ffe0aa;box-shadow:0 10px 24px rgba(10,16,30,.45)}
+.social-link svg{width:27px;height:27px;display:block}
+.social-link.wa{background:#25d366}.social-link.tt{background:#000}.social-link.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.social-link.fb{background:#1877f2}.social-link.yt{background:#ff0000}
+.hero .social-row{justify-content:flex-start}
+.code-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.activity-log{margin-top:10px;display:grid;gap:8px}
+.activity-log .log-item{border:1.5px solid rgba(255,224,170,.4);border-radius:14px;padding:10px 14px;background:rgba(38,54,84,.55);line-height:1.8}
+.activity-log .log-item b{color:#ffd09a}
+.forgot-box{margin-top:12px;border:1.5px dashed rgba(255,224,170,.65);border-radius:16px;padding:12px 14px;background:rgba(38,54,84,.62);line-height:1.85}
+.code-state{font-weight:800}
 </style>
 </head>
 <body>
@@ -460,9 +475,8 @@ button,a,input,select,textarea,summary{min-height:44px}
 <p class="lead">الشروحات والملفات ومواعيد الحصص والتسجيل، كلها في مكان واحد.</p>
 <div class="cta">
 <button class="btn primary" onclick="document.getElementById('reg').scrollIntoView({behavior:'smooth'})">سجّل في مجموعة دراسية</button>
-<a class="btn ghost" href="https://wa.me/201024285205" target="_blank" rel="noopener noreferrer" style="text-decoration:none">واتساب المستر</a>
 </div>
-<div class="booking-number"><span>رقم المستر:</span><a href="https://wa.me/201024285205" target="_blank" rel="noopener noreferrer" aria-label="رقم المستر 01024285205">01024285205</a></div>
+<nav class="social-row" id="heroSocial" aria-label="روابط التواصل مع المستر"></nav>
 </div>
 
 <section id="reg">
@@ -524,7 +538,7 @@ button,a,input,select,textarea,summary{min-height:44px}
 
 <section>
 <div class="sec-head" style="text-align:center"><h2>تابع المستر</h2></div>
-<div class="social" id="social"></div>
+<nav class="social-row center" id="social" aria-label="روابط التواصل مع المستر"></nav>
 <p class="foot">مستر عبدالله — علوم وكيمياء</p>
 </section>
 </div></main>
@@ -547,10 +561,12 @@ button,a,input,select,textarea,summary{min-height:44px}
 <label for="studentPhone">رقم موبايل الطالب</label>
 <input id="studentPhone" required maxlength="15" inputmode="tel" autocomplete="tel" pattern="[0-9٠-٩+\- ]{10,15}" placeholder="01xxxxxxxxx">
 <label for="studentCode">كودك الخاص / الباسورد</label>
-<input id="studentCode" type="password" required maxlength="32" autocomplete="current-password" placeholder="STU-XXXXXX" style="direction:ltr;text-align:left">
+<input id="studentCode" type="password" required maxlength="32" autocomplete="current-password" placeholder="STU-XXXX-XXXX" style="direction:ltr;text-align:left">
 <p class="authmsg" id="studentLoginMsg" role="status"></p>
 <button class="btn primary" type="submit" style="width:100%">ادخل نسختك الخاصة</button>
 <button class="btn ghost" type="button" style="width:100%;margin-top:10px" onclick="goRole('public');setTimeout(()=>document.getElementById('reg').scrollIntoView({behavior:'smooth'}),80)">لسه ما سجلتش؟ املا الاستمارة وخد كودك</button>
+<button class="btn ghost" type="button" style="width:100%;margin-top:10px" onclick="forgotCode()">نسيت كودي</button>
+<div class="forgot-box" id="forgotBox" hidden><b>نسيت كودك؟</b><br>الكود مش بيظهر هنا تاني عشان خصوصيتك، ومفيش حد يقدر يطلّعه من الصفحة. عند التشغيل الفعلي الاستعادة تكون بكود تحقق OTP يوصل لموبايلك المسجل، أو المستر يعيد إصدار كود جديد بعد ما يتأكد من هويتك، والكود القديم بيتلغي فورًا. في التجربة دي كلّم المستر من أيقونة واتساب في صفحة المستر.</div>
 </form></div>
 <div class="wrap" id="studentContent" hidden>
 <div class="hero">
@@ -679,6 +695,11 @@ button,a,input,select,textarea,summary{min-height:44px}
 </div>
 </section>
 
+<section id="activitySec">
+<div class="sec-head"><h2>سجل النشاط</h2><p>مين عمل إيه وإمتى داخل اللوحة: دخول، إعادة إصدار أو إيقاف أكواد، تفعيل اشتراك، ونشر. عند التشغيل الفعلي السجل ده بيتحفظ على السيرفر ومحدش يقدر يعدّله.</p></div>
+<div class="activity-log" id="activityLog"></div>
+</section>
+
 <section id="regsSec">
 <div class="sec-head"><h2>التسجيلات</h2><p>أي استمارة تتملي تظهر هنا فورًا للمستر وإدارة عبدالله بس، وتتحول لتصدير Excel تجريبي فيه شيت التسجيلات وشيت نتائج الامتحانات، من غير أكواد الطلاب.</p></div>
 <div class="flex" style="margin-top:14px">
@@ -750,7 +771,7 @@ let students=[
  {id:1,name:'يوسف أحمد',stage:'علوم ٣ع',groups:['الثلاثاء'],att:'٩/١٠',grades:[85,78,82],oral:'٩/١٠',pay:'اشتراك نشط — مسدد',level:'جيد جدًا',note:'محتاج تدريب معادلات',phone:'01000000001'},
  {id:2,name:'مريم سامح',stage:'كيمياء ٣ث علمي',groups:['السبت','الخميس'],att:'٨/١٠',grades:[90,88],oral:'٨/١٠',pay:'اشتراك نشط — مسدد',level:'ممتاز',note:'في مجموعتين في نفس الوقت',phone:'01000000002'},
  {id:3,name:'كريم وليد',stage:'علوم ٣ع',groups:['الجمعة'],att:'٦/١٠',grades:[64,58,51],oral:'٥/١٠',pay:'لسه ما سدّدش',level:'محتاج متابعة',note:'درجاته نازلة ولسه ما سدّدش',phone:'01000000003'},
- {id:4,name:'نور الهدى',stage:'علوم متكاملة ١ث',groups:['الأحد'],att:'١٠/١٠',grades:[92,95],oral:'١٠/١٠',pay:'دفع ومستني التفعيل الاشتراك',level:'ممتاز',note:'سدّدت ولسه اشتراكها ما اتفعّلش',phone:'01000000004'},
+ {id:4,name:'نور الهدى',stage:'علوم متكاملة ١ث',groups:['الأحد'],att:'١٠/١٠',grades:[92,95],oral:'١٠/١٠',pay:'دفع ومستني تفعيل الاشتراك',level:'ممتاز',note:'سدّدت ولسه اشتراكها ما اتفعّلش',phone:'01000000004'},
  {id:5,name:'عمر خالد',stage:'علوم متكاملة ١ث',groups:['الأحد'],att:'٤/١٠',grades:[70,66],oral:'٦/١٠',pay:'اشتراك نشط — مسدد',level:'متوسط',note:'غايب حصتين ورا بعض',phone:'01000000005'},
  {id:6,name:'حبيبة مصطفى',stage:'علوم ٣ع',groups:['الثلاثاء'],att:'٩/١٠',grades:[88,91],oral:'٩/١٠',pay:'اشتراك نشط — مسدد',level:'ممتاز',note:'منتظمة',phone:'01000000006'}
 ];
@@ -763,7 +784,10 @@ let regs=[
 // ===== نظام الأكواد والخصوصية (تجريبي داخل الصفحة فقط) =====
 const TEACHER_CODE='MR-2027';
 const ADMIN_CODE='ADMIN-2027';
-let teacherAuthed=false,currentStudent=null;
+let teacherAuthed=false,teacherRole=null,currentStudent=null;
+let activityLog=[];
+function logActivity(who,what){activityLog.unshift({who,what,when:new Date().toLocaleString('ar-EG')});renderActivity();}
+function renderActivity(){const el=document.getElementById('activityLog');if(!el||!teacherAuthed)return;el.innerHTML=activityLog.length?activityLog.map(a=>`<div class="log-item"><b>${esc(a.who)}</b> — ${esc(a.what)}<br><span class="note">${esc(a.when)}</span></div>`).join(''):'<div class="empty-state"><b>لسه مفيش نشاط مسجل</b>أول إجراء داخل اللوحة هيظهر هنا.</div>';}
 let currentExamTitle='امتحان الوحدة الأولى — التفاعلات الكيميائية';
 let examResults=[
  {name:'يوسف أحمد',phone:'01000000001',stage:'علوم — ثالثة إعدادي',group:'الثلاثاء ٥ مساءً',exam:'امتحان الدرس الأول',score:'—',pct:85,when:'بيانات تجريبية'},
@@ -781,16 +805,40 @@ regs.forEach((r,i)=>{r.code='STU-DEMO-R'+(i+1);r.parent='';r.parentName='ولي 
 const normPhone=v=>{let x=String(v||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9+]/g,'');if(x.startsWith('+20'))x='0'+x.slice(3);else if(x.startsWith('0020'))x='0'+x.slice(4);else if(/^20(1[0125]\d{8})$/.test(x))x='0'+x.slice(2);return x;};
 const validPhone=v=>/^01[0125]\d{8}$/.test(normPhone(v));
 const cleanText=(v,max)=>String(v||'').replace(/[\u0000-\u001F\u007F]/g,' ').trim().slice(0,max);
-const loginGuard={teacher:{n:0,until:0},student:{n:0,until:0}};
+const LOCK_STEPS=[30,60,120,300];
+const loginGuard={teacher:{n:0,until:0,level:0,timer:null},student:{n:0,until:0,level:0,timer:null}};
 function loginBlocked(k){return Date.now()<loginGuard[k].until;}
-function loginFailed(k){const g=loginGuard[k];g.n++;if(g.n>=5){g.until=Date.now()+30000;g.n=0;}}
-function loginOk(k){loginGuard[k]={n:0,until:0};}
+function lockRemaining(k){return Math.max(0,Math.ceil((loginGuard[k].until-Date.now())/1000));}
+function showLockCountdown(k,msgId,btn){
+  const g=loginGuard[k];clearInterval(g.timer);
+  const tick=()=>{const r=lockRemaining(k);const m=document.getElementById(msgId);
+    if(r<=0){clearInterval(g.timer);if(m)m.textContent='خلص القفل المؤقت — حاول تاني دلوقتي.';if(btn)btn.disabled=false;return;}
+    if(m)m.textContent='محاولات غلط كتير — الدخول مقفول مؤقتًا، فاضل '+ar(r)+' ثانية.';if(btn)btn.disabled=true;};
+  tick();g.timer=setInterval(tick,500);
+}
+function loginFailed(k){const g=loginGuard[k];g.n++;
+  if(g.n>=5){const secs=LOCK_STEPS[Math.min(g.level,LOCK_STEPS.length-1)];g.until=Date.now()+secs*1000;g.level++;g.n=0;return secs;}
+  return 0;}
+function loginOk(k){const g=loginGuard[k];clearInterval(g.timer);loginGuard[k]={n:0,until:0,level:0,timer:null};}
 function makeStudentCode(){
-  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';
-  do{const bytes=new Uint8Array(6);crypto.getRandomValues(bytes);c='STU-'+Array.from(bytes,b=>chars[b%chars.length]).join('');}
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // من غير حروف/أرقام ملخبطة: لا I ولا O ولا 0 ولا 1
+  const pick=()=>{const limit=256-(256%chars.length);const b=new Uint8Array(1);
+    do{crypto.getRandomValues(b);}while(b[0]>=limit);return chars[b[0]%chars.length];};
+  let c='';
+  do{const part=()=>Array.from({length:4},pick).join('');c='STU-'+part()+'-'+part();}
   while(students.some(x=>x.code===c)||regs.some(x=>x.code===c));
   return c;
 }
+function normCode(v){return String(v||'').trim().toUpperCase().replace(/\s+/g,'');}
+function validCodeFormat(c){return /^STU-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(c)||/^STU-[A-Z0-9]{3}-[A-Z0-9]{4}$/.test(c)||/^STU-DEMO-[A-Z0-9]+$/.test(c);}
+async function copyCode(code,btn){
+  try{await navigator.clipboard.writeText(code);toast('اتنسخ كودك — الصقه في مكان آمن واحفظه');}
+  catch(e){const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('اتنسخ كودك — الصقه في مكان آمن واحفظه');}catch(_){toast('النسخ التلقائي ما اشتغلش — اكتب الكود بإيدك واحفظه');}
+    ta.remove();}
+  if(btn)btn.textContent='اتنسخ ✓';
+}
+function forgotCode(){const b=document.getElementById('forgotBox');if(b){b.hidden=false;b.scrollIntoView({behavior:'smooth',block:'nearest'});}}
 function goStudentLogin(phone){
   $('#regCodeBox').hidden=true;$('#regCodeBox').innerHTML='';
   goRole('student');
@@ -799,24 +847,25 @@ function goStudentLogin(phone){
 }
 $('#teacherLoginForm').onsubmit=e=>{
   e.preventDefault();
-  if(loginBlocked('teacher')){$('#teacherLoginMsg').textContent='محاولات كتير غلط — استنى ٣٠ ثانية وحاول تاني.';return;}
+  if(loginBlocked('teacher')){showLockCountdown('teacher','teacherLoginMsg',e.target.querySelector('button[type=submit]'));return;}
   const code=$('#teacherCode').value.trim().toUpperCase();
   if(code!==TEACHER_CODE&&code!==ADMIN_CODE){
-    loginFailed('teacher');teacherAuthed=false;$('#teacherContent').hidden=true;$('#teacherLock').hidden=false;
-    $('#teacherLoginMsg').textContent='الكود مش صح — اللوحة لسه مقفولة ومعلومات الطلاب مش ظاهرة.';
+    const locked=loginFailed('teacher');teacherAuthed=false;teacherRole=null;$('#teacherContent').hidden=true;$('#teacherLock').hidden=false;
+    if(locked)showLockCountdown('teacher','teacherLoginMsg',e.target.querySelector('button[type=submit]'));
+    else $('#teacherLoginMsg').textContent='الكود مش صح — اللوحة لسه مقفولة ومعلومات الطلاب مش ظاهرة. فاضل '+ar(5-loginGuard.teacher.n)+' محاولات قبل القفل المؤقت.';
     toast('كود غلط — لوحة المدرس لسه مقفولة');return;
   }
-  loginOk('teacher');teacherAuthed=true;
+  loginOk('teacher');teacherAuthed=true;teacherRole=code===TEACHER_CODE?'المستر':'إدارة عبدالله';lastActivity=Date.now();
   $('#teacherLock').hidden=true;$('#teacherContent').hidden=false;
   $('#teacherPublishBtn').hidden=false;$('#teacherLogout').hidden=false;
   $('#teacherRoleText').textContent=code===TEACHER_CODE?'بكود المستر الخاص':'بكود إدارة عبدالله';
   $('#teacherLoginMsg').textContent='';$('#teacherCode').value='';
-  renderStats();renderStudents();renderRegs();renderExamResults();
+  logActivity(teacherRole,'دخل لوحة المدرس');renderStats();renderStudents();renderRegs();renderExamResults();renderActivity();
   toast(code===TEACHER_CODE?'أهلًا يا مستر — اللوحة اتفتحت بكودك الخاص':'اتفتحت اللوحة بكود إدارة عبدالله');
 };
 function teacherLogout(){
-  teacherAuthed=false;$('#teacherContent').hidden=true;$('#teacherLock').hidden=false;
-  ['stats','todayStrip','attention','students','studentDetail','regTable','regCounts','examResultsTable','examResultCounts'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});$('#teacherCode').value='';
+  if(teacherRole)logActivity(teacherRole,'خرج من لوحة المدرس واتمسحت بيانات الجلسة');teacherAuthed=false;teacherRole=null;$('#teacherContent').hidden=true;$('#teacherLock').hidden=false;
+  ['stats','todayStrip','attention','students','studentDetail','regTable','regCounts','examResultsTable','examResultCounts','activityLog'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});$('#teacherCode').value='';
   $('#teacherPublishBtn').hidden=true;$('#teacherLogout').hidden=true;
   $('#teacherRoleText').textContent='مقفولة — دخول المستر أو إدارة عبدالله بس';
   document.querySelectorAll('#publish input,#publish select').forEach(el=>{if(el.tagName==='INPUT')el.value='';});hideToast();
@@ -824,16 +873,19 @@ function teacherLogout(){
 }
 $('#studentLoginForm').onsubmit=e=>{
   e.preventDefault();
-  if(loginBlocked('student')){$('#studentLoginMsg').textContent='محاولات كتير غلط — استنى ٣٠ ثانية وحاول تاني.';return;}
+  if(loginBlocked('student')){showLockCountdown('student','studentLoginMsg',e.target.querySelector('button[type=submit]'));return;}
   const phone=normPhone($('#studentPhone').value);
-  const code=$('#studentCode').value.trim().toUpperCase();
-  const st=validPhone(phone)?students.find(x=>normPhone(x.phone)===phone&&x.code===code):null;
+  const code=normCode($('#studentCode').value);
+  if(!validPhone(phone)){$('#studentLoginMsg').textContent='رقم الموبايل مش مصري صحيح — اكتبه ١١ رقم يبدأ بـ 010 أو 011 أو 012 أو 015.';return;}
+  if(!validCodeFormat(code)){$('#studentLoginMsg').textContent='صيغة الكود مش صح — الكود شكله STU-XXXX-XXXX، انسخه زي ما ظهر لك بالظبط.';return;}
+  const st=students.find(x=>normPhone(x.phone)===phone&&x.code===code&&x.codeActive!==false);
   if(!st){
-    loginFailed('student');currentStudent=null;$('#studentContent').hidden=true;$('#studentLock').hidden=false;
-    $('#studentLoginMsg').textContent='الموبايل أو الكود مش صح — نسختك لسه مقفولة ومعلوماتك مش ظاهرة لحد.';
+    const locked=loginFailed('student');currentStudent=null;$('#studentContent').hidden=true;$('#studentLock').hidden=false;
+    if(locked)showLockCountdown('student','studentLoginMsg',e.target.querySelector('button[type=submit]'));
+    else $('#studentLoginMsg').textContent='الموبايل أو الكود مش صح، أو الكود موقوف — نسختك لسه مقفولة ومعلوماتك مش ظاهرة لحد. فاضل '+ar(5-loginGuard.student.n)+' محاولات قبل القفل المؤقت.';
     toast('دخول الطالب مرفوض — راجع الموبايل والكود');return;
   }
-  loginOk('student');currentStudent=st;
+  loginOk('student');currentStudent=st;lastActivity=Date.now();
   $('#studentLock').hidden=true;$('#studentContent').hidden=false;
   $('#studentLogout').hidden=false;$('#studentSubTag').hidden=false;
   $('#studentLoginMsg').textContent='';$('#studentCode').value='';
@@ -902,12 +954,25 @@ function goRole(r){
 }
 $$('[data-role]').forEach(b=>b.onclick=()=>goRole(b.dataset.role));
 
-$('#social').innerHTML=
- `<a href="https://youtube.com/@alqaed-1" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب — قناة القائد في الكيمياء" title="يوتيوب — قناة القائد في الكيمياء" style="width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#f3c078;display:grid;place-items:center">${ICON.play}</a>`
-+`<a href="https://www.tiktok.com/@abdallahkhairy22" target="_blank" rel="noopener noreferrer" aria-label="تيك توك — القائد في الكيمياء" title="تيك توك — القائد في الكيمياء" style="width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#f3c078;display:grid;place-items:center">${ICON.music}</a>`
-+`<a href="https://facebook.com/abdallah.5hairy" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك — Mr Abdallah Khairy" title="فيسبوك — Mr Abdallah Khairy" style="width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#f3c078;display:grid;place-items:center">${ICON.fb}</a>`
-+`<a href="https://www.instagram.com/alqaed1997" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام — Abdallah Khairy" title="إنستجرام — Abdallah Khairy" style="width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#f3c078;display:grid;place-items:center">${ICON.cam}</a>`
-+`<a href="https://wa.me/201024285205" target="_blank" rel="noopener noreferrer" aria-label="واتساب المستر 01024285205" title="واتساب المستر 01024285205" style="width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,255,255,.15);color:#ffe0aa;display:grid;place-items:center">${ICON.chat}</a>`;
+
+/* ===== أيقونات السوشيال الرسمية ===== */
+const SOCIAL_ICONS={
+ wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>',
+ tt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25f4ee" d="M16.8 3.2c.4 2.1 1.8 3.5 3.9 3.8v2.9c-1.5 0-2.9-.5-3.9-1.3v6.5c0 3.3-2.3 5.7-5.6 5.7a5.5 5.5 0 1 1 5.6-5.5c.3 0 .6 0 .9.1v3a2.6 2.6 0 1 0 1.8 2.4V3.2h-2.7z" transform="translate(-.7,.4)"/><path fill="#fe2c55" d="M16.8 3.2c.4 2.1 1.8 3.5 3.9 3.8v2.9c-1.5 0-2.9-.5-3.9-1.3v6.5c0 3.3-2.3 5.7-5.6 5.7a5.5 5.5 0 1 1 5.6-5.5c.3 0 .6 0 .9.1v3a2.6 2.6 0 1 0 1.8 2.4V3.2h-2.7z" transform="translate(.7,-.4)"/><path fill="#fff" d="M16.8 3.2c.4 2.1 1.8 3.5 3.9 3.8v2.9c-1.5 0-2.9-.5-3.9-1.3v6.5c0 3.3-2.3 5.7-5.6 5.7a5.5 5.5 0 1 1 5.6-5.5c.3 0 .6 0 .9.1v3a2.6 2.6 0 1 0 1.8 2.4V3.2h-2.7z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.6 21.9v-7.6h2.6l.4-3h-3V9.4c0-.9.3-1.5 1.6-1.5h1.5V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6v7.6a10 10 0 0 0 3.1 0z"/></svg>',
+ yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10 8.2v7.6L16.5 12z"/></svg>'
+};
+const SOCIAL_LINKS=[
+ ['wa','https://wa.me/201024285205','واتساب — كلّم المستر'],
+ ['tt','https://www.tiktok.com/@abdallahkhairy22','تيك توك — القائد في الكيمياء'],
+ ['ig','https://www.instagram.com/alqaed1997','إنستجرام — Abdallah Khairy'],
+ ['fb','https://facebook.com/abdallah.5hairy','فيسبوك — Mr Abdallah Khairy'],
+ ['yt','https://youtube.com/@alqaed-1','يوتيوب — قناة القائد في الكيمياء']
+];
+const socialHTML=SOCIAL_LINKS.map(([k,href,label])=>`<a class="social-link ${k}" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${SOCIAL_ICONS[k]}</a>`).join('');
+$('#heroSocial').innerHTML=socialHTML;
+$('#social').innerHTML=socialHTML;
 $('#stageTiles').innerHTML=stages.map((s,i)=>
  `<div class="tile"><span class="num">${ar(i+1)}</span><div class="sym">${s.sym}</div><b>${s.name}</b><span>${s.desc}</span></div>`).join('');
 $('#videos').innerHTML=[
@@ -949,8 +1014,8 @@ $('#regForm').onsubmit=e=>{
     $('#regMsg').textContent='راجع اسم الطالب واسم ولي الأمر ورقمي موبايل مصريين صحيحين والمرحلة والمجموعة، ووافق صراحةً كولي أمر على استخدام البيانات للتسجيل والمتابعة.';return;
   }
   if(regs.some(r=>normPhone(r.phone)===phone)||students.some(x=>normPhone(x.phone)===phone)){
-    $('#regCodeBox').hidden=true;
-    $('#regMsg').textContent='الرقم ده مسجل قبل كده، فمنعنا التسجيل المكرر. كودك الخاص مش هيظهر هنا تاني عشان خصوصيتك؛ لو نسيته كلّم المستر.';
+    $('#regCodeBox').hidden=true;$('#regCodeBox').innerHTML='';
+    $('#regMsg').textContent='الرقم ده مسجل قبل كده، فمنعنا التسجيل المكرر. كودك الخاص مش هيظهر هنا تاني عشان خصوصيتك؛ لو نسيته ادخل نسخة الطالب واضغط «نسيت كودي» أو كلّم المستر.';
     toast('رقم مكرر — التسجيل ما اتضافش والكود ما ظهرش');return;
   }
   const code=makeStudentCode();
@@ -962,7 +1027,9 @@ $('#regForm').onsubmit=e=>{
   const box=$('#regCodeBox');box.hidden=false;
   box.innerHTML='<b>كودك الخاص — احفظه وممنوع تشاركه مع أي حد</b><br><code class="bigcode">'+code+'</code>'+
    '<p>بيه وبموبايلك تدخل نسختك الخاصة وتشوف معلوماتك وامتحاناتك. محدش غيرك يقدر يشوفها غير المستر وإدارة عبدالله.</p>'+
-   '<button class="btn primary" type="button" onclick="goStudentLogin(\''+phone+'\')">ادخل نسختك الخاصة بكودك</button>';
+   '<div class="code-actions"><button class="btn sky" type="button" onclick="copyCode(\''+code+'\',this)">انسخ الكود</button>'+
+   '<button class="btn primary" type="button" onclick="goStudentLogin(\''+phone+'\')">ادخل نسختك الخاصة بكودك</button></div>'+
+   '<p class="note">صيغة الكود STU-XXXX-XXXX. احفظه في مكان آمن، وممنوع تبعته لأي حد.</p>';
   toast('اتسجلت وخدت كودك الخاص — احفظه وما تشاركهوش');
   renderRegs();renderStats();renderStudents();renderExamResults();
   const keepBox=box.innerHTML;e.target.reset();$('#regGroupBox').style.display='none';
@@ -1124,7 +1191,7 @@ function renderStats(){if(!teacherAuthed)return;
   const attn=[];
   students.forEach(s=>{
     if(s.pay.includes('ما سدّدش'))attn.push([s,'لسه ما سدّدش الاشتراك','warn']);
-    if(s.pay.includes('مستني التفعيل'))attn.push([s,'دفع ومستني التفعيل الاشتراك','sky']);
+    if(s.pay.includes('مستني التفعيل'))attn.push([s,'دفع ومستني تفعيل الاشتراك','sky']);
     if(s.note.includes('غايب'))attn.push([s,'غايب حصتين ورا بعض','warn']);
     if(s.grades.length>1&&s.grades[s.grades.length-1]<s.grades[0]-10)attn.push([s,'درجاته نازلة: '+s.grades.map(g=>ar(g)+'٪').join(' ← '),'warn']);
   });
@@ -1141,7 +1208,7 @@ function confirmPay(id){if(!teacherAuthed)return;
   const s=students.find(x=>x.id===id);
   s.pay='اشتراك نشط — مسدد';s.note='اشتراكها اتفعّل بعد تأكيد الدفع';
   renderStats();renderStudents();openStudent(id);
-  toast('اتأكد الدفع واتفعّل اشتراك '+s.name);
+  logActivity(teacherRole||'المستر','فعّل اشتراك الطالب '+s.name);toast('اتأكد الدفع واتفعّل اشتراك '+s.name);
 }
 function renderStudents(){if(!teacherAuthed)return;
   $('#students').innerHTML=students.map(s=>{
@@ -1162,7 +1229,13 @@ function openStudent(id){if(!teacherAuthed)return;
     <p><b>الشفوي:</b> ${esc(s.oral)}<br><b>الدفع:</b> ${esc(s.pay)}</p>
     <p><b>ملاحظات:</b> ${esc(s.note)}</p>
    </div>
-   ${s.pay.includes('مستني التفعيل')?`<button class="btn small primary" onclick="confirmPay(${s.id})">أكّد الدفع وفعّل الاشتراك</button>`:''}
+    ${s.pay.includes('مستني التفعيل')?`<button class="btn small primary" onclick="confirmPay(${s.id})">أكّد الدفع وفعّل الاشتراك</button>`:''}
+    <div style="margin-top:16px"><h3>كود الطالب الخاص</h3>
+    <p>الحالة: <span class="code-state">${s.codeActive===false?'موقوف — الطالب ما يقدرش يدخل بيه':'شغال'}</span><br><code>${esc(s.code)}</code></p>
+    <div class="code-actions" style="justify-content:flex-start">
+    <button class="btn small sky" type="button" onclick="reissueCode(${s.id})">أعد إصدار كود جديد</button>
+    ${s.codeActive===false?`<button class="btn small primary" type="button" onclick="setCodeActive(${s.id},true)">شغّل الكود</button>`:`<button class="btn small ghost" type="button" onclick="setCodeActive(${s.id},false)">أوقف الكود</button>`}
+    </div><p class="note">إعادة الإصدار تلغي الكود القديم فورًا. عند التشغيل الفعلي الكود الجديد يوصل للطالب بـOTP على موبايله المسجل، وكل إجراء بيتسجل في سجل النشاط.</p></div>
    <form id="oralForm" style="margin-top:16px"><h3>سجّل تقييم شفوي جديد</h3>
     <div class="row">
      <div><label>عنوان الشفوي</label><input name="t" required maxlength="120" placeholder="مثال: شفوي المعادلات"></div>
@@ -1181,6 +1254,17 @@ function openStudent(id){if(!teacherAuthed)return;
   };
   $('#studentDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
+function syncRegCode(s){const r=regs.find(x=>normPhone(x.phone)===normPhone(s.phone));if(r)r.code=s.code;}
+function reissueCode(id){if(!teacherAuthed)return;const s=students.find(x=>x.id===id);if(!s)return;
+  if(!confirm('إعادة إصدار كود جديد لـ'+s.name+'؟ الكود القديم هيتلغي فورًا.'))return;
+  s.code=makeStudentCode();s.codeActive=true;syncRegCode(s);
+  if(currentStudent&&currentStudent.id===s.id)studentLogout();
+  logActivity(teacherRole||'المستر','أعاد إصدار كود الطالب '+s.name+' وألغى الكود القديم');
+  renderRegs();openStudent(id);toast('اتصدر كود جديد لـ'+s.name+' والقديم اتلغى');}
+function setCodeActive(id,on){if(!teacherAuthed)return;const s=students.find(x=>x.id===id);if(!s)return;
+  s.codeActive=on;if(!on&&currentStudent&&currentStudent.id===s.id)studentLogout();
+  logActivity(teacherRole||'المستر',(on?'شغّل':'أوقف')+' كود الطالب '+s.name);
+  openStudent(id);toast(on?'اتشغّل كود '+s.name:'اتوقف كود '+s.name+' ومش هيقدر يدخل بيه');}
 function resetExam(){
   graded=false;secs=300;$('#examForm').reset();$('#essay').value='';document.querySelectorAll('#examForm input,#essay').forEach(el=>el.disabled=false);
   questions.forEach((q,i)=>{$('#q'+i).className='q';$('#m'+i).style.display='none';});
@@ -1205,7 +1289,7 @@ function publish(kind,title,extra){
   notifs.unshift({t:kind==='exam'?'امتحان جديد من المستر: '+title:'جديد من المستر: '+title,
     d:kind==='exam'?'ادخل بكودك الخاص وامتحن، ونتيجتك تظهر فور التسليم':'لسه نازل دلوقتي',warn:kind==='exam'});
   if(currentStudent)renderStudent();
-  toast(kind==='exam'?'اتنشر الامتحان ووصل تنبيه ظاهر لنسخة الطالب':'اتنشر «'+title+'» وظهر في نسخة الطالب');
+  logActivity(teacherRole||'المستر','نشر '+(kind==='exam'?'امتحان':kind==='file'?'ملف':'حصة')+': '+title);toast(kind==='exam'?'اتنشر الامتحان ووصل تنبيه ظاهر لنسخة الطالب':'اتنشر «'+title+'» وظهر في نسخة الطالب');
 }
 $('#pubLesson').onsubmit=e=>{e.preventDefault();publish('lesson',cleanText(new FormData(e.target).get('t'),120));e.target.reset();};
 $('#pubFile').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);publish('file',cleanText(f.get('t'),120),f.get('k'));e.target.reset();};
