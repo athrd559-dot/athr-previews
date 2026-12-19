@@ -1915,7 +1915,7 @@ function publish(kind,title,extra){
     if(extra&&extra.questions){questions=extra.questions;currentExamMeta={stage:extra.stage,group:extra.group,duration:extra.duration};}
     currentExamTitle=title;resetExam();
     $('#examCardTitle').textContent=title;$('#examSectionTitle').textContent=title;$('#examTag').textContent='امتحان جديد — تنبيه';
-    $('#examMeta').textContent='امتحان جديد متاح الآن · '+ar(questions.length)+' أسئلة · '+currentExamMeta.stage+' · مجموعة '+currentExamMeta.group+' · مدته '+ar(currentExamMeta.duration)+' دقائق · التصحيح تلقائي ونتيجتك تظهر فور التسليم';
+    $('#examMeta').textContent='امتحان جديد متاح الآن · '+(questions.length===1?'سؤال واحد':ar(questions.length)+' أسئلة')+' · '+currentExamMeta.stage+' · مجموعة '+currentExamMeta.group+' · مدته '+ar(currentExamMeta.duration)+' دقائق · التصحيح تلقائي ونتيجتك تظهر فور التسليم';
     const alert=$('#examAlert');alert.hidden=false;
     alert.innerHTML='<b>تنبيه: المستر نشر امتحان جديد</b><p style="margin:6px 0">«'+esc(title)+'» متاح دلوقتي. ادخل بكودك الخاص، امتحن، واضغط حفظ وتسليم عشان تشوف نتيجتك فورًا.</p><button class="btn primary small" type="button" onclick="document.getElementById(\'exam\').scrollIntoView({behavior:\'smooth\'})">روح للامتحان</button>';
     lessons.unshift({t:'امتحان جديد: '+title,d:'متاح دلوقتي في نسختك الخاصة'});
@@ -2017,7 +2017,7 @@ function previewBuilderExam(){
   if(d.error){builderMsg(d.error);return;}
   const total=d.questions.reduce((a,q)=>a+q.marks,0);
   $('#bxPreview').innerHTML=`<div class="card" style="margin-top:14px"><span class="tag warn">معاينة للمستر فقط — الإجابات ظاهرة هنا ومش هتظهر للطالب قبل التسليم</span>
-   <h3>${esc(d.title)}</h3><p class="muted">${esc(d.stage)} · مجموعة ${esc(d.group)} · ${ar(d.questions.length)} أسئلة · المجموع ${ar(total)} درجة · المدة ${ar(d.duration)} دقائق</p>
+   <h3>${esc(d.title)}</h3><p class="muted">${esc(d.stage)} · مجموعة ${esc(d.group)} · ${d.questions.length===1?'سؤال واحد':ar(d.questions.length)+' أسئلة'} · المجموع ${ar(total)} درجة · المدة ${ar(d.duration)} دقائق</p>
    ${d.questions.map((q,i)=>`<p style="margin:10px 0"><b>سؤال ${ar(i+1)} (${ar(q.marks)} درجة):</b> ${esc(q.q)}<br><span class="tag good">الإجابة الصح: ${esc(ar(q.a))}</span>${q.m?' '+esc(q.m):''}</p>`).join('')}</div>`;
   builderMsg('دي معاينة الامتحان كاملة بإجاباته. لو تمام اضغط «انشر الامتحان».');
 }
