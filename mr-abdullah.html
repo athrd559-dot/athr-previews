@@ -668,7 +668,7 @@ button,a,input,select,textarea,summary{min-height:44px}
 <span class="tag warn">لوحة مقفولة وخاصة</span>
 <h1>دخول المستر</h1>
 <p>اللوحة دي للمستر لوحده، وإدارة عبدالله بس تقدر تدخل معاه. معلومات الطلاب والتسجيلات والنتائج مش هتظهر لأي حد تاني.</p>
-<div class="role-permissions"><b>صلاحيات المدرس:</b> يرى طلابه وتسجيلاتهم ونتائجهم وينشر الحصص والملفات والامتحانات ويفعّل الاشتراك بعد تأكيد الدفع.<br><b>صلاحيات الإدارة:</b> تدير الإعدادات والدعم والصلاحيات عند التشغيل الحقيقي، ولا يراها الطالب.<br><b>صلاحيات السكرتيرة:</b> تتابع التسجيلات والمجموعات وملفات الطلاب للمتابعة وتؤكد الدفع وتفعّل الاشتراك، من غير امتحانات أو درجات أو أكواد طلاب.<br><b>صلاحيات الطالب:</b> يرى بياناته فقط.</div>
+<div class="role-permissions"><b>صلاحيات المدرس:</b> يرى طلابه وتسجيلاتهم ونتائجهم وينشر الحصص والملفات والامتحانات، ويعتمد المدفوعات اللي السكرتيرة سجلتها بمرجع، ويفعّل الاشتراك مباشرة بسبب مسجل، وتصدير الإكسل من لوحته هو بس.<br><b>صلاحيات الإدارة:</b> تدير الإعدادات والدعم والصلاحيات عند التشغيل الحقيقي، ولا يراها الطالب.<br><b>صلاحيات السكرتيرة:</b> تتابع التسجيلات والمجموعات وملفات الطلاب الإدارية والحضور وقائمة مكالمات اليوم، وتسجّل الدفع بوسيلة ورقم مرجعي بانتظار اعتماد المدرس، من غير امتحانات أو درجات أو أكواد طلاب أو تصدير إكسل.<br><b>صلاحيات الطالب:</b> يرى بياناته فقط.</div>
 <label for="teacherCode">كود المستر الخاص أو كود إدارة عبدالله</label>
 <input id="teacherCode" type="password" required maxlength="32" autocomplete="current-password" placeholder="اكتب الكود الخاص" style="direction:ltr;text-align:left">
 <p class="authmsg" id="teacherLoginMsg" role="status"></p>
@@ -687,6 +687,11 @@ button,a,input,select,textarea,summary{min-height:44px}
 <section>
 <div class="sec-head"><h2>مين محتاج تكلمه النهاردة؟</h2><p>متأخر سداد، أو دفع ومستني التفعيل، أو غايب، أو درجاته نازلة.</p></div>
 <div class="grid" id="attention"></div>
+</section>
+
+<section id="pendingPaySec">
+<div class="sec-head"><h2>مدفوعات بانتظار الاعتماد</h2><p>السكرتيرة تسجّل الدفع بوسيلة ورقم مرجعي، والاشتراك ما يتفعّلش نهائيًا إلا باعتمادك هنا. كل تسجيل واعتماد بيتسجل في سجل النشاط.</p></div>
+<div class="grid" id="pendingPays"></div>
 </section>
 
 <section id="studentsSec">
@@ -752,7 +757,7 @@ button,a,input,select,textarea,summary{min-height:44px}
 </section>
 
 <section id="activitySec">
-<div class="sec-head"><h2>سجل النشاط</h2><p>مين عمل إيه وإمتى داخل اللوحات: دخول المستر والإدارة والسكرتيرة وأفعالهم، إعادة إصدار أو إيقاف أكواد، تفعيل اشتراك، ونشر. عند التشغيل الفعلي السجل ده بيتحفظ على السيرفر ومحدش يقدر يعدّله.</p></div>
+<div class="sec-head"><h2>سجل النشاط</h2><p>مين عمل إيه وإمتى داخل اللوحات: دخول المستر والإدارة والسكرتيرة وأفعالهم، إعادة إصدار أكواد بسببها أو إيقافها، تسجيل دفع السكرتيرة بمرجعه واعتماد المدرس أو تفعيله المباشر بسببه، تسجيل الحضور، ونشر. عند التشغيل الفعلي السجل ده بيتحفظ على السيرفر ومحدش يقدر يعدّله.</p></div>
 <div class="activity-log" id="activityLog"></div>
 </section>
 
@@ -793,7 +798,7 @@ button,a,input,select,textarea,summary{min-height:44px}
 <span class="tag warn">لوحة مقفولة وخاصة</span>
 <h1>دخول السكرتيرة</h1>
 <p>اللوحة دي للسكرتيرة بكودها الخاص، عشان تتابع تسجيل الطلاب وتراجع مع المستر المجموعات.</p>
-<div class="role-permissions"><b>صلاحيات السكرتيرة:</b> متابعة تسجيلات الطلاب الجديدة، مراجعة المجموعات ومواعيدها وأعدادها وسعتها والأماكن الفاضية، ملفات الطلاب للمتابعة، تأكيد الدفع وتفعيل الاشتراك، وتنزيل إكسل التسجيلات.<br><b>ممنوع عليها:</b> إنشاء أو تعديل الامتحانات أو رؤية إجاباتها، تعديل الدرجات، إعادة إصدار أو إيقاف أكواد الطلاب، ورؤية أكواد المستر أو الإدارة.</div>
+<div class="role-permissions"><b>صلاحيات السكرتيرة:</b> متابعة تسجيلات الطلاب الجديدة، مراجعة المجموعات ومواعيدها وأعدادها وسعتها والأماكن الفاضية، ملفات الطلاب الإدارية للمتابعة، تسجيل حضور اليوم وقائمة «محتاج مكالمة اليوم»، وتسجيل الدفع بوسيلة ورقم مرجعي/إيصال بانتظار اعتماد المدرس.<br><b>ممنوع عليها:</b> إنشاء أو تعديل الامتحانات أو رؤية إجاباتها، رؤية أو تعديل الدرجات، إعادة إصدار أو إيقاف أكواد الطلاب، تصدير الإكسل، ورؤية أكواد المستر أو الإدارة.</div>
 <label for="secretaryCode">كود السكرتيرة الخاص</label>
 <input id="secretaryCode" type="password" required maxlength="32" autocomplete="current-password" placeholder="اكتبي الكود الخاص" style="direction:ltr;text-align:left">
 <p class="authmsg" id="secretaryLoginMsg" role="status"></p>
@@ -805,12 +810,12 @@ button,a,input,select,textarea,summary{min-height:44px}
 <h1>متابعة التسجيلات والمجموعات</h1>
 <p class="lead">تسجيلات الطلاب الجديدة والمجموعات ومواعيدها، وتراجعيها مع المستر.</p>
 </div>
-<div class="role-permissions"><b>صلاحياتك:</b> متابعة التسجيلات والمجموعات وملفات الطلاب للمتابعة وتأكيد الدفع وتفعيل الاشتراك وتنزيل إكسل التسجيلات. <b>مش متاح ليكي:</b> الامتحانات وإجاباتها والدرجات وأكواد الطلاب وأكواد المستر والإدارة.</div>
+<div class="role-permissions"><b>صلاحياتك:</b> متابعة التسجيلات والمجموعات وملفات الطلاب الإدارية والحضور وقائمة مكالمات اليوم، وتسجيل الدفع بوسيلة ورقم مرجعي بانتظار اعتماد المدرس. <b>مش متاح ليكي:</b> الامتحانات وإجاباتها والدرجات وأكواد الطلاب وتصدير الإكسل وأكواد المستر والإدارة.</div>
 <div class="stats" id="secStats"></div>
 <section id="secRegsSec">
 <div class="sec-head"><h2>تسجيلات الطلاب</h2><p>أي استمارة تتملي تظهر هنا فورًا للمتابعة، من غير أكواد الطلاب.</p></div>
 <div class="flex" style="margin-top:14px"><span id="secRegCounts"></span>
-<button class="btn small ghost" onclick="withLoading(this,downloadSecretaryExcel)">نزّلي إكسل التسجيلات التجريبي</button></div>
+<span class="tag warn">تصدير الإكسل من لوحة المدرس فقط</span></div>
 <div class="tablebox"><table>
 <thead><tr><th>الطالب</th><th>المرحلة</th><th>المجموعة</th><th>الموبايل</th><th>ولي الأمر</th><th>وقت موافقة ولي الأمر</th><th>الحالة</th></tr></thead>
 <tbody id="secRegTable"></tbody>
@@ -820,8 +825,12 @@ button,a,input,select,textarea,summary{min-height:44px}
 <div class="sec-head"><h2>مراجعة المجموعات مع المستر</h2><p>كل مرحلة ومجموعاتها ومواعيدها وعدد طلابها وسعتها والأماكن الفاضية.</p></div>
 <div class="grid" id="secGroups"></div>
 </section>
+<section id="secCallsSec">
+<div class="sec-head"><h2>محتاج مكالمة اليوم</h2><p>قائمة إدارية: غائب النهاردة، أو اشتراكه مش نشط، أو دفعه مستني اعتماد المدرس. كلّمي واتساب أو سجّلي حضور اليوم من هنا.</p></div>
+<div class="grid" id="secCalls"></div>
+</section>
 <section id="secStudentsSec">
-<div class="sec-head"><h2>ملفات الطلاب للمتابعة</h2><p>الاسم والموبايل والمرحلة والمجموعة وحالة الاشتراك والحضور، وتأكيد الدفع وتفعيل الاشتراك.</p></div>
+<div class="sec-head"><h2>ملفات الطلاب للمتابعة</h2><p>بيانات إدارية بس: الاسم والموبايل والمرحلة والمجموعة وحالة الاشتراك والحضور، وتسجيل الدفع بمرجع بانتظار اعتماد المدرس — من غير درجات أو أكواد.</p></div>
 <div class="grid" id="secStudents"></div>
 </section>
 </div></main>
@@ -894,12 +903,12 @@ let notifs=[
 let results=[{t:'امتحان الدرس الأول',v:'٨٥٪'},{t:'امتحان الدرس التاني',v:'٧٨٪'},{t:'اختبار قصير',v:'٨٢٪'}];
 let orals=[{t:'شفوي التفاعلات',v:'٩ من ١٠',n:'إجابات واثقة'}];
 let students=[
- {id:1,name:'يوسف أحمد',stage:'علوم ٣ع',groups:['الثلاثاء'],att:'٩/١٠',grades:[85,78,82],oral:'٩/١٠',pay:'اشتراك نشط — مسدد',level:'جيد جدًا',note:'محتاج تدريب معادلات',phone:'01000000001'},
- {id:2,name:'مريم سامح',stage:'كيمياء ٣ث علمي',groups:['السبت','الخميس'],att:'٨/١٠',grades:[90,88],oral:'٨/١٠',pay:'اشتراك نشط — مسدد',level:'ممتاز',note:'في مجموعتين في نفس الوقت',phone:'01000000002'},
- {id:3,name:'كريم وليد',stage:'علوم ٣ع',groups:['الجمعة'],att:'٦/١٠',grades:[64,58,51],oral:'٥/١٠',pay:'لسه ما سدّدش',level:'محتاج متابعة',note:'درجاته نازلة ولسه ما سدّدش',phone:'01000000003'},
- {id:4,name:'نور الهدى',stage:'علوم متكاملة ١ث',groups:['الأحد'],att:'١٠/١٠',grades:[92,95],oral:'١٠/١٠',pay:'دفع ومستني التفعيل',level:'ممتاز',note:'سدّدت ولسه اشتراكها ما اتفعّلش',phone:'01000000004'},
- {id:5,name:'عمر خالد',stage:'علوم متكاملة ١ث',groups:['الأحد'],att:'٤/١٠',grades:[70,66],oral:'٦/١٠',pay:'اشتراك نشط — مسدد',level:'متوسط',note:'غايب حصتين ورا بعض',phone:'01000000005'},
- {id:6,name:'حبيبة مصطفى',stage:'علوم ٣ع',groups:['الثلاثاء'],att:'٩/١٠',grades:[88,91],oral:'٩/١٠',pay:'اشتراك نشط — مسدد',level:'ممتاز',note:'منتظمة',phone:'01000000006'}
+ {id:1,name:'يوسف أحمد',attToday:'حاضر',stage:'علوم ٣ع',groups:['الثلاثاء'],att:'٩/١٠',grades:[85,78,82],oral:'٩/١٠',pay:'اشتراك نشط — مسدد',level:'جيد جدًا',note:'محتاج تدريب معادلات',phone:'01000000001'},
+ {id:2,name:'مريم سامح',attToday:'حاضر',stage:'كيمياء ٣ث علمي',groups:['السبت','الخميس'],att:'٨/١٠',grades:[90,88],oral:'٨/١٠',pay:'اشتراك نشط — مسدد',level:'ممتاز',note:'في مجموعتين في نفس الوقت',phone:'01000000002'},
+ {id:3,name:'كريم وليد',attToday:'حاضر',stage:'علوم ٣ع',groups:['الجمعة'],att:'٦/١٠',grades:[64,58,51],oral:'٥/١٠',pay:'لسه ما سدّدش',level:'محتاج متابعة',note:'درجاته نازلة ولسه ما سدّدش',phone:'01000000003'},
+ {id:4,name:'نور الهدى',attToday:'حاضر',stage:'علوم متكاملة ١ث',groups:['الأحد'],att:'١٠/١٠',grades:[92,95],oral:'١٠/١٠',pay:'دفع ومستني التفعيل',level:'ممتاز',note:'سدّدت ولسه اشتراكها ما اتفعّلش',phone:'01000000004'},
+ {id:5,name:'عمر خالد',attToday:'غايب',stage:'علوم متكاملة ١ث',groups:['الأحد'],att:'٤/١٠',grades:[70,66],oral:'٦/١٠',pay:'اشتراك نشط — مسدد',level:'متوسط',note:'غايب حصتين ورا بعض',phone:'01000000005'},
+ {id:6,name:'حبيبة مصطفى',attToday:'حاضر',stage:'علوم ٣ع',groups:['الثلاثاء'],att:'٩/١٠',grades:[88,91],oral:'٩/١٠',pay:'اشتراك نشط — مسدد',level:'ممتاز',note:'منتظمة',phone:'01000000006'}
 ];
 let regs=[
  {name:'سارة محمود',stage:'علوم — ثالثة إعدادي',group:'الثلاثاء ٥ مساءً',phone:'01011111111',status:'سجّلت'},
@@ -993,7 +1002,7 @@ $('#teacherLoginForm').onsubmit=e=>{
 };
 function teacherLogout(){
   if(teacherRole)logActivity(teacherRole,'خرج من لوحة المدرس واتمسحت بيانات الجلسة');teacherAuthed=false;teacherRole=null;$('#teacherContent').hidden=true;$('#teacherLock').hidden=false;
-  ['stats','todayStrip','attention','students','studentDetail','regTable','regCounts','examResultsTable','examResultCounts','activityLog','bxList','bxPreview'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});$('#teacherCode').value='';
+  ['stats','todayStrip','attention','pendingPays','students','studentDetail','regTable','regCounts','examResultsTable','examResultCounts','activityLog','bxList','bxPreview'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});$('#teacherCode').value='';
   $('#teacherPublishBtn').hidden=true;$('#teacherLogout').hidden=true;
   $('#teacherRoleText').textContent='مقفولة — دخول المستر أو إدارة عبدالله بس';
   document.querySelectorAll('#publish input,#publish select').forEach(el=>{if(el.tagName==='INPUT')el.value='';});hideToast();
@@ -1040,7 +1049,7 @@ function personalizeStudent(){
   $('#studentMark').textContent=first.charAt(0);
   $('#studentNameHead').textContent='أهلًا '+first;
   $('#studentMetaHead').textContent=st.stage+' · '+st.groups.join(' + ');
-  $('#studentSubTag').textContent=st.pay.includes('نشط')?'اشتراكك نشط':st.pay.includes('مستني التفعيل')?'دفعك وصل واشتراكك مستني التفعيل':st.pay;
+  $('#studentSubTag').textContent=st.pay.includes('نشط')?'اشتراكك نشط':st.pay.includes('بانتظار اعتماد')?'دفعك اتسجل واشتراكك مستني اعتماد المستر':st.pay.includes('مستني التفعيل')?'دفعك وصل واشتراكك مستني التفعيل':st.pay;
   $('#studentHeroTitle').textContent='يومك يا '+first;
   $('#nextClassText').textContent=(st.groupFull||st.groups.join(' + '))+' — '+(st.stageFull||st.stage);
   const avg=st.grades.length?Math.round(st.grades.reduce((a,b)=>a+b,0)/st.grades.length):null;
@@ -1065,13 +1074,13 @@ async function enableBrowserNotifications(){
 // ===== لوحة السكرتيرة (صلاحيات محدودة) =====
 function renderSecretary(){
   if(!secretaryAuthed)return;
-  const pending=students.filter(x=>x.pay.includes('مستني التفعيل')).length;
+  const pending=students.filter(x=>x.pay.includes('مستني التفعيل')||x.pay.includes('بانتظار اعتماد')).length;
   const groupTotal=stages.reduce((a,st)=>a+st.details.length,0);
   $('#secStats').innerHTML=[
    [regs.length,'تسجيلات للمتابعة','secRegsSec','sky'],
    [groupTotal,'مجموعة للمراجعة','secGroupsSec',''],
    [students.length,'طالب للمتابعة','secStudentsSec',''],
-   [pending,'طالب دفع ومستني التفعيل','secStudentsSec','warn']
+   [pending,'طالب دفع مستني اعتماد/تفعيل','secStudentsSec','warn']
   ].map(([n,lbl,target,cls])=>`<button class="stat ${cls}" onclick="document.getElementById('${target}').scrollIntoView({behavior:'smooth'})"><b>${ar(n)}</b><span>${lbl}</span></button>`).join('');
   $('#secRegTable').innerHTML=regs.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.stage)}</td><td>${esc(r.group)}</td><td>${esc(ar(r.phone))}</td><td>${esc(r.parentName||'—')}<br>${esc(ar(r.parent||''))}</td><td>${esc(r.consentAt||'—')}</td><td>${esc(r.status)}</td></tr>`).join('');
   const byStage={};regs.forEach(r=>{byStage[r.stage]=(byStage[r.stage]||0)+1});
@@ -1090,14 +1099,62 @@ function renderSecretary(){
         <div class="capbar" aria-hidden="true"><i style="width:${Math.min(100,Math.round(counts[i]/d.cap*100))}%"></i></div></div>`).join('')}
     </article>`;
   }).join('');
+  const waLink=x=>'https://wa.me/20'+normPhone(x.phone).slice(1);
+  const attBtn=x=>`<button class="btn small ghost" type="button" onclick="toggleAttendance(${x.id})">${x.attToday==='حاضر'?'سجّلي غياب اليوم':'سجّلي حضور اليوم'}</button>`;
+  const needsCall=students.filter(x=>x.attToday==='غايب'||!x.pay.includes('نشط'));
+  $('#secCalls').innerHTML=needsCall.length?needsCall.map(x=>{
+    const reasons=[];
+    if(x.attToday==='غايب')reasons.push('غايب النهاردة');
+    if(x.pay.includes('بانتظار اعتماد'))reasons.push('دفعه مسجل ومستني اعتماد المدرس');
+    else if(x.pay.includes('مستني التفعيل'))reasons.push('دفع ومستني التفعيل');
+    else if(!x.pay.includes('نشط'))reasons.push('اشتراكه مش نشط');
+    return `<div class="card attn"><span class="tag warn">${esc(reasons.join(' + '))}</span>
+     <h3>${esc(x.name)}</h3>
+     <p class="muted" style="margin:4px 0 0">${esc(x.stageFull||x.stage)} · مجموعة ${esc(x.groupFull||x.groups.join(' + '))} · حضور اليوم: ${esc(x.attToday||'لسه ما اتسجلش')}</p>
+     <div class="acts">
+     <a class="btn small wa" href="${waLink(x)}" target="_blank" rel="noopener noreferrer">كلّميه واتساب</a>
+     ${attBtn(x)}
+     </div></div>`;}).join('')
+   :'<div class="empty-state"><b>مفيش حد محتاج مكالمة النهاردة</b>كل الطلاب حاضرين واشتراكاتهم نشطة.</div>';
   $('#secStudents').innerHTML=students.map(x=>{
-    const cls=x.pay.includes('نشط')?'good':x.pay.includes('مستني')?'sky':'warn';
+    const cls=x.pay.includes('نشط')?'good':(x.pay.includes('مستني')||x.pay.includes('بانتظار'))?'sky':'warn';
+    const canPay=!x.pay.includes('نشط')&&!x.pay.includes('بانتظار اعتماد');
     return `<div class="card"><span class="tag">${esc(x.stageFull||x.stage)}</span><span class="tag ${cls}">${esc(x.pay)}</span>
      <h3>${esc(x.name)}</h3>
-     <p class="muted">الموبايل: ${esc(ar(x.phone))}<br>المجموعة: ${esc(x.groupFull||x.groups.join(' + '))}<br>الحضور: ${esc(x.att)}</p>
-     ${x.pay.includes('مستني التفعيل')?`<button class="btn small primary" onclick="confirmPay(${x.id})">أكّدي الدفع وفعّلي الاشتراك</button>`:''}
+     <p class="muted">الموبايل: ${esc(ar(x.phone))}<br>المجموعة: ${esc(x.groupFull||x.groups.join(' + '))}<br>الحضور: ${esc(x.att)} · حضور اليوم: ${esc(x.attToday||'لسه ما اتسجلش')}</p>
+     ${x.pendingPayment?`<p class="note">الدفع مسجل: ${esc(x.pendingPayment.method)} — مرجع ${esc(ar(x.pendingPayment.ref))}، بانتظار اعتماد المدرس.</p>`:''}
+     <div class="acts">${attBtn(x)}</div>
+     ${canPay?`<div style="margin-top:12px">
+       <label for="payMethod-${x.id}">وسيلة الدفع</label>
+       <select id="payMethod-${x.id}"><option>كاش</option><option>فودافون كاش</option><option>إنستاباي</option></select>
+       <label for="payRef-${x.id}" style="margin-top:8px">رقم المرجع / الإيصال (إجباري — الكاش برقم الإيصال الورقي)</label>
+       <input id="payRef-${x.id}" maxlength="40" placeholder="مثال: 123456" style="direction:ltr;text-align:left">
+       <button class="btn small primary" type="button" style="margin-top:10px" onclick="recordSecretaryPayment(${x.id})">سجّلي الدفع بانتظار اعتماد المدرس</button>
+     </div>`:''}
     </div>`;
   }).join('');
+}
+function recordSecretaryPayment(id){
+  if(!secretaryAuthed){toast('تسجيل الدفع مقفول — ادخلي بكود السكرتيرة الأول');return;}
+  const x=students.find(v=>v.id===id);if(!x)return;
+  const methodEl=document.getElementById('payMethod-'+id),refEl=document.getElementById('payRef-'+id);
+  const method=methodEl?methodEl.value:'كاش';
+  const ref=cleanText(refEl?refEl.value:'',40);
+  if(!ref){toast('لازم رقم مرجع/إيصال قبل تسجيل الدفع — من غيره الدفع ما يتسجلش');if(refEl)refEl.focus();return;}
+  x.pendingPayment={method,ref,by:'السكرتيرة'};
+  x.pay='دفع مسجل بانتظار اعتماد المدرس';
+  x.note='الدفع اتسجل عند السكرتيرة ومستني اعتماد المستر';
+  logActivity('السكرتيرة','سجّلت دفع الطالب '+x.name+' ('+method+' — مرجع '+ref+') بانتظار اعتماد المدرس');
+  renderSecretary();renderStats();renderStudents();
+  toast('اتسجل دفع '+x.name+' بمرجع '+ar(ref)+' — الاشتراك يتفعّل بعد اعتماد المدرس');
+}
+function toggleAttendance(id){
+  if(!secretaryAuthed){toast('تسجيل الحضور مقفول — ادخلي بكود السكرتيرة الأول');return;}
+  const x=students.find(v=>v.id===id);if(!x)return;
+  x.attToday=x.attToday==='حاضر'?'غايب':'حاضر';
+  logActivity('السكرتيرة','سجّلت حضور اليوم للطالب '+x.name+': '+x.attToday);
+  renderSecretary();
+  toast('اتسجل '+x.name+' '+x.attToday+' النهاردة');
 }
 $('#secretaryLoginForm').onsubmit=e=>{
   e.preventDefault();
@@ -1119,29 +1176,9 @@ $('#secretaryLoginForm').onsubmit=e=>{
 function secretaryLogout(){
   if(secretaryAuthed)logActivity('السكرتيرة','خرجت من لوحة السكرتيرة واتمسحت بيانات الجلسة');
   secretaryAuthed=false;$('#secretaryContent').hidden=true;$('#secretaryLock').hidden=false;$('#secretaryLogout').hidden=true;
-  ['secStats','secRegTable','secRegCounts','secGroups','secStudents'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});
+  ['secStats','secRegTable','secRegCounts','secGroups','secCalls','secStudents'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});
   $('#secretaryCode').value='';$('#secretaryRoleText').textContent='مقفولة — بكودها الخاص بس';
   toast('اتقفلت لوحة السكرتيرة واتمسحت بيانات الجلسة من الشاشة');
-}
-function downloadSecretaryExcel(){
-  if(!secretaryAuthed){toast('إكسل التسجيلات مقفول — ادخلي بكود السكرتيرة الأول');goRole('secretary');return;}
-  const regRows=[['تصدير تجريبي — بيانات وهمية، لا تستخدمه لبيانات حقيقية'],['اسم الطالب','المرحلة','المجموعة','موبايل الطالب','اسم ولي الأمر','موبايل ولي الأمر','وقت موافقة ولي الأمر','الحالة','وقت التسجيل'],
-    ...regs.map(r=>[r.name,r.stage,r.group,r.phone,r.parentName||'',r.parent||'',r.consentAt||'',r.status,r.when||''])];
-  const workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
-   '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
-   '<sheets><sheet name="التسجيلات" sheetId="1" r:id="rId1"/></sheets></workbook>';
-  const blob=zipStore([
-   {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'},
-   {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
-   {name:'xl/workbook.xml',data:workbook},
-   {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'},
-   {name:'xl/worksheets/sheet1.xml',data:sheetXml(regRows,[24,30,24,18,24,20,24,34,24])}
-  ]);
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='تصدير-تجريبي-السكرتيرة-التسجيلات.xlsx';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  logActivity('السكرتيرة','نزّلت إكسل التسجيلات التجريبي');
-  toast('نزل إكسل التسجيلات التجريبي ببيانات وهمية ومن غير أكواد الطلاب');
 }
 
 const SESSION_IDLE_MS=5*60*1000;let lastActivity=Date.now();
@@ -1393,12 +1430,12 @@ function gradeExam(){
 // ===== المدرس =====
 function renderStats(){if(!teacherAuthed)return;
   const unpaid=students.filter(s=>s.pay.includes('ما سدّدش')).length;
-  const pending=students.filter(s=>s.pay.includes('مستني التفعيل')).length;
+  const pending=students.filter(s=>s.pay.includes('مستني التفعيل')||s.pay.includes('بانتظار اعتماد')).length;
   $('#stats').innerHTML=[
    [students.length,'طالب نشط','studentsSec',''],
    [regs.length,'تسجيلات جديدة','regsSec','sky'],
    [unpaid,'طالب لسه ما سدّدش','studentsSec','warn'],
-   [pending,'طالب دفع ومستني التفعيل','studentsSec','']
+   [pending,'طالب دفع مستني اعتماد/تفعيل','pendingPaySec','']
   ].map(([n,lbl,target,cls])=>
    `<button class="stat ${cls}" onclick="document.getElementById('${target}').scrollIntoView({behavior:'smooth'})"><b>${ar(n)}</b><span>${lbl}</span></button>`).join('');
   $('#todayStrip').innerHTML='<b>حصص النهاردة: ٣ حصص</b>'+
@@ -1407,7 +1444,8 @@ function renderStats(){if(!teacherAuthed)return;
   const attn=[];
   students.forEach(s=>{
     if(s.pay.includes('ما سدّدش'))attn.push([s,'لسه ما سدّدش الاشتراك','warn']);
-    if(s.pay.includes('مستني التفعيل'))attn.push([s,'دفع ومستني تفعيل الاشتراك','sky']);
+    if(s.pay.includes('بانتظار اعتماد'))attn.push([s,'دفع مسجل عند السكرتيرة ومستني اعتمادك','sky']);
+    else if(s.pay.includes('مستني التفعيل'))attn.push([s,'دفع ومستني تفعيل الاشتراك','sky']);
     if(s.note.includes('غايب'))attn.push([s,'غايب حصتين ورا بعض','warn']);
     if(s.grades.length>1&&s.grades[s.grades.length-1]<s.grades[0]-10)attn.push([s,'درجاته نازلة: '+s.grades.map(g=>ar(g)+'٪').join(' ← '),'warn']);
   });
@@ -1416,15 +1454,43 @@ function renderStats(){if(!teacherAuthed)return;
     <p class="muted" style="margin:4px 0 0">${esc(s.stage)} · مجموعة ${esc(s.groups.join(' + '))}</p>
     <div class="acts">
     <button class="btn small wa" onclick="toast('عند الربط هيفتح واتساب ولي أمر الطالب برسالة جاهزة')">كلّم ولي الأمر واتساب</button>
-    ${s.pay.includes('مستني التفعيل')?`<button class="btn small primary" onclick="confirmPay(${s.id})">فعّل الاشتراك</button>`:''}
+    ${s.pendingPayment?`<button class="btn small primary" onclick="approvePayment(${s.id})">اعتمد الدفع وفعّل الاشتراك</button>`:s.pay.includes('مستني التفعيل')?`<select class="direct-pay-reason" aria-label="سبب التفعيل المباشر" style="width:auto;min-height:44px"><option value="">اختار سبب التفعيل</option><option>دفع مؤكد</option><option>استثناء بموافقة المستر</option></select><button class="btn small primary" onclick="confirmPay(${s.id},this)">فعّل الاشتراك</button>`:''}
     <button class="btn small ghost" onclick="openStudent(${s.id})">افتح ملفه</button>
     </div></div>`).join(''):'<div class="empty-state"><b>مفيش حد محتاج متابعة دلوقتي</b>كل الطلاب تمام — أول ما يظهر طالب محتاج تكلمه هيبان هنا.</div>';
+  renderPendingPayments();
 }
-function confirmPay(id){if(!teacherAuthed&&!secretaryAuthed)return;
-  const s=students.find(x=>x.id===id);
-  s.pay='اشتراك نشط — مسدد';s.note='اشتراكها اتفعّل بعد تأكيد الدفع';
-  renderStats();renderStudents();if(teacherAuthed)openStudent(id);renderSecretary();
-  logActivity(teacherAuthed?(teacherRole||'المستر'):'السكرتيرة','فعّل اشتراك الطالب '+s.name);toast('اتأكد الدفع واتفعّل اشتراك '+s.name);
+function renderPendingPayments(){
+  const el=document.getElementById('pendingPays');if(!el||!teacherAuthed)return;
+  const list=students.filter(x=>x.pendingPayment);
+  el.innerHTML=list.length?list.map(x=>`<div class="card attn"><span class="tag sky">بانتظار اعتمادك</span>
+    <h3>${esc(x.name)}</h3>
+    <p class="muted" style="margin:4px 0 0">${esc(x.stage)} · مجموعة ${esc(x.groups.join(' + '))}<br>وسيلة الدفع: ${esc(x.pendingPayment.method)} · رقم المرجع/الإيصال: ${esc(ar(x.pendingPayment.ref))} · سجلته: ${esc(x.pendingPayment.by)}</p>
+    <div class="acts"><button class="btn small primary" type="button" onclick="approvePayment(${x.id})">اعتمد الدفع وفعّل الاشتراك</button>
+    <button class="btn small ghost" type="button" onclick="openStudent(${x.id})">افتح ملفه</button></div></div>`).join('')
+   :'<div class="empty-state"><b>مفيش مدفوعات مستنية اعتماد</b>أول ما السكرتيرة تسجّل دفع بمرجع هيظهر هنا لاعتمادك قبل تفعيل الاشتراك.</div>';
+}
+function approvePayment(id){
+  if(!teacherAuthed){toast('اعتماد الدفع من لوحة المدرس بس');return;}
+  const s=students.find(x=>x.id===id);if(!s||!s.pendingPayment)return;
+  const pp=s.pendingPayment;
+  s.pay='اشتراك نشط — مسدد';s.note='الاشتراك اتفعّل بعد اعتماد المستر للدفع المسجل عند السكرتيرة';delete s.pendingPayment;
+  logActivity(teacherRole||'المستر','اعتمد دفع الطالب '+s.name+' ('+pp.method+' — مرجع '+pp.ref+') وفعّل اشتراكه');
+  renderStats();renderStudents();renderSecretary();
+  toast('اتعتمد دفع '+s.name+' واتفعّل اشتراكه');
+}
+function confirmPay(id,btn){
+  if(!teacherAuthed){toast('التفعيل المباشر من لوحة المدرس بس — السكرتيرة تسجّل الدفع بمرجع بانتظار الاعتماد');return;}
+  const s=students.find(x=>x.id===id);if(!s)return;
+  const card=btn?btn.closest('.card'):null;
+  const sel=card?card.querySelector('.direct-pay-reason'):null;
+  const reason=sel?sel.value:'';
+  if(!reason){toast('اختار سبب التفعيل الأول: دفع مؤكد أو استثناء بموافقة المستر');if(sel)sel.focus();return;}
+  s.pay='اشتراك نشط — مسدد';s.note='الاشتراك اتفعّل مباشرة من المستر — السبب: '+reason;delete s.pendingPayment;
+  logActivity(teacherRole||'المستر','فعّل اشتراك الطالب '+s.name+' مباشرة — السبب: '+reason);
+  renderStats();renderStudents();renderSecretary();
+  const det=document.getElementById('studentDetail');
+  if(det&&det.innerHTML.includes('ملف الطالب: '+s.name))openStudent(id);
+  toast('اتفعّل اشتراك '+s.name+' — السبب المسجل: '+reason);
 }
 function renderStudents(){if(!teacherAuthed)return;
   $('#students').innerHTML=students.map(s=>{
@@ -1445,13 +1511,14 @@ function openStudent(id){if(!teacherAuthed)return;
     <p><b>الشفوي:</b> ${esc(s.oral)}<br><b>الدفع:</b> ${esc(s.pay)}</p>
     <p><b>ملاحظات:</b> ${esc(s.note)}</p>
    </div>
-    ${s.pay.includes('مستني التفعيل')?`<button class="btn small primary" onclick="confirmPay(${s.id})">أكّد الدفع وفعّل الاشتراك</button>`:''}
+    ${s.pendingPayment?`<p class="note">دفع مسجل عند السكرتيرة: ${esc(s.pendingPayment.method)} — مرجع ${esc(ar(s.pendingPayment.ref))}، بانتظار اعتمادك.</p><button class="btn small primary" type="button" onclick="approvePayment(${s.id});openStudent(${s.id})">اعتمد الدفع وفعّل الاشتراك</button>`:!s.pay.includes('نشط')?`<div class="acts"><select class="direct-pay-reason" aria-label="سبب التفعيل المباشر" style="width:auto;min-height:44px"><option value="">اختار سبب التفعيل</option><option>دفع مؤكد</option><option>استثناء بموافقة المستر</option></select><button class="btn small primary" type="button" onclick="confirmPay(${s.id},this)">فعّل الاشتراك مباشرة</button></div>`:''}
     <div style="margin-top:16px"><h3>كود الطالب الخاص</h3>
     <p>الحالة: <span class="code-state">${s.codeActive===false?'موقوف — الطالب ما يقدرش يدخل بيه':'شغال'}</span><br><code>${esc(s.code)}</code></p>
     <div class="code-actions" style="justify-content:flex-start">
+    <select id="reissueReason" aria-label="سبب إعادة إصدار الكود" style="width:auto;min-height:44px"><option value="">اختار سبب إعادة الإصدار</option><option>نسي الكود</option><option>شارك الكود مع غيره</option><option>جهاز جديد</option></select>
     <button class="btn small sky" type="button" onclick="reissueCode(${s.id})">أعد إصدار كود جديد</button>
     ${s.codeActive===false?`<button class="btn small primary" type="button" onclick="setCodeActive(${s.id},true)">شغّل الكود</button>`:`<button class="btn small ghost" type="button" onclick="setCodeActive(${s.id},false)">أوقف الكود</button>`}
-    </div><p class="note">إعادة الإصدار تلغي الكود القديم فورًا. عند التشغيل الفعلي الكود الجديد يوصل للطالب بـOTP على موبايله المسجل، وكل إجراء بيتسجل في سجل النشاط.</p></div>
+    </div><p class="note">إعادة الإصدار بسبب مسجل تلغي الكود القديم فورًا. عند التشغيل الفعلي الكود الجديد يوصل للطالب بـOTP على موبايله المسجل، وكل إجراء بيتسجل في سجل النشاط.</p></div>
    <form id="oralForm" style="margin-top:16px"><h3>سجّل تقييم شفوي جديد</h3>
     <div class="row">
      <div><label>عنوان الشفوي</label><input name="t" required maxlength="120" placeholder="مثال: شفوي المعادلات"></div>
@@ -1472,11 +1539,13 @@ function openStudent(id){if(!teacherAuthed)return;
 }
 function syncRegCode(s){const r=regs.find(x=>normPhone(x.phone)===normPhone(s.phone));if(r)r.code=s.code;}
 function reissueCode(id){if(!teacherAuthed)return;const s=students.find(x=>x.id===id);if(!s)return;
-  if(!confirm('إعادة إصدار كود جديد لـ'+s.name+'؟ الكود القديم هيتلغي فورًا.'))return;
+  const reasonEl=document.getElementById('reissueReason');const reason=reasonEl?reasonEl.value:'';
+  if(!reason){toast('اختار سبب إعادة إصدار الكود الأول');if(reasonEl)reasonEl.focus();return;}
+  if(!confirm('إعادة إصدار كود جديد لـ'+s.name+'؟ السبب: '+reason+'. الكود القديم هيتلغي فورًا.'))return;
   s.code=makeStudentCode();s.codeActive=true;syncRegCode(s);
   if(currentStudent&&currentStudent.id===s.id)studentLogout();
-  logActivity(teacherRole||'المستر','أعاد إصدار كود الطالب '+s.name+' وألغى الكود القديم');
-  renderRegs();openStudent(id);toast('اتصدر كود جديد لـ'+s.name+' والقديم اتلغى');}
+  logActivity(teacherRole||'المستر','أعاد إصدار كود الطالب '+s.name+' وألغى الكود القديم — السبب: '+reason);
+  renderRegs();openStudent(id);toast('اتصدر كود جديد لـ'+s.name+' والقديم اتلغى — السبب: '+reason);}
 function setCodeActive(id,on){if(!teacherAuthed)return;const s=students.find(x=>x.id===id);if(!s)return;
   s.codeActive=on;if(!on&&currentStudent&&currentStudent.id===s.id)studentLogout();
   logActivity(teacherRole||'المستر',(on?'شغّل':'أوقف')+' كود الطالب '+s.name);
