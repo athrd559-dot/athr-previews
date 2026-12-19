@@ -620,7 +620,7 @@ body:has(#view-public.on) .demobar{position:static}
  .pubnav .brand img{width:40px;height:40px}
  .pubnav .btn{padding:8px 14px;font-size:.92rem}
 }
-@media(max-width:400px){.pubnav .btn.ghost{display:none}.pubnav .btn.primary{margin-inline-start:auto}}
+@media(max-width:400px){.pubnav .btn.ghost:not(.nav-menu-btn):not(.nav-student){display:none}.pubnav .btn.primary{margin-inline-start:auto}}
 #view-public .social-link.tt svg path{fill:#fff}
 #view-public .stage-nums{display:grid;grid-template-columns:repeat(3,1fr)}
 #view-public .stage-nums .numbox{padding:8px 6px}
@@ -630,6 +630,72 @@ body:has(#view-public.on) .demobar{position:static}
  .demobar nav button{flex:1 1 auto;white-space:nowrap;padding:4px 7px;font-size:12.5px}
 }
 
+
+/* ===== تحسينات مراجعة المنصات: موبايل + تباين + إضافات ===== */
+:root{--bad:#ffd9d0;--amber-text:#ffd09a}
+.authmsg{color:#ffd9d0}
+.tag.lock{color:#ffd9d0}
+.q.wrong{border-color:rgba(255,217,208,.75)}
+#view-public .sec-kicker{color:#ffd09a;font-size:1rem}
+#view-public .eyebrow{color:#ffd09a}
+.stage-head p,.stage-nums .numbox span,.group-row span{color:#f3e3c2;font-size:14px}
+.seats-badge{font-size:14px}
+.demobar details.demo-more>summary{font-size:14px;color:#f3e3c2}
+.pubnav .brand small{font-size:14px;color:#ffd09a}
+.hero-photo .cap small{font-size:14px;color:#ffd09a}
+.note{font-size:14px}
+.nav-menu-btn{display:none}
+.mobile-nav{display:flex;flex-direction:column;gap:4px;padding:10px 16px 16px;background:rgba(38,54,84,.92);border-top:1px solid var(--line2)}
+.mobile-nav[hidden]{display:none}
+.mobile-nav a{color:#fff3df;text-decoration:none;font-weight:800;min-height:48px;display:flex;align-items:center;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.07)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.how-step{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid var(--line2);border-radius:22px;padding:22px;text-align:center}
+.how-step b{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(180deg,#ffd09a,#f28c33);color:#3a2005;font-family:"El Messiri",sans-serif;font-size:1.4rem}
+.how-step h3{color:#fff;font-size:1.2rem}
+.how-step p{color:var(--mut);line-height:1.9;margin:8px 0 0}
+.pay-status{margin-top:18px;border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;background:rgba(255,255,255,.07);color:var(--ink);font-size:1.02rem}
+.pay-status.ok{border-color:rgba(159,214,168,.7);background:rgba(159,214,168,.12)}
+.pay-status.wait{border-color:rgba(255,208,154,.7);background:rgba(242,165,74,.12)}
+.pay-status.bad{border-color:rgba(255,217,208,.8);background:rgba(240,138,122,.14);color:#ffe9e2}
+.exam-terms{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;border:1.5px solid rgba(255,208,154,.55);border-radius:18px;padding:14px 18px;background:rgba(242,165,74,.1);color:var(--ink)}
+.exam-terms span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;background:rgba(255,255,255,.06)}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px}
+.foot-links a{color:#ffd09a;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center;padding:8px 18px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.06)}
+.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;text-align:right}
+.policy{background:rgba(255,255,255,.07);border:1px solid var(--line2);border-radius:20px;padding:20px;scroll-margin-top:110px}
+.policy h3{color:#fff}
+.policy p{color:var(--mut);line-height:1.9;margin:8px 0 0}
+@media(max-width:760px){
+ .how-grid,.policy-grid{grid-template-columns:1fr}
+ .pubnav .btn.nav-menu-btn{display:inline-flex}
+ .pubnav .in{gap:8px;padding:8px 14px}
+ .pubnav .brand{font-size:1rem}
+ .pubnav .brand small{display:none}
+ .pubnav .btn{padding:8px 12px;font-size:14px;min-height:48px}
+ .demobar .in{padding:4px 10px;gap:6px;flex-wrap:wrap}
+ .preview-label{display:none}
+ .demobar nav{order:1;flex:1 1 100%}
+ .demobar nav button{min-height:40px;font-size:13px;padding:4px 4px;flex:1 1 0;min-width:0}
+ .reset-demo{order:2;min-height:40px;font-size:14px}
+ .demobar details.demo-more{order:3;flex:1}
+ .pubhero{margin-top:14px;padding:22px 18px;border-radius:26px}
+ .pubhero .grid2{gap:20px}
+ .hero-photo{order:-1;width:min(190px,58%)}
+ .hero-photo{align-self:start}.hero-photo img{aspect-ratio:1;height:auto}.hero-photo .cap{position:static;margin-top:10px}
+ .pubhero h1{font-size:2.1rem;margin-top:12px}
+ .pubhero .lead{font-size:1.02rem}
+ .pubhero .cta{flex-direction:column}
+ .pubhero .cta .btn{width:100%}
+ .trust-strip{margin-top:18px}
+ .float-wa{bottom:96px;inset-inline-end:14px;width:52px;height:52px}
+ .mobile-cta{inset-inline:14px;bottom:12px}
+ .mobile-cta .btn{width:calc(100% - 72px);margin-inline-end:auto}
+}
+@media(max-width:400px){
+ .pubnav .btn.ghost.nav-student{display:inline-flex}
+ .pubnav .btn.primary{display:none}
+ .pubnav .brand img{width:36px;height:36px}
+}
 </style>
 </head>
 <body>
@@ -657,9 +723,9 @@ body:has(#view-public.on) .demobar{position:static}
 <nav class="links" aria-label="أقسام الصفحة">
 <a href="#stages">المراحل</a><a href="#videosSec">الشروحات</a><a href="#filesSec">الملفات</a><a href="#aboutSec">عن المستر</a><a href="#faqSec">أسئلة شائعة</a>
 </nav>
-<button class="btn ghost small" onclick="goRole('student')">دخول الطالب</button>
+<button class="btn ghost small nav-student" onclick="goRole('student')">دخول الطالب</button><button class="btn ghost small nav-menu-btn" type="button" aria-label="قائمة أقسام الصفحة" aria-expanded="false" aria-controls="mobileNav" onclick="toggleMobileNav(this)">☰ القائمة</button>
 <button class="btn primary small" onclick="document.getElementById('reg').scrollIntoView({behavior:'smooth'})">سجّل دلوقتي</button>
-</div></header>
+</div><nav class="mobile-nav" id="mobileNav" aria-label="قائمة أقسام الصفحة" hidden><a href="#stages">المراحل والمجموعات</a><a href="#howSec">إزاي تشتغل المنصة</a><a href="#videosSec">الشروحات</a><a href="#filesSec">الملفات</a><a href="#aboutSec">عن المستر</a><a href="#faqSec">أسئلة شائعة</a><a href="#reg">التسجيل</a></nav></header>
 <div class="wrap" id="top">
 <div class="pubhero">
 <svg class="molecules" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -671,7 +737,7 @@ body:has(#view-public.on) .demobar{position:static}
 <div>
 <span class="eyebrow">القائد في الكيمياء والعلوم</span>
 <h1>الكيمياء مش حفظ…<br><span class="amber">الكيمياء فهم</span></h1>
-<p class="lead">شروحات وملفات ومواعيد مجموعات وتسجيل وكود خاص لكل طالب، كلها في مكان واحد. اختار مرحلتك ومجموعتك وسجّل، وخلي المنهج يبقى قصة تتفهم وتتحب.</p>
+<p class="lead">شروحات وملفات ومواعيد وتسجيل وكود خاص لكل طالب — كلها في مكان واحد. اختار مرحلتك وسجّل.</p>
 <div class="cta">
 <button class="btn primary" onclick="document.getElementById('stages').scrollIntoView({behavior:'smooth'})">احجز مجموعتك</button>
 <button class="btn ghost" onclick="document.getElementById('videosSec').scrollIntoView({behavior:'smooth'})">شاهد شرحًا</button>
@@ -684,6 +750,15 @@ body:has(#view-public.on) .demobar{position:static}
 </div>
 
 <div class="stats-strip reveal" id="publicStats" aria-label="أرقام المجموعات الحالية"></div>
+
+<section id="howSec" class="reveal">
+<div class="sec-head"><span class="sec-kicker">ببساطة</span><h2>إزاي تشتغل المنصة؟</h2><p>ثلاث خطوات بس من أول زيارة لحد امتحانك ونتيجتك.</p></div>
+<div class="how-grid">
+<div class="how-step"><b>١</b><h3>اختار مرحلة</h3><p>شوف مرحلتك ومجموعاتها ومواعيدها والأماكن المتاحة، واختار المجموعة المناسبة ليك.</p></div>
+<div class="how-step"><b>٢</b><h3>سجّل وخد كودك</h3><p>املا استمارة التسجيل بموافقة ولي الأمر، وهيتولد لك كودك الخاص فورًا — احفظه وما تشاركهوش.</p></div>
+<div class="how-step"><b>٣</b><h3>ادخل نسختك وامتحن</h3><p>ادخل بموبايلك وكودك، تابع حصصك وتنبيهاتك، وامتحن إلكترونيًا ونتيجتك تظهر لك فورًا.</p></div>
+</div>
+</section>
 
 <section id="stages" class="reveal">
 <div class="sec-head"><span class="sec-kicker">التجربة ٠١ · المجموعات</span><h2>اختار مرحلتك ومجموعتك</h2><p>كل مرحلة تحتها مجموعاتها ومواعيدها وعدد طلابها والأماكن المتاحة فيها. الأعداد فقط من غير أسماء حفاظًا على خصوصية الطلاب، وبتتحدث مع كل تسجيل جديد.</p></div>
@@ -760,7 +835,13 @@ body:has(#view-public.on) .demobar{position:static}
 <div class="fname">القائد — مستر عبدالله</div>
 <p>علوم ثالثة إعدادي · علوم متكاملة أولى ثانوي · كيمياء تالتة ثانوي علمي</p>
 <p>كل الحقوق محفوظة لمستر عبدالله</p>
+<nav class="foot-links" aria-label="روابط السياسات"><a href="#privacySec">الخصوصية</a><a href="#termsSec">الشروط</a><a href="#refundSec">الاسترداد وتغيير المجموعة</a></nav>
 <div class="share-row"><button class="btn ghost small" type="button" onclick="sharePage(this)">شارك الصفحة — انسخ اللينك</button></div>
+<div class="policy-grid">
+<div class="policy" id="privacySec"><h3>الخصوصية</h3><p>دي نسخة تجريبية ببيانات وهمية، ومفيش بيانات حقيقية بتتجمع أو بتتحفظ فيها. عند التشغيل الفعلي البيانات اللازمة للتسجيل والمتابعة بس هي اللي هتتجمع بموافقة ولي الأمر، وتشوفها إدارة المنصة والمستر فقط.</p></div>
+<div class="policy" id="termsSec"><h3>الشروط</h3><p>الكود الخاص لكل طالب شخصي وممنوع مشاركته، والتسجيل في الاستمارة لا يفعّل الاشتراك المدفوع لوحده. مواعيد المجموعات والأماكن المعروضة هنا تجريبية وتتأكد عند التشغيل الفعلي.</p></div>
+<div class="policy" id="refundSec"><h3>الاسترداد وتغيير المجموعة</h3><p>في النسخة التجريبية مفيش دفع حقيقي ولا استرداد. عند التشغيل الفعلي هيتعلن نظام الاسترداد وتغيير المجموعة قبل أي دفع، وأي تغيير مجموعة بيكون حسب الأماكن المتاحة وبموافقة الإدارة.</p></div>
+</div>
 </footer>
 </div>
 <a class="float-wa" href="https://wa.me/201024285205" target="_blank" rel="noopener noreferrer" aria-label="كلّم المستر واتساب" title="كلّم المستر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
@@ -768,7 +849,7 @@ body:has(#view-public.on) .demobar{position:static}
 </main>
 
 <!-- ===== نسخة الطالب ===== -->
-<main id="view-student" class="view" tabindex="-1" aria-label="شاشة student">
+<main id="view-student" class="view" tabindex="-1" aria-label="شاشة نسخة الطالب">
 <header class="appbar"><div class="in">
 <span class="mark" id="studentMark">؟</span>
 <div class="who"><b id="studentNameHead">نسخة الطالب الخاصة</b><span id="studentMetaHead">ادخل بموبايلك وكودك الخاص</span></div>
@@ -798,6 +879,7 @@ body:has(#view-public.on) .demobar{position:static}
 <p class="lead">حصتك الجاية وامتحانك ودرجاتك، في صفحتك الخاصة لوحدك.</p>
 </div>
 <div class="alertbanner" id="examAlert" hidden role="alert"></div>
+<div class="pay-status" id="studentPayStatus" role="status"></div>
 
 <div class="grid" style="margin-top:20px">
 <button class="tap" onclick="toast(document.getElementById('nextClassText').textContent)">
@@ -833,6 +915,7 @@ body:has(#view-public.on) .demobar{position:static}
 
 <section id="exam">
 <div class="sec-head"><h2 id="examSectionTitle">امتحان الوحدة الأولى</h2><p>إنت داخل بكودك الخاص. الامتحان متاح الآن، ومدته ٥ دقائق من دخولك نسختك في هذه التجربة؛ جاوب واضغط حفظ وتسليم قبل انتهاء العدّاد، وهتشوف نتيجتك فورًا وتوصل للمستر في اللوحة وتصدير الإكسيل التجريبي.</p></div>
+<div class="exam-terms" id="examTerms"><b>شروط الامتحان قبل ما تبدأ:</b><span>المدة ٥ دقائق من دخولك نسختك في التجربة</span><span>محاولة تسليم واحدة</span><span>النتيجة والتصحيح بيظهروا فورًا بعد التسليم</span><span>السؤال المقالي بيصححه المستر بنفسه</span></div>
 <div class="spread card" style="margin-top:16px">
 <div><b>الوقت اللي فاضل:</b> <span id="timer">٠٥:٠٠</span></div>
 <div style="flex:1;min-width:170px"><div class="progress"><i id="examProg"></i></div></div>
@@ -863,7 +946,7 @@ body:has(#view-public.on) .demobar{position:static}
 </div></main>
 
 <!-- ===== لوحة المدرس ===== -->
-<main id="view-teacher" class="view" tabindex="-1" aria-label="شاشة teacher">
+<main id="view-teacher" class="view" tabindex="-1" aria-label="شاشة لوحة المدرس">
 <header class="appbar"><div class="in">
 <img class="mark photo" data-photo loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="صورة مستر عبدالله">
 <div class="who"><b>لوحة المستر</b><span id="teacherRoleText">مقفولة — دخول المستر أو إدارة عبدالله بس</span></div>
@@ -994,7 +1077,7 @@ body:has(#view-public.on) .demobar{position:static}
 
 
 <!-- ===== لوحة السكرتيرة ===== -->
-<main id="view-secretary" class="view" tabindex="-1" aria-label="شاشة secretary">
+<main id="view-secretary" class="view" tabindex="-1" aria-label="شاشة لوحة السكرتيرة">
 <header class="appbar"><div class="in">
 <img class="mark photo" data-photo loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="صورة مستر عبدالله">
 <div class="who"><b>لوحة السكرتيرة</b><span id="secretaryRoleText">مقفولة — بكودها الخاص بس</span></div>
@@ -1219,7 +1302,20 @@ $('#teacherLoginForm').onsubmit=e=>{
   logActivity(teacherRole,'دخل لوحة المدرس');renderStats();renderStudents();renderRegs();renderExamResults();renderActivity();initBuilder();renderBuilderList();
   toast(code===TEACHER_CODE?'أهلًا يا مستر — اللوحة اتفتحت بكودك الخاص':'اتفتحت اللوحة بكود إدارة عبدالله');
 };
-function teacherLogout(){
+function clearSessionData(role){
+  try{Object.keys(sessionStorage).filter(k=>k.startsWith('mr-abdullah-')).forEach(k=>sessionStorage.removeItem(k));}catch(e){}
+  try{Object.keys(localStorage).filter(k=>k.startsWith('mr-abdullah-')).forEach(k=>localStorage.removeItem(k));}catch(e){}
+  document.querySelectorAll('input[type=password]').forEach(el=>el.value='');
+}
+function toggleMobileNav(btn){
+  const nav=document.getElementById('mobileNav');if(!nav)return;
+  const open=nav.hidden;nav.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+}
+document.addEventListener('click',e=>{
+  const nav=document.getElementById('mobileNav');
+  if(nav&&!nav.hidden&&e.target.closest('#mobileNav a')){nav.hidden=true;const b=document.querySelector('.nav-menu-btn');if(b)b.setAttribute('aria-expanded','false');}
+});
+function teacherLogout(){clearSessionData('teacher');
   if(teacherRole)logActivity(teacherRole,'خرج من لوحة المدرس واتمسحت بيانات الجلسة');teacherAuthed=false;teacherRole=null;$('#teacherContent').hidden=true;$('#teacherLock').hidden=false;
   ['stats','todayStrip','attention','pendingPays','students','studentDetail','regTable','regCounts','examResultsTable','examResultCounts','activityLog','bxList','bxPreview'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});$('#teacherCode').value='';
   $('#teacherPublishBtn').hidden=true;$('#teacherLogout').hidden=true;
@@ -1249,7 +1345,7 @@ $('#studentLoginForm').onsubmit=e=>{
   personalizeStudent();renderStudent();
   toast('أهلًا '+st.name.split(' ')[0]+' — دي نسختك الخاصة لوحدك');
 };
-function studentLogout(){
+function studentLogout(){clearSessionData('student');
   currentStudent=null;graded=false;secs=300;premium=false;renderLibrary();
   $('#examForm').reset();$('#essay').value='';$('#examResult').innerHTML='';$('#essayModel').style.display='none';
   document.querySelectorAll('.model').forEach(el=>el.style.display='none');
@@ -1276,6 +1372,10 @@ function personalizeStudent(){
   $('#levelText').textContent=avg===null?'نسبة المستوى هي متوسط درجات امتحاناتك المسجلة، وهتظهر بعد أول تسليم':'نسبة المستوى دي متوسط درجات امتحاناتك المسجلة فقط';
   $('#parentAttendance').textContent='حضور: '+ar(st.att);
   $('#parentPay').textContent='الدفع: '+st.pay;
+  const ps=$('#studentPayStatus');
+  if(ps){const active=st.pay.includes('نشط'),pend=st.pay.includes('بانتظار اعتماد')||st.pay.includes('مستني التفعيل'),rej=st.pay.includes('مرفوض');
+   ps.className='pay-status '+(active?'ok':rej?'bad':pend?'wait':'');
+   ps.innerHTML='<b>حالة اشتراكك:</b> '+(active?'مفعّل — اشتراكك نشط ومسدد.':rej?esc(st.pay)+' — '+esc(st.note):pend?'دفعك اتسجل وقيد مراجعة المستر — الاشتراك يتفعّل بعد الاعتماد.':esc(st.pay));}
   $('#parentNote').textContent='ملاحظة المستر: «'+st.note+'».';
   const last=st.results&&st.results[0];
   $('#parentLast').textContent=last?last.v:'لسه ما امتحنتش';
@@ -1360,6 +1460,10 @@ function recordSecretaryPayment(id){
   const method=methodEl?methodEl.value:'كاش';
   const ref=cleanText(refEl?refEl.value:'',40);
   if(!ref){toast('لازم رقم مرجع/إيصال قبل تسجيل الدفع — من غيره الدفع ما يتسجلش');if(refEl)refEl.focus();return;}
+  const normRef=ref.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'').toUpperCase();
+  const dup=students.find(v=>v.id!==id&&v.pendingPayment&&String(v.pendingPayment.ref).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'').toUpperCase()===normRef);
+  if(dup){toast('رقم المرجع ده مسجل قبل كده لطالب تاني ('+dup.name+') — راجعي الرقم، ممنوع تكرار نفس المرجع');if(refEl)refEl.focus();return;}
+  if((x.usedPayRefs||[]).includes(normRef)){toast('رقم المرجع ده اتسجل للطالب ده قبل كده — ممنوع تكرار نفس المرجع مرتين');if(refEl)refEl.focus();return;}
   x.pendingPayment={method,ref,by:'السكرتيرة'};
   x.pay='دفع مسجل بانتظار اعتماد المدرس';
   x.note='الدفع اتسجل عند السكرتيرة ومستني اعتماد المستر';
@@ -1392,7 +1496,7 @@ $('#secretaryLoginForm').onsubmit=e=>{
   logActivity('السكرتيرة','دخلت لوحة السكرتيرة');renderSecretary();
   toast('أهلًا بيكي — اتفتحت لوحة السكرتيرة بصلاحيات المتابعة');
 };
-function secretaryLogout(){
+function secretaryLogout(){clearSessionData('secretary');
   if(secretaryAuthed)logActivity('السكرتيرة','خرجت من لوحة السكرتيرة واتمسحت بيانات الجلسة');
   secretaryAuthed=false;$('#secretaryContent').hidden=true;$('#secretaryLock').hidden=false;$('#secretaryLogout').hidden=true;
   ['secStats','secRegTable','secRegCounts','secGroups','secCalls','secStudents'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='';});
@@ -1427,7 +1531,7 @@ $$('[data-role]').forEach(b=>b.onclick=()=>goRole(b.dataset.role));
 /* ===== أيقونات السوشيال الرسمية ===== */
 const SOCIAL_ICONS={
  wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>',
- tt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25f4ee" d="M16.8 3.2c.4 2.1 1.8 3.5 3.9 3.8v2.9c-1.5 0-2.9-.5-3.9-1.3v6.5c0 3.3-2.3 5.7-5.6 5.7a5.5 5.5 0 1 1 5.6-5.5c.3 0 .6 0 .9.1v3a2.6 2.6 0 1 0 1.8 2.4V3.2h-2.7z" transform="translate(-.7,.4)"/><path fill="#fe2c55" d="M16.8 3.2c.4 2.1 1.8 3.5 3.9 3.8v2.9c-1.5 0-2.9-.5-3.9-1.3v6.5c0 3.3-2.3 5.7-5.6 5.7a5.5 5.5 0 1 1 5.6-5.5c.3 0 .6 0 .9.1v3a2.6 2.6 0 1 0 1.8 2.4V3.2h-2.7z" transform="translate(.7,-.4)"/><path fill="#fff" d="M16.8 3.2c.4 2.1 1.8 3.5 3.9 3.8v2.9c-1.5 0-2.9-.5-3.9-1.3v6.5c0 3.3-2.3 5.7-5.6 5.7a5.5 5.5 0 1 1 5.6-5.5c.3 0 .6 0 .9.1v3a2.6 2.6 0 1 0 1.8 2.4V3.2h-2.7z"/></svg>',
+ tt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.5 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.8 5.8A5.7 5.7 0 1 1 16.6 15c.3 0 .7 0 1 .1v3.1a2.7 2.7 0 1 0 1.9 2.5V3h-2.9z"/></svg>',
  ig:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>',
  fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.6 21.9v-7.6h2.6l.4-3h-3V9.4c0-.9.3-1.5 1.6-1.5h1.5V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6v7.6a10 10 0 0 0 3.1 0z"/></svg>',
  yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10 8.2v7.6L16.5 12z"/></svg>'
@@ -1686,6 +1790,8 @@ function renderPendingPayments(){
     <h3>${esc(x.name)}</h3>
     <p class="muted" style="margin:4px 0 0">${esc(x.stage)} · مجموعة ${esc(x.groups.join(' + '))}<br>وسيلة الدفع: ${esc(x.pendingPayment.method)} · رقم المرجع/الإيصال: ${esc(ar(x.pendingPayment.ref))} · سجلته: ${esc(x.pendingPayment.by)}</p>
     <div class="acts"><button class="btn small primary" type="button" onclick="approvePayment(${x.id})">اعتمد الدفع وفعّل الاشتراك</button>
+    <select class="reject-pay-reason" aria-label="سبب رفض الدفع" style="width:auto;min-height:48px"><option value="">سبب الرفض…</option><option>المرجع مش مطابق</option><option>المبلغ ناقص</option><option>إيصال غير واضح</option></select>
+    <button class="btn small ghost" type="button" onclick="rejectPayment(${x.id},this)">ارفض الدفع</button>
     <button class="btn small ghost" type="button" onclick="openStudent(${x.id})">افتح ملفه</button></div></div>`).join('')
    :'<div class="empty-state"><b>مفيش مدفوعات مستنية اعتماد</b>أول ما السكرتيرة تسجّل دفع بمرجع هيظهر هنا لاعتمادك قبل تفعيل الاشتراك.</div>';
 }
@@ -1693,10 +1799,26 @@ function approvePayment(id){
   if(!teacherAuthed){toast('اعتماد الدفع من لوحة المدرس بس');return;}
   const s=students.find(x=>x.id===id);if(!s||!s.pendingPayment)return;
   const pp=s.pendingPayment;
-  s.pay='اشتراك نشط — مسدد';s.note='الاشتراك اتفعّل بعد اعتماد المستر للدفع المسجل عند السكرتيرة';delete s.pendingPayment;
+  s.pay='اشتراك نشط — مسدد';s.note='الاشتراك اتفعّل بعد اعتماد المستر للدفع المسجل عند السكرتيرة';s.usedPayRefs=[...(s.usedPayRefs||[]),String(pp.ref).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'').toUpperCase()];delete s.pendingPayment;
   logActivity(teacherRole||'المستر','اعتمد دفع الطالب '+s.name+' ('+pp.method+' — مرجع '+pp.ref+') وفعّل اشتراكه');
   renderStats();renderStudents();renderSecretary();
   toast('اتعتمد دفع '+s.name+' واتفعّل اشتراكه');
+}
+function rejectPayment(id,btn){
+  if(!teacherAuthed){toast('رفض الدفع من لوحة المدرس بس');return;}
+  const s=students.find(x=>x.id===id);if(!s||!s.pendingPayment)return;
+  const card=btn?btn.closest('.card'):null;
+  const sel=card?card.querySelector('.reject-pay-reason'):null;
+  const reason=sel?sel.value:'';
+  if(!reason){toast('اختار سبب رفض الدفع الأول عشان يظهر للطالب وفي سجل النشاط');if(sel)sel.focus();return;}
+  const pp=s.pendingPayment;
+  s.pay='الدفع مرفوض — راجع الإدارة';s.note='الدفع اترفض من المستر — السبب: '+reason+' (مرجع '+pp.ref+')';
+  s.usedPayRefs=[...(s.usedPayRefs||[]),String(pp.ref).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,'').toUpperCase()];
+  delete s.pendingPayment;
+  logActivity(teacherRole||'المستر','رفض دفع الطالب '+s.name+' ('+pp.method+' — مرجع '+pp.ref+') — السبب: '+reason);
+  renderStats();renderStudents();renderSecretary();
+  if(currentStudent&&currentStudent.id===s.id)personalizeStudent();
+  toast('اترفض دفع '+s.name+' — السبب المسجل: '+reason);
 }
 function confirmPay(id,btn){
   if(!teacherAuthed){toast('التفعيل المباشر من لوحة المدرس بس — السكرتيرة تسجّل الدفع بمرجع بانتظار الاعتماد');return;}
