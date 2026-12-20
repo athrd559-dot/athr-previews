@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E151F">
+<title>بلانر مذاكرة 90 يوم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="shababi">
+<div id="inapp" class="banner warn" hidden>
+  ⚠️ أنت فاتح البلانر من متصفح واتساب/فيسبوك/إنستجرام، وبياناتك هنا ممكن تضيع. افتح الرابط في متصفح الموبايل الأساسي (Chrome أو Safari)، وبعدين من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية» عشان يثبت كتطبيق ويحفظ شغلك.
+  <button class="small" onclick="document.getElementById('inapp').hidden=true">فهمت</button>
+</div>
+<div id="backupBanner" class="banner" hidden>
+  💾 عدى أسبوع من غير نسخة احتياطية. احفظ نسختك وابعتها لنفسك على واتساب عشان شغلك ما يضيعش لو المتصفح اتمسح.
+  <button class="small" id="backupNow">احفظ نسخة دلوقتي</button>
+  <button class="small ghost" onclick="document.getElementById('backupBanner').hidden=true">بعدين</button>
+</div>
+<div id="reminderBanner" class="banner" hidden></div>
+<header>
+  <div><h1>بلانر مذاكرة 90 يوم</h1><p id="subtitle">لطلاب الثانوية العامة</p></div>
+  <div id="saveState">تم الحفظ ✓</div>
+</header>
+<main>
+  <section id="tab-home" class="tab active">
+    <div class="card hero">
+      <div class="daynum" id="dayNum">اليوم 1 من 90</div>
+      <div class="muted" id="weekInfo"></div>
+      <div class="progress"><div id="overallBar"></div></div>
+      <div class="stats">
+        <div><b id="statToday">0%</b><span>إنجاز اليوم</span></div>
+        <div><b id="statReviews">0</b><span>مراجعات مستحقة</span></div>
+        <div><b id="statErrors">0</b><span>أخطاء مسجلة</span></div>
+        <div><b id="statExams">-</b><span>متوسط الامتحانات</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>مهام النهارده</h2><div id="todayTasks"></div>
+      <button class="primary" data-goto="day">افتح صفحة اليوم</button>
+      <button class="danger-outline" id="lateBtn">أنا متأخر عن خطتي</button>
+      <p class="muted small-text">الزر ده بيجمع المهام اللي ما خلصتش من الأيام اللي فاتت ويعيد توزيعها على الأيام الجاية، من غير ما يلغي المراجعات المهمة.</p>
+    </div>
+    <div class="card"><h2>مراجعات النهارده</h2><div id="todayReviews"></div></div>
+  </section>
+  <section id="tab-day" class="tab">
+    <div class="card">
+      <div class="daynav">
+        <button id="prevDay" aria-label="اليوم السابق">‹</button>
+        <div><h2 id="dayTitle">اليوم 1</h2><div class="muted" id="dayDate"></div></div>
+        <button id="nextDay" aria-label="اليوم التالي">›</button>
+      </div>
+      <label>روح ليوم رقم <input type="number" id="jumpDay" min="1" max="90" style="width:70px"></label>
+      <button class="small" id="jumpBtn">روح</button>
+      <div id="dayTasks"></div>
+      <h3>مهمة جديدة</h3>
+      <div class="form">
+        <select id="taskSubject"></select>
+        <input id="taskLesson" placeholder="اسم الدرس أو المهمة">
+        <input id="taskTime" placeholder="الوقت (اختياري) مثال 6-8">
+        <select id="taskPriority"><option>عادية</option><option>مهمة</option><option>أهم مهمة اليوم</option></select>
+        <button class="primary" id="addTask">أضف المهمة</button>
+      </div>
+      <p class="muted small-text">لما تعلّم على مهمة إنها خلصت، الدرس بيروح لوحده للمراجعة المتباعدة بعد يوم و3 أيام و7 أيام.</p>
+    </div>
+    <div class="card">
+      <h2>متابعة اليوم</h2>
+      <div class="counters">
+        <label>النوم (ساعات) <span><button data-count="sleep|-1">-</button><b id="c-sleep">0</b><button data-count="sleep|1">+</button></span></label>
+        <label>الماء (أكواب) <span><button data-count="water|-1">-</button><b id="c-water">0</b><button data-count="water|1">+</button></span></label>
+        <label>التركيز من 10 <span><button data-count="focus|-1">-</button><b id="c-focus">0</b><button data-count="focus|1">+</button></span></label>
+      </div>
+      <input id="proud" placeholder="حاجة واحدة أفتخر بيها النهارده">
+      <textarea id="dayNotes" rows="3" placeholder="ملاحظات اليوم"></textarea>
+    </div>
+  </section>
+  <section id="tab-reviews" class="tab">
+    <div class="card">
+      <h2>المراجعة المتباعدة</h2>
+      <p class="muted">كل درس بيظهر هنا لوحده بعد يوم و3 أيام و7 أيام من مذاكرته.</p>
+      <h3>مستحقة النهارده أو متأخرة</h3><div id="dueReviews"></div>
+      <h3>الجاية</h3><div id="upcomingReviews"></div>
+      <h3>خلصت</h3><div id="doneReviews"></div>
+    </div>
+  </section>
+  <section id="tab-errors" class="tab">
+    <div class="card">
+      <h2>سجل الأخطاء</h2><div id="errorSummary" class="muted"></div>
+      <div class="form">
+        <select id="errSubject"></select>
+        <select id="errType"><option>فهم</option><option>تسرع</option><option>نسيان</option><option>قراءة سؤال</option></select>
+        <input id="errDesc" placeholder="الخطأ اللي وقعت فيه">
+        <input id="errRule" placeholder="القاعدة الصحيحة">
+        <button class="primary" id="addError">سجل الخطأ</button>
+      </div>
+      <div class="form inline">
+        <select id="filterSubject"><option value="">كل المواد</option></select>
+        <select id="filterType"><option value="">كل الأنواع</option><option>فهم</option><option>تسرع</option><option>نسيان</option><option>قراءة سؤال</option></select>
+      </div>
+      <div id="errorList"></div>
+    </div>
+  </section>
+  <section id="tab-exams" class="tab">
+    <div class="card">
+      <h2>الامتحانات والدرجات</h2>
+      <div class="form">
+        <select id="examSubject"></select>
+        <input id="examName" placeholder="اسم الامتحان">
+        <input id="examDate" type="date">
+        <input id="examScore" type="number" min="0" placeholder="درجتي">
+        <input id="examTotal" type="number" min="1" placeholder="الدرجة الكلية">
+        <button class="primary" id="addExam">سجل الامتحان</button>
+      </div>
+      <div id="examList"></div>
+    </div>
+  </section>
+  <section id="tab-settings" class="tab">
+    <div class="card">
+      <h2>إعداداتي</h2>
+      <label>اسمي <input id="setName" placeholder="اسم الطالب"></label>
+      <label>تاريخ بداية الـ90 يوم <input id="setStart" type="date"></label>
+      <label>الشعبة
+        <select id="setBranch">
+          <option value="science">علمي علوم</option>
+          <option value="math">علمي رياضيات</option>
+          <option value="arts">أدبي</option>
+        </select>
+      </label>
+      <p class="muted small-text">تغيير الشعبة بيبدل قائمة المواد بالمواد الافتراضية للشعبة الجديدة.</p>
+      <h3>موادي</h3><div id="subjectList"></div>
+      <div class="form inline"><input id="newSubject" placeholder="مادة جديدة"><button class="small" id="addSubject">أضف</button></div>
+      <h3>الثيم</h3>
+      <div class="themes">
+        <button data-theme-btn="shababi">شبابي</button>
+        <button data-theme-btn="banati">بناتي</button>
+        <button data-theme-btn="classic">كلاسيكية</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>التنبيهات</h2>
+      <label class="check"><input type="checkbox" id="remMorning"> تنبيه صباحي داخل التطبيق</label>
+      <input type="time" id="remMorningTime" value="07:00">
+      <label class="check"><input type="checkbox" id="remEvening"> تنبيه مسائي داخل التطبيق</label>
+      <input type="time" id="remEveningTime" value="21:00">
+      <p class="muted small-text">التنبيه داخل التطبيق بيظهر لما تفتحه. عشان الموبايل نفسه يرن والتطبيق مقفول، نزل ملف التقويم وضيفه لتقويم موبايلك:</p>
+      <button class="primary" id="downloadIcs">نزل ملف تنبيهات التقويم</button>
+    </div>
+    <div class="card">
+      <h2>النسخة الاحتياطية</h2>
+      <p class="muted">بياناتك محفوظة على جهازك بس. احفظ نسخة كل أسبوع وابعتها لنفسك، واستعيدها لو غيرت الموبايل أو المتصفح اتمسح.</p>
+      <button class="primary" id="exportBtn">احفظ نسخة احتياطية</button>
+      <label class="filebtn">استعيد نسخة<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <div class="muted" id="lastBackup"></div>
+    </div>
+    <div class="card">
+      <h2>تثبيت البلانر على موبايلك</h2>
+      <p>أندرويد: افتح الرابط في Chrome ← قائمة النقط ← «إضافة إلى الشاشة الرئيسية».</p>
+      <p>آيفون: افتح الرابط في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
+      <p class="muted small-text">كده بيفتح زي التطبيق وبيشتغل من غير نت بعد أول مرة.</p>
+    </div>
+  </section>
+</main>
+<nav id="bottomNav">
+  <button data-tab="home" class="active">النهارده</button>
+  <button data-tab="day">يومي</button>
+  <button data-tab="reviews">مراجعاتي</button>
+  <button data-tab="errors">أخطائي</button>
+  <button data-tab="exams">امتحاناتي</button>
+  <button data-tab="settings">إعداداتي</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
