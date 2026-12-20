@@ -73,6 +73,10 @@ label.q{display:block;color:var(--accent);font-weight:700;margin-top:12px}
 <section><h2>الطبعة</h2><div class="themes">
 <button data-theme="">شبابي</button><button data-theme="feminine">بناتي</button><button data-theme="classic">كلاسيكية</button>
 </div></section>
+<section><h2>قبل ما تبدأ</h2>
+<p class="small">ثبّت البلانر على موبايلك: أندرويد من قائمة المتصفح «إضافة إلى الشاشة الرئيسية»، وآيفون من سفاري زر المشاركة ثم «إضافة إلى الشاشة الرئيسية» وافتحه من الأيقونة. ما تفتحش الرابط من متصفح واتساب أو إنستجرام عشان بياناتك ما تضيعش.</p>
+<p class="small">بياناتك محفوظة على موبايلك بس. صدّر نسخة احتياطية كل أسبوع من تحت، عشان لو مسحت بيانات المتصفح أو غيرت موبايلك ترجعها بالاستيراد.</p>
+<p class="small">التاريخ الهجري تقريبي وقد يختلف يومًا حسب رؤية الهلال.</p></section>
 <section><h2>التنبيهات</h2>
 <p class="small">فعّل التنبيهات عشان يوصلك تذكير صباحي ومسائي وانت فاتح التطبيق، ونزّل ملف تقويم التنبيهات عشان التذكيرات توصلك من تقويم موبايلك حتى والتطبيق مقفول. على آيفون: ضيف الصفحة للشاشة الرئيسية الأول من زر المشاركة.</p>
 <div class="themes"><button id="notifyBtn">تفعيل التنبيهات</button><button id="icsBtn" class="ghost">تنزيل تنبيهات التقويم</button></div>
@@ -152,7 +156,7 @@ document.body.className=localStorage.getItem('yb-theme')||'';
 $('notifyBtn').onclick=async()=>{
  if(!('Notification' in window)){alert('المتصفح ده مش بيدعم التنبيهات، نزّل ملف تقويم التنبيهات');return}
  const p=await Notification.requestPermission();
- if(p=='granted'){new Notification('يوم بيوم 2027',{body:'التنبيهات اتفعلت. صباحك يبدأ بأهم 3 أولويات.'});localStorage.setItem('yb-notify','1')}
+ if(p=='granted'){new Notification('يوم بيوم 2027',{body:'التنبيهات اتفعلت. صباحك يبدأ بأهم 3 أولويات.'});localStorage.setItem('yb-notify','1');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}
  else alert('التنبيهات مرفوضة، فعّلها من إعدادات المتصفح أو نزّل ملف التقويم');
 };
 function ics(){
