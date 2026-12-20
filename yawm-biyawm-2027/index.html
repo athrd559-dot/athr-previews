@@ -70,6 +70,10 @@ label.q{display:block;color:var(--accent);font-weight:700;margin-top:12px}
 </section>
 <section><h2>مصروفات اليوم</h2><div id="exp"></div>
 <div class="row"><b>الإجمالي</b><b id="expTotal">0</b></div></section>
+<section><h2>ابحث في أيامك</h2>
+<div class="row"><input type="text" id="searchQ" placeholder="كلمة من مهامك أو كتاباتك"><button id="searchBtn" class="ghost">ابحث</button></div>
+<div id="searchOut" class="small"></div>
+<button id="carryBtn" class="ghost" style="width:100%;margin-top:10px">رحّل مهام النهاردة اللي ما خلصتش لبكرة</button></section>
 <section><h2>الطبعة</h2><div class="themes">
 <button data-theme="">شبابي</button><button data-theme="feminine">بناتي</button><button data-theme="classic">كلاسيكية</button>
 </div></section>
@@ -186,6 +190,19 @@ function reminderTick(){
 setInterval(reminderTick,30000);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();
+
+$('searchBtn').onclick=()=>{const q=$('searchQ').value.trim();const out=$('searchOut');if(!q){out.textContent='';return}
+ let hits=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('yb-20'))continue;
+  const v=localStorage.getItem(k);if(v&&v.includes(q))hits.push(k.slice(3))}
+ out.innerHTML=hits.length?hits.sort().map(d=>'<div><a href="#" data-d="'+d+'">'+d+'</a></div>').join(''):'مفيش نتائج';
+ out.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();cur=new Date(a.dataset.d+'T12:00');data=load();render();window.scrollTo(0,0)})};
+$('carryBtn').onclick=()=>{const undone=(data.tasks||[]).filter(t=>t&&t.text&&!t.done);
+ if(!undone.length){alert('مفيش مهام مفتوحة النهاردة');return}
+ const nd=new Date(cur);nd.setDate(nd.getDate()+1);if(nd.getFullYear()!=2027){alert('ده آخر يوم في السنة');return}
+ let nd2={};try{nd2=JSON.parse(localStorage.getItem(key(nd)))||{}}catch(e){}
+ nd2.tasks=nd2.tasks||[];let moved=0;
+ undone.forEach(t=>{const slot=nd2.tasks.findIndex(x=>!x||!x.text);if(slot>-1&&slot<5){nd2.tasks[slot]={text:t.text,done:false};moved++}});
+ localStorage.setItem(key(nd),JSON.stringify(nd2));alert('اترحل '+moved+' مهمة لبكرة')};
 </script>
 </body>
 </html>
