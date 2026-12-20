@@ -589,6 +589,15 @@ to{transform:translateY(-16px)}}
 .video-card:hover .play-btn{transform:scale(1.1)}
 .play-btn svg{width:28px;height:28px;fill:#3a2005;margin-inline-start:3px}
 .video-body{padding:18px}
+.video-tabs{display:flex;gap:8px;flex-wrap:nowrap;margin-top:20px}
+.video-tabs button{flex:1 1 0;min-width:0;min-height:52px;border-radius:22px;border:1.5px solid rgba(255,208,154,.55);background:rgba(38,54,84,.78);color:#fff3df;font:inherit;font-weight:800;font-size:.98rem;cursor:pointer;padding:10px 6px;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.video-tabs button:hover{border-color:#ffe0aa}
+.video-tabs button.on{background:linear-gradient(180deg,#ffd09a,#f28c33);color:#3a2005;border-color:#ffd09a}
+.video-tabs button small{display:block;font-size:.74rem;font-weight:700;opacity:.85;line-height:1.5}
+.video-empty{grid-column:1/-1;text-align:center;padding:34px 20px!important}
+.video-empty h3{color:#fff;margin:0 0 8px}
+.video-empty p{color:var(--mut);line-height:1.9;margin:0 auto 16px;max-width:46ch}
+.video-note{color:var(--mut);font-weight:700;margin-top:14px}
 .lock-ic{width:16px;height:16px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2.2}
 .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;background:linear-gradient(270deg,rgba(44,62,96,.78),rgba(44,62,96,.55)),var(--img-per) center/cover;border:1px solid rgba(255,208,154,.45);border-radius:28px;padding:clamp(22px,4vw,40px)}
 .about-grid img{width:min(280px,100%);aspect-ratio:1;object-fit:cover;object-position:top center;border-radius:24px;border:2.5px solid rgba(255,208,154,.8);justify-self:center;display:block}
@@ -800,8 +809,14 @@ to{transform:translateY(-16px)}}
 </section>
 
 <section id="videosSec" class="reveal">
-<div class="sec-head"><span class="sec-kicker">٠٢ · الشروحات</span><h2>شروحات من القناة</h2><p>أحدث شروحات قناة المستر الحقيقية: <a href="https://youtube.com/@alqaed-1" target="_blank" rel="noopener noreferrer" style="color:#ffd08a;font-weight:700">القائد في الكيمياء د/ عبدالله خيري</a> — كيمياء للثانوية العامة والأزهرية.</p></div>
-<div class="video-grid" id="videos"></div>
+<div class="sec-head"><span class="sec-kicker">٠٢ · الشروحات</span><h2>شروحات من القناة، متقسمة حسب مرحلتك</h2><p>أحدث شروحات قناة المستر الحقيقية: <a href="https://youtube.com/@alqaed-1" target="_blank" rel="noopener noreferrer" style="color:#ffd08a;font-weight:700">القائد في الكيمياء د/ عبدالله خيري</a> — اختار مرحلتك وشوف شروحاتها، والقسم بيتحدث باستمرار مع كل شرح جديد ينزل على القناة.</p></div>
+<div class="video-tabs" role="tablist" aria-label="شروحات حسب المرحلة">
+<button type="button" role="tab" data-vstage="prep" aria-selected="false">٣ إعدادي<small>علوم ثالثة إعدادي</small></button>
+<button type="button" role="tab" data-vstage="integrated" aria-selected="false">١ ثانوي<small>علوم متكاملة أولى ثانوي</small></button>
+<button type="button" role="tab" data-vstage="chem3" aria-selected="true" class="on">٣ ثانوي<small>كيمياء تالتة ثانوي علمي</small></button>
+</div>
+<div class="video-grid" id="videos" role="tabpanel" aria-live="polite"></div>
+<p class="video-note">كل شرح جديد ينزل على القناة بيظهر هنا في مرحلته على طول.</p>
 </section>
 
 <section id="filesSec" class="reveal">
@@ -1582,11 +1597,27 @@ const socialHTML=SOCIAL_LINKS.map(([k,href,label])=>`<a class="social-link ${k}"
 $('#heroSocial').innerHTML=socialHTML;
 $('#social').innerHTML=socialHTML;
 renderStages();
-$('#videos').innerHTML=[
- ['شرح آخر جزء في الدرس التاسع — استخدامات الكحولات وحل عليها','كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧','الأحدث على القناة','https://www.youtube.com/watch?v=aQLkwR0qCU4'],
- ['محاضرة الجزء الثاني من الدرس التاسع — تفاعلات الكحولات','كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧','شرح جديد','https://www.youtube.com/watch?v=fnhi5iEwscA'],
- ['حل أسئلة كتاب الوافي — الدرس الثامن','كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧','حل تدريبات','https://www.youtube.com/watch?v=pdWEbbg9AdQ']
-].map(v=>`<article class="card video-card"><a href="${v[3]}" target="_blank" rel="noopener noreferrer" aria-label="شاهد ${v[0]} على يوتيوب" style="text-decoration:none;display:block"><div class="video-thumb"><span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></a><div class="video-body"><span class="tag sky">${v[2]}</span><h3>${v[0]}</h3><p class="muted">${v[1]}</p><a class="btn small ghost" href="${v[3]}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">شاهد الفيديو</a></div></article>`).join('');
+/* شروحات القناة متقسمة بالمراحل — تتحدث دوريًا من قناة المستر على يوتيوب.
+   التصنيف بالعنوان فقط: إعدادي/ثالثة إعدادي = prep، علوم متكاملة/أولى ثانوي = integrated،
+   كيمياء/عضوية/ثانوية عامة/أزهرية/دفعة = chem3. غير الواضح لا يدخل أي مرحلة. */
+const VIDEO_DATA={
+ prep:[],
+ integrated:[],
+ chem3:[
+  {t:'شرح آخر جزء في الدرس التاسع — استخدامات الكحولات وحل عليها',m:'كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧',tag:'الأحدث على القناة',u:'https://www.youtube.com/watch?v=aQLkwR0qCU4'},
+  {t:'محاضرة الجزء الثاني من الدرس التاسع — تفاعلات الكحولات',m:'كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧',tag:'شرح جديد',u:'https://www.youtube.com/watch?v=fnhi5iEwscA'},
+  {t:'حل أسئلة كتاب الوافي — الدرس الثامن',m:'كيمياء ٣ث علمي · كيمياء عضوية · دفعة ٢٠٢٧',tag:'حل تدريبات',u:'https://www.youtube.com/watch?v=pdWEbbg9AdQ'}
+ ]
+};
+const VIDEO_STAGE_NAMES={prep:'علوم ثالثة إعدادي',integrated:'علوم متكاملة أولى ثانوي',chem3:'كيمياء تالتة ثانوي علمي'};
+function renderVideos(stage){
+  const list=(VIDEO_DATA[stage]||[]).slice(0,6);
+  $$('[data-vstage]').forEach(b=>{const on=b.dataset.vstage===stage;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+  $('#videos').innerHTML=list.length?list.map(v=>`<article class="card video-card"><a href="${esc(v.u)}" target="_blank" rel="noopener noreferrer" aria-label="شاهد ${esc(v.t)} على يوتيوب" style="text-decoration:none;display:block"><div class="video-thumb"><span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></a><div class="video-body"><span class="tag sky">${esc(v.tag)}</span><h3>${esc(v.t)}</h3><p class="muted">${esc(v.m)}</p><a class="btn small ghost" href="${esc(v.u)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">شاهد الفيديو</a></div></article>`).join('')
+  :`<div class="card video-empty"><h3>شروحات ${VIDEO_STAGE_NAMES[stage]} هتنزل هنا قريبًا</h3><p>لسه ما نزلش شرح للمرحلة دي على القناة. أول ما ينزل هيظهر هنا على طول، وتقدر تتابع القناة بنفسك من الزر ده.</p><a class="btn small" href="https://youtube.com/@alqaed-1" target="_blank" rel="noopener noreferrer" style="text-decoration:none">افتح قناة المستر على يوتيوب</a></div>`;
+}
+$$('[data-vstage]').forEach(b=>b.onclick=()=>renderVideos(b.dataset.vstage));
+renderVideos('chem3');
 
 
 function renderLibrary(){
