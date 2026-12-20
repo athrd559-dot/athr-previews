@@ -703,6 +703,20 @@ to{transform:translateY(-16px)}}
  .pubnav .btn.primary{display:none}
  .pubnav .brand img{width:36px;height:36px}
 }
+/* ===== إصلاح منظر الموبايل 2026-12-20: قص الشرائح وكسر السوشيال وتغطية العائمين ===== */
+.stats-strip .st b,.stage-nums .numbox b,.stat b{direction:ltr;unicode-bidi:isolate}
+.trust-strip{display:flex}
+@media(max-width:760px){
+ .trust-strip{flex-direction:column;gap:8px}
+ .trust-strip span{width:100%;box-sizing:border-box;text-align:center;padding:9px 12px;line-height:1.6}
+ .social-row,.hero .social-row{flex-wrap:nowrap;gap:8px;justify-content:center}
+ .social-link{width:46px;height:46px;min-height:46px;flex:0 0 46px}
+ .social-link svg{width:23px;height:23px}
+ .float-wa{bottom:12px;inset-inline-end:14px;width:52px;height:52px}
+ .mobile-cta{bottom:12px}
+ #view-public .wrap{padding-bottom:124px}
+ #view-public section,.faq details{scroll-margin-bottom:112px}
+}
 </style>
 <script>(function(){try{var c=navigator.connection||{};if(c.saveData||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('lite');}catch(e){}})();</script>
 </head>
